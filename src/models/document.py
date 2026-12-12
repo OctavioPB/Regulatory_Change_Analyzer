@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import DateTime, Enum, ForeignKey, String, Text, func
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -35,6 +35,10 @@ class RegulatoryDocument(Base):
     publication_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     raw_text: Mapped[str] = mapped_column(Text, nullable=True)
     file_path: Mapped[str] = mapped_column(String(1000), nullable=True)
+    # The first version stored of a regulation that already existed (e.g. a federal law the watcher
+    # starts following): kept as the diff baseline, never analysed itself — otherwise every article
+    # of every law would surface as a "new requirement".
+    is_baseline: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     fetched_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

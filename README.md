@@ -20,7 +20,7 @@ This automated compliance tool solves the growing challenge of managing complex,
 
 **Documentation:** [Architecture](docs/ARCHITECTURE.md) · [Engineering](docs/ENGINEERING.md) ·
 [Applied AI](docs/APPLIED_AI.md) · [Business Value](docs/BUSINESS_VALUE.md) ·
-[Knowledge Learned](docs/KNOWLEDGE_LEARNED.md) · [Screenshots](#screenshots) · [Evals](evals/README.md)
+[Knowledge Learned](docs/KNOWLEDGE_LEARNED.md) · [Research & ADRs](docs/RESEARCH.md) · [Screenshots](#screenshots) · [Evals](evals/README.md)
 
 ---
 
@@ -74,9 +74,10 @@ More (documents, trends, pipeline, audit trail, the drafted addendum, the system
 | Document | For | Covers |
 |---|---|---|
 | [Architecture](docs/ARCHITECTURE.md) | Engineers, architects | Components, pipeline, data model, hybrid retrieval, grounding boundary, agents, providers, security, deployment |
-| [Engineering](docs/ENGINEERING.md) | Contributors | Stack, layout, running and testing, conventions, CI, decision log ED-01 – ED-10 |
+| [Engineering](docs/ENGINEERING.md) | Contributors | Stack, layout, running and testing, conventions, CI, decision log ED-01 – ED-11 |
 | [Applied AI](docs/APPLIED_AI.md) | AI/ML engineers, reviewers | Where AI is (and is not) used, calibrated thresholds, citation validation, agents, eval results |
 | [Business Value](docs/BUSINESS_VALUE.md) | Compliance, risk, legal, sponsors | Problem, before/after, value drivers, safeguards, cost, limits |
+| [Research](docs/RESEARCH.md) and [ADRs](docs/adr/README.md) | Product owner, compliance leads | What a compliance analyst needs; three proposed features (applicability, implementation tracking, obligations register) |
 | [Knowledge Learned](docs/KNOWLEDGE_LEARNED.md) | Maintainers | Lessons from building and evaluating, lessons from Legal_AI_Assistant, open findings |
 | [Evals](evals/README.md) | Anyone comparing models | How the code-graded model evaluation works and how to run it |
 
@@ -143,7 +144,7 @@ reports its token usage when it finishes). With no LLM configured (no `ANTHROPIC
 | Task integration | Jira REST API v3, Asana REST API |
 | Export | reportlab (PDF), openpyxl (Excel) |
 | Frontend | React 18 + TypeScript + Vite + Tailwind CSS |
-| Testing | pytest, pytest-asyncio, hypothesis, Vitest — 249 unit + 18 integration + 10 frontend tests |
+| Testing | pytest, pytest-asyncio, hypothesis, Vitest — 282 unit + 21 integration + 10 frontend tests |
 | Infrastructure | Docker, docker compose (PostgreSQL + pgvector, Redis) |
 
 ---
@@ -189,7 +190,7 @@ reports its token usage when it finishes). With no LLM configured (no `ANTHROPIC
 ├── evals/                      # model evals: cases, runner, stored runs
 ├── docs/                       # architecture, engineering, applied AI,
 │                               # business value, knowledge learned, screenshots
-├── tests/                      # 249 unit + 18 integration tests
+├── tests/                      # 282 unit + 21 integration tests
 ├── alembic/                    # DB migrations
 │   └── versions/
 │       ├── 001_performance_indexes.py    # B-tree + HNSW vector indexes
@@ -458,9 +459,37 @@ curl "http://localhost:8000/api/v1/export/alerts/<alert-id>.pdf" -o alert.pdf
 # Start the Celery worker
 celery -A src.worker.celery_app worker --loglevel=info
 
-# Start the beat scheduler (runs ingestion daily)
+# Start the beat scheduler (runs ingestion daily, the federal-law watcher weekly)
 celery -A src.worker.celery_app beat --loglevel=info
 ```
+
+### Mexican federal laws (weekly)
+
+Every Monday at 12:00 UTC the worker runs `watch_mx_federal_laws`. You can also trigger it with
+`POST /api/v1/ingest/mx-laws`.
+
+What it does:
+1. It reads the Cámara de Diputados index of federal laws: one request.
+2. It checks the 21 financial laws in the closed registry ([src/ingestion/mx_federal_laws.py](src/ingestion/mx_federal_laws.py)):
+   LIC, LMV, Ley Fintech, LGOAAC, LGTOC, LRAF, LFI, LISF, LSAR, LACP, LRASCAP, LUC, LRSIC, LTOSF,
+   LPDUSF, LPAB, LSP, Banco de México, LTFCCG, LFPIORPI and CFF.
+3. It downloads only the laws whose last-reform date changed.
+
+The first run stores each law as a **baseline**: a reference for later diffs, never analysed itself.
+Each later reform becomes a new version. The version links to its DOF decree and is diffed article by
+article against the previous one, then mapped to contracts.
+
+Safeguards:
+- **Index ahead of the PDF:** Diputados sometimes updates the index before the PDF. That case is
+  reported as `pending` and retried the next week.
+- **Blocks:** a 403/429 is recorded and the run stops. It is never retried another way.
+- **Layout changes:** an index that parses to fewer than 200 rows fails the run instead of dropping
+  laws.
+
+A first run takes about 2.5 minutes, with a 1 s pause between downloads. A run with no changes makes
+only the index request.
+
+State laws are not covered: there is no common official source. See [docs/KNOWLEDGE_LEARNED.md](docs/KNOWLEDGE_LEARNED.md#7-open-findings).
 
 ---
 
@@ -505,6 +534,7 @@ celery -A src.worker.celery_app beat --loglevel=info
 | `POST` | `/api/v1/ingest/{source}` | analyst | Trigger scraping for `cnbv` or `sec` (async, 202). Rate-limited: 10 req/min. |
 | `POST` | `/api/v1/ingest/analyze` | analyst | Run NLP on all documents pending analysis (async, 202) |
 | `POST` | `/api/v1/ingest/map` | analyst | Map all unprocessed changes to contracts, generate alerts (async, 202) |
+| `POST` | `/api/v1/ingest/mx-laws` | analyst | Check the 21 Mexican federal financial laws for new versions (async, 202; also weekly on the worker) |
 
 > **Route ordering note:** `/analyze` and `/map` are registered before the `/{source}` wildcard so FastAPI matches them correctly. If you add new static pipeline routes, keep them above `/{source}` in `ingestion.py`.
 
@@ -576,7 +606,7 @@ DATABASE_URL=postgresql+asyncpg://rca_user:rca_pass@localhost:55432/regulatory_t
 cd frontend && npm test && npm run build
 ```
 
-Current status: **249 unit + 18 integration + 10 frontend tests passing**.
+Current status: **282 unit + 21 integration + 10 frontend tests passing**.
 
 ### Continuous integration (`.github/workflows/`)
 

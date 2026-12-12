@@ -215,6 +215,9 @@ see §7.
 | Claude never evaluated | No API key configured | Run the same eval with `anthropic:claude-opus-5-5` (billed) |
 | Eval cases not lawyer-reviewed | Developer-written, synthetic corpus | Lawyer review before quoting figures |
 | No CNBV rulebook (CUB) resolutions in the change-detection suite | It covers 5 law reforms (LIC, LGOAAC, LMV, Ley Fintech, CFF); the CUB is a ~1,000-page PDF with no archived versions bracketing a single resolution yet | Find archived CUB versions, or build the "after" text from the resolution itself |
+| Review decisions are not attributed to a person | Auth maps an API key to a role, with no user identity; `planning/Business.md` claimed attribution by name | Named users (a key per person, or SSO) before ADR-001/002/003 ([RESEARCH.md §4.2](RESEARCH.md)) |
+| State laws are not watched | No common official source: Orden Jurídico Nacional did not respond; the SCJN legislation site answers 403 to automated clients | One adapter per state (CDMX, Nuevo León, Jalisco, Estado de México first), after checking each site's robots.txt and terms |
+| Decree transitory articles (entry-into-force dates) are not in the analysed text | `clean()` drops the publisher's additions, transitorios included | Extract the new decree's transitorios as deadlines |
 | The 2025 AML-law (LFPIORPI) reform cannot be evaluated | No archived consolidated text exists between the 2021 and 2025 reforms | Keep watching the archive, or reconstruct from the 2021 decree |
 | Lettered-paragraph split needs one paragraph per line | The eCFR loader renders it that way; SEC press releases and PDFs may not | Feed eCFR text for SEC rules, or normalise line breaks at ingestion |
 | Renumbered paragraphs count as modified | T+1: old (b)(2) became (b)(3) | Accept it (the instruction says "revise"), or match moved paragraphs by text |

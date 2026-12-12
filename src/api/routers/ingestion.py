@@ -1,6 +1,4 @@
 from fastapi import APIRouter, BackgroundTasks, HTTPException
-from sqlalchemy import exists, not_, select
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.api.background import run_with_session
 from src.auth.dependencies import RequireAnalyst, RequireViewer
@@ -39,6 +37,17 @@ async def trigger_map_all(background_tasks: BackgroundTasks) -> dict:
     return {"detail": "Impact mapping queued"}
 
 
+@router.post("/mx-laws", status_code=202, dependencies=[RequireAnalyst])
+async def trigger_mx_laws_watch(background_tasks: BackgroundTasks) -> dict:
+    """Check the Mexican federal financial laws for new consolidated versions (Cámara de Diputados).
+
+    Runs weekly on the worker too. New versions are stored for analysis; a law seen for the first
+    time is stored as a baseline. Declared before ``/{source}`` so FastAPI does not capture it.
+    """
+    background_tasks.add_task(_run_mx_laws_watch)
+    return {"detail": "Federal-law check queued"}
+
+
 @router.post("/{source}", status_code=202, dependencies=[RequireAnalyst])
 async def trigger_ingestion(source: str, background_tasks: BackgroundTasks) -> dict:
     """Trigger document ingestion for a regulatory source.
@@ -58,6 +67,12 @@ async def _run_ingest(source: str) -> None:
     await run_with_session(f"ingest:{source}", lambda db: ingestion_service.run(source, db))
 
 
+async def _run_mx_laws_watch() -> None:
+    from src.services import mx_law_watcher
+
+    await run_with_session("mx-laws", lambda db: mx_law_watcher.run(db))
+
+
 async def _run_analyze_all() -> None:
     from src.services import nlp_service
 
@@ -65,18 +80,6 @@ async def _run_analyze_all() -> None:
 
 
 async def _run_map_all() -> None:
-    from src.models.document import RegulatoryChange, RegulatoryDocument
-    from src.models.impact import ImpactAlert
     from src.services import impact_service
 
-    async def _map(db: AsyncSession) -> None:
-        stmt = (
-            select(RegulatoryDocument.id)
-            .where(exists().where(RegulatoryChange.document_id == RegulatoryDocument.id))
-            .where(not_(exists().where(ImpactAlert.document_id == RegulatoryDocument.id)))
-        )
-        doc_ids = (await db.execute(stmt)).scalars().all()
-        for did in doc_ids:
-            await impact_service.map_document_impacts(did, db)
-
-    await run_with_session("map-all", _map)
+    await run_with_session("map-all", impact_service.map_all_pending)

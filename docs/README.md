@@ -3,10 +3,12 @@
 | Document | For | What it covers |
 |---|---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Engineers, architects | Components, pipeline, data model, retrieval, grounding boundary, agents, providers, security, deployment |
-| [ENGINEERING.md](ENGINEERING.md) | Contributors | Stack, layout, running and testing, conventions, CI, engineering decision log (ED-01 – ED-10) |
+| [ENGINEERING.md](ENGINEERING.md) | Contributors | Stack, layout, running and testing, conventions, CI, engineering decision log (ED-01 – ED-11) |
 | [APPLIED_AI.md](APPLIED_AI.md) | AI/ML engineers, reviewers | Where AI is used and where it is not, calibrated hybrid retrieval, citation validation, agents, eval results |
 | [BUSINESS_VALUE.md](BUSINESS_VALUE.md) | Compliance, risk, legal, sponsors | Problem, before/after, value drivers, safeguards, cost profile, limits |
 | [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md) | Everyone maintaining the system | Lessons from building and evaluating it, lessons imported from Legal_AI_Assistant, open findings |
+| [RESEARCH.md](RESEARCH.md) | Product owner, compliance leads | What a compliance analyst needs: practice and supervisory sources, capability gaps, three proposed features |
+| [adr/](adr/README.md) | Product owner, engineers | Proposed product decisions: ADR-001 applicability triage, ADR-002 implementation tracking, ADR-003 obligations register |
 
 Also: [evals/README.md](../evals/README.md) (model evaluation), [planning/Business.md](../planning/Business.md)
 (full business case), [planning/Decisions.md](../planning/Decisions.md) (original design record).
