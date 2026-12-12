@@ -2,6 +2,7 @@ import asyncio
 import logging
 
 from celery import Celery
+from celery.schedules import crontab
 
 from src.config import settings
 
@@ -26,7 +27,12 @@ celery_app.conf.update(
         "scrape-all-sources": {
             "task": "src.worker.scrape_all_sources",
             "schedule": settings.scrape_interval_hours * 3600,
-        }
+        },
+        # Mondays 12:00 UTC (06:00 in Mexico City): federal financial laws, Cámara de Diputados
+        "watch-mx-federal-laws": {
+            "task": "src.worker.watch_mx_federal_laws",
+            "schedule": crontab(day_of_week="mon", hour=12, minute=0),
+        },
     },
 )
 
@@ -57,5 +63,30 @@ def scrape_all_sources() -> dict:
             )
 
         return totals
+
+    return asyncio.run(_run())
+
+
+@celery_app.task(name="src.worker.watch_mx_federal_laws")
+def watch_mx_federal_laws() -> dict:
+    """Celery task (weekly): new versions of the federal financial laws → analysis → impact alerts."""
+    from src.database import AsyncSessionLocal, init_db
+    from src.services import impact_service, mx_law_watcher, nlp_service
+
+    async def _run() -> dict:
+        await init_db()
+        async with AsyncSessionLocal() as db:
+            result = await mx_law_watcher.run(db)
+            await db.commit()
+        summary = {"checked": result.checked, "baselines": result.baselines, "new_versions": result.new_versions,
+                   "unchanged": result.unchanged, "pending": result.pending, "errors": len(result.errors),
+                   "blocked": result.blocked}
+        if result.new_versions:  # diff against the previous version, then map to contracts
+            async with AsyncSessionLocal() as db:
+                summary["analysis"] = await nlp_service.analyze_all_pending(db)
+                summary["mapped_documents"] = await impact_service.map_all_pending(db)
+                await db.commit()
+        logger.info("Federal-law watch: %s", summary)
+        return summary
 
     return asyncio.run(_run())

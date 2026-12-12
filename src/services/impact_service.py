@@ -242,3 +242,20 @@ def _max_severity(matches: list[RuleMatch]) -> Severity:
     if not matches:
         return Severity.low
     return max(matches, key=lambda m: _SEVERITY_ORDER[m.severity]).severity
+
+
+async def map_all_pending(db: AsyncSession) -> int:
+    """Map every document that has changes but no impact alert yet; returns how many were mapped."""
+    from sqlalchemy import exists, not_
+
+    from src.models.impact import ImpactAlert
+
+    stmt = (
+        select(RegulatoryDocument.id)
+        .where(exists().where(RegulatoryChange.document_id == RegulatoryDocument.id))
+        .where(not_(exists().where(ImpactAlert.document_id == RegulatoryDocument.id)))
+    )
+    doc_ids = (await db.execute(stmt)).scalars().all()
+    for did in doc_ids:
+        await map_document_impacts(did, db)
+    return len(doc_ids)
