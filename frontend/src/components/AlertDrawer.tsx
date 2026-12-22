@@ -22,15 +22,19 @@ export function AlertDrawer({ alert, onClose, onReviewed }: Props) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [reviewing, setReviewing] = useState<ReviewState | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function submitReview(item: ImpactItem, status: ApprovalStatus) {
     setLoading(true);
+    setError(null);
     try {
       await api.alerts.review(
         alert.id, item.id, status,
         reviewing?.itemId === item.id ? reviewing.notes : undefined
       );
       onReviewed();
+    } catch (e) {
+      setError(String(e));
     } finally {
       setLoading(false);
       setReviewing(null);
@@ -72,17 +76,35 @@ export function AlertDrawer({ alert, onClose, onReviewed }: Props) {
             >
               <FileSignature size={14} /> Addendum
             </button>
-            <a href={api.export.alertXlsx(alert.id)} download className="btn btn-ghost" title="Download Excel">
+            <button
+              onClick={() => api.export.alertXlsx(alert.id).catch((e) => setError(String(e)))}
+              className="btn btn-ghost"
+              title="Download Excel"
+            >
               <Download size={14} /> XLS
-            </a>
-            <a href={api.export.alertPdf(alert.id)} download className="btn btn-ghost" title="Download PDF">
+            </button>
+            <button
+              onClick={() => api.export.alertPdf(alert.id).catch((e) => setError(String(e)))}
+              className="btn btn-ghost"
+              title="Download PDF"
+            >
               <Download size={14} /> PDF
-            </a>
+            </button>
             <button onClick={onClose} className="btn btn-ghost ml-1" style={{ padding: "7px 10px" }}>
               <X size={16} />
             </button>
           </div>
         </div>
+
+        {error && (
+          <p
+            role="alert"
+            className="mx-6 mt-3 rounded-lg px-3 py-2 font-body"
+            style={{ fontSize: "13px", background: "#fdecea", color: "#8a1c12" }}
+          >
+            {error}
+          </p>
+        )}
 
         {/* Items */}
         <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3">
@@ -128,6 +150,16 @@ export function AlertDrawer({ alert, onClose, onReviewed }: Props) {
                   <p className="font-body" style={{ fontSize: "14px", color: "var(--dark)", lineHeight: "1.7" }}>
                     {item.suggestion}
                   </p>
+
+                  {item.reviewed_at && (
+                    <p className="mt-3 font-body" style={{ fontSize: "12px", color: "var(--mid)" }}>
+                      {item.approval_status.charAt(0).toUpperCase() + item.approval_status.slice(1)} by{" "}
+                      <span className="font-semibold" style={{ color: "var(--dark)" }}>
+                        {item.reviewed_by ?? "unknown reviewer"}
+                      </span>{" "}
+                      · {new Date(item.reviewed_at).toLocaleString()}
+                    </p>
+                  )}
 
                   {item.reviewer_notes && (
                     <div

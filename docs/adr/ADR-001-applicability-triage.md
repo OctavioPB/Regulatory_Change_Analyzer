@@ -31,6 +31,9 @@ What this causes:
 to a person. This contradicts the claim in `planning/Business.md` that every decision is attributed
 to the reviewer by name. Any `decided_by` field below needs an identity per caller first, either one
 key per person or SSO. That prerequisite is shared with ADR-002 and ADR-003.
+*Update 2026-12-21:* done with personal keys. `Principal.user_id` and `Principal.name` (from
+`src/auth/dependencies.py`) are what `decided_by` should store, and `require_person` refuses
+service keys.
 
 ## Options
 

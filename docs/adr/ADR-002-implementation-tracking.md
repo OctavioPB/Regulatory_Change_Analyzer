@@ -81,7 +81,8 @@ pulled back by a scheduled sync, and the app's record stays authoritative.
   retention policy to decide.
 - **Prerequisite: named users.** Owners, `verified_by` and the four-eyes rule need user identities.
   Today an API key maps only to a role (see ADR-001, Context). Until then, nothing can tell the
-  owner from the verifier. The demo mode will need two named users.
+  owner from the verifier. The demo mode will need two named users. *Update 2026-12-21:* named
+  users exist (`users` table); owners and verifiers can reference `users.id`.
 - Date extraction is new NLP with its own eval. Until it is measured, every extracted date is only
   proposed.
 - The status sync requires Jira/Asana webhooks or polling, and credentials per deployment.

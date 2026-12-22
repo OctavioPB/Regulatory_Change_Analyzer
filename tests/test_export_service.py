@@ -26,6 +26,7 @@ def _make_item(severity: Severity, status: ApprovalStatus = ApprovalStatus.pendi
     item.suggestion = "Update the counterparty limit from 20% to 15% in this clause."
     item.reviewer_notes = None
     item.reviewed_at = None
+    item.reviewed_by = None
     return item
 
 
@@ -120,5 +121,6 @@ def test_export_alert_pdf_item_with_reviewer_notes():
     alert = _make_alert(n_items=1)
     alert.items[0].reviewer_notes = "Verified with legal team."
     alert.items[0].reviewed_at = datetime.now(timezone.utc)
+    alert.items[0].reviewed_by = "Ana Pérez & <Legal>"  # markup must be escaped
     data = export_alert_pdf(alert)
     assert data[:4] == b"%PDF"

@@ -81,64 +81,116 @@ def test_key_map_unknown_role_raises():
     dependencies._key_map.cache_clear()
 
 
-# ── get_current_role ──────────────────────────────────────────────────────────
+# ── get_current_user ─────────────────────────────────────────────────────────
 
-def test_get_current_role_dev_mode_no_key():
-    """No keys configured + no header → admin (dev mode)."""
+class _FakeUser:
+    def __init__(self, role="compliance_officer"):
+        import uuid
+        self.id = uuid.uuid4()
+        self.name = "Ana Pérez"
+        self.email = "ana@example.com"
+        self.role = role
+
+
+@pytest.fixture
+def auth(monkeypatch):
+    """Patch service keys and the user repository; no database is touched."""
     from src.auth import dependencies
 
-    dependencies._key_map.cache_clear()
-    with patch.object(dependencies.settings, "api_keys", "{}"):
-        role = dependencies.get_current_role(api_key=None)
-    assert role == Role.admin
+    state = {"users": {}, "any": False}
+
+    async def get_active_by_key(_db, key):
+        return state["users"].get(key)
+
+    async def any_exist(_db):
+        return state["any"] or bool(state["users"])
+
+    monkeypatch.setattr(dependencies.user_repo, "get_active_by_key", get_active_by_key)
+    monkeypatch.setattr(dependencies.user_repo, "any_exist", any_exist)
+
+    def configure(api_keys="{}", users=None, any_exist=False):
+        monkeypatch.setattr(dependencies.settings, "api_keys", api_keys)
+        dependencies._key_map.cache_clear()
+        state["users"] = users or {}
+        state["any"] = any_exist
+
+    yield configure
     dependencies._key_map.cache_clear()
 
 
-def test_get_current_role_valid_key():
+async def test_dev_mode_when_no_keys_and_no_users(auth):
     from src.auth import dependencies
 
-    keys_json = json.dumps({"sk-analyst": "analyst"})
-    dependencies._key_map.cache_clear()
-    with patch.object(dependencies.settings, "api_keys", keys_json):
-        role = dependencies.get_current_role(api_key="sk-analyst")
-    assert role == Role.analyst
-    dependencies._key_map.cache_clear()
+    auth()
+    principal = await dependencies.get_current_user(api_key=None, db=None)
+    assert principal.role == Role.admin and principal.kind == "dev"
+    assert principal.actor == "dev" and principal.user_id is None
 
 
-def test_get_current_role_missing_key_raises_401():
+async def test_service_key_has_role_but_no_person(auth):
+    from src.auth import dependencies
+
+    auth(api_keys=json.dumps({"sk-analyst": "analyst"}))
+    principal = await dependencies.get_current_user(api_key="sk-analyst", db=None)
+    assert principal.role == Role.analyst and principal.kind == "service"
+    assert principal.actor == "service:analyst"
+
+
+async def test_personal_key_resolves_the_named_user(auth):
+    from src.auth import dependencies
+
+    user = _FakeUser()
+    auth(users={"rca_personal": user})
+    principal = await dependencies.get_current_user(api_key="rca_personal", db=None)
+    assert principal.kind == "user" and principal.name == "Ana Pérez"
+    assert principal.role == Role.compliance_officer
+    assert principal.user_id == user.id and principal.actor == "ana@example.com"
+
+
+async def test_missing_key_is_401_once_service_keys_exist(auth):
     from fastapi import HTTPException
     from src.auth import dependencies
 
-    keys_json = json.dumps({"sk-analyst": "analyst"})
-    dependencies._key_map.cache_clear()
-    with patch.object(dependencies.settings, "api_keys", keys_json):
-        with pytest.raises(HTTPException) as exc_info:
-            dependencies.get_current_role(api_key=None)
+    auth(api_keys=json.dumps({"sk-analyst": "analyst"}))
+    with pytest.raises(HTTPException) as exc_info:
+        await dependencies.get_current_user(api_key=None, db=None)
     assert exc_info.value.status_code == 401
-    dependencies._key_map.cache_clear()
 
 
-def test_get_current_role_invalid_key_raises_403():
+async def test_missing_key_is_401_once_any_user_exists(auth):
+    """Deactivated users still count: auth never silently turns itself off again."""
     from fastapi import HTTPException
     from src.auth import dependencies
 
-    keys_json = json.dumps({"sk-analyst": "analyst"})
-    dependencies._key_map.cache_clear()
-    with patch.object(dependencies.settings, "api_keys", keys_json):
-        with pytest.raises(HTTPException) as exc_info:
-            dependencies.get_current_role(api_key="sk-wrong")
+    auth(any_exist=True)
+    with pytest.raises(HTTPException) as exc_info:
+        await dependencies.get_current_user(api_key=None, db=None)
+    assert exc_info.value.status_code == 401
+
+
+async def test_unknown_key_is_403(auth):
+    from fastapi import HTTPException
+    from src.auth import dependencies
+
+    auth(api_keys=json.dumps({"sk-analyst": "analyst"}), users={"rca_personal": _FakeUser()})
+    with pytest.raises(HTTPException) as exc_info:
+        await dependencies.get_current_user(api_key="sk-wrong", db=None)
     assert exc_info.value.status_code == 403
-    dependencies._key_map.cache_clear()
 
 
-# ── require_role ──────────────────────────────────────────────────────────────
+# ── require_role / require_person ────────────────────────────────────────────
+
+def _principal(role, kind="user"):
+    from src.auth.dependencies import Principal
+    return Principal(role=role, kind=kind, name="x")
+
 
 def test_require_role_passes_when_sufficient():
     from src.auth.dependencies import require_role
 
     checker = require_role(Role.analyst)
-    result = checker(role=Role.admin)
-    assert result == Role.admin
+    principal = _principal(Role.admin)
+    assert checker(principal=principal) is principal
 
 
 def test_require_role_raises_403_when_insufficient():
@@ -147,5 +199,28 @@ def test_require_role_raises_403_when_insufficient():
 
     checker = require_role(Role.compliance_officer)
     with pytest.raises(HTTPException) as exc_info:
-        checker(role=Role.analyst)
+        checker(principal=_principal(Role.analyst))
     assert exc_info.value.status_code == 403
+
+
+def test_require_person_refuses_service_keys_only():
+    from fastapi import HTTPException
+    from src.auth.dependencies import require_person
+
+    require_person(_principal(Role.admin, "user"))
+    require_person(_principal(Role.admin, "dev"))
+    with pytest.raises(HTTPException) as exc_info:
+        require_person(_principal(Role.admin, "service"))
+    assert exc_info.value.status_code == 403
+
+
+# ── Personal keys ────────────────────────────────────────────────────────────
+
+def test_personal_keys_are_random_and_stored_as_digest():
+    from src.auth.keys import KEY_PREFIX, key_digest, new_key, visible_prefix
+
+    a, b = new_key(), new_key()
+    assert a != b and a.startswith(KEY_PREFIX) and len(a) > 40
+    assert key_digest(a) == key_digest(a) and len(key_digest(a)) == 64
+    assert a not in key_digest(a)
+    assert visible_prefix(a) == a[:12]

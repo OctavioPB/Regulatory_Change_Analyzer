@@ -51,6 +51,7 @@ class ImpactItemOut(BaseModel):
     approval_status: ApprovalStatus
     reviewer_notes: str | None
     reviewed_at: datetime | None
+    reviewed_by: str | None = None
 
 
 class ImpactAlertOut(BaseModel):

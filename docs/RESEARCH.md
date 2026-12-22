@@ -5,7 +5,7 @@
   Analyzer does not yet have?
 - **Outcome:** three proposed decisions: [ADR-001](adr/ADR-001-applicability-triage.md),
   [ADR-002](adr/ADR-002-implementation-tracking.md) and [ADR-003](adr/ADR-003-obligations-register.md).
-  It also found one prerequisite: named user identities (§4.2).
+  It also found one prerequisite: named user identities (§4.2, done on 2026-12-21).
 
 ---
 
@@ -118,6 +118,11 @@ before any claim is made to a client (§7).
 - **All three features need it.** They rely on `decided_by`, owners and four-eyes verification.
   Identity must come first, either one key per person or SSO. Otherwise the audit trail cannot
   answer "who decided".
+
+> **Status (2026-12-21): done.** Personal keys for named users (`users` table, digest only). Each
+> review records `reviewed_by` and the audit log records the reviewer's email. Service keys from
+> `API_KEYS` can no longer sign decisions. SSO is not implemented. The claim in `planning/Business.md`
+> is now true.
 
 ## 5. The three features
 

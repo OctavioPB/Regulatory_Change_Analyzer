@@ -4,6 +4,7 @@ import { api, type ApprovalStatus, type ImpactAlert, type ImpactItem } from "../
 import { Eyebrow } from "../components/Eyebrow";
 import { SeverityBadge } from "../components/SeverityBadge";
 import { StatusBadge } from "../components/StatusBadge";
+import { useMe } from "../components/AuthGate";
 
 interface PendingItem {
   alert: ImpactAlert;
@@ -15,6 +16,8 @@ export function Reviews() {
   const [loading, setLoading] = useState(true);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const { me } = useMe();
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -36,9 +39,12 @@ export function Reviews() {
 
   async function review(p: PendingItem, status: ApprovalStatus) {
     setSubmitting(p.item.id);
+    setError(null);
     try {
       await api.alerts.review(p.alert.id, p.item.id, status, notes[p.item.id]);
       setPending((prev) => prev.filter((x) => x.item.id !== p.item.id));
+    } catch (e) {
+      setError(String(e));
     } finally {
       setSubmitting(null);
     }
@@ -75,6 +81,14 @@ export function Reviews() {
         <p className="font-body mb-2" style={{ fontSize: "13px", color: "var(--mid)" }}>
           Approve each suggestion as-is, modify it before accepting, or reject it entirely.
         </p>
+        <p className="font-body mb-2" style={{ fontSize: "12px", color: "var(--mid)" }}>
+          Decisions are recorded as <span className="font-semibold" style={{ color: "var(--dark)" }}>{me.name}</span>.
+        </p>
+        {error && (
+          <p role="alert" className="rounded-lg px-3 py-2 font-body" style={{ fontSize: "13px", background: "#fdecea", color: "#8a1c12" }}>
+            {error}
+          </p>
+        )}
 
         {loading ? (
           <p className="text-center py-12 font-body" style={{ color: "var(--mid)", fontSize: "14px" }}>

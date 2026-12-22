@@ -69,9 +69,9 @@ The provider settings live in `.env`:
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit (282) | `python -m pytest` | Services, NLP, mapping, agents (scripted fake model), grounding, Ollama adapter, embedder, graders |
-| Integration (21) | `DATABASE_URL=…_test python -m pytest -m integration` | Full HTTP pipeline against Postgres + pgvector, agent tools, migrations-sensitive paths |
-| Frontend (10) | `cd frontend && npm test && npm run build` | SSE parser, Markdown rendering (no raw HTML), components; `tsc` type-check |
+| Unit (286) | `python -m pytest` | Services, NLP, mapping, agents (scripted fake model), grounding, Ollama adapter, embedder, graders |
+| Integration (24) | `DATABASE_URL=…_test python -m pytest -m integration` | Full HTTP pipeline against Postgres + pgvector, agent tools, migrations-sensitive paths |
+| Frontend (13) | `cd frontend && npm test && npm run build` | SSE parser, Markdown rendering (no raw HTML), components; `tsc` type-check |
 | Evals | `python -m evals.run --model ollama:<tag> [--embeddings on]` | Real models through the real endpoints, graded by code ([evals/README.md](../evals/README.md)) |
 
 Testing rules:
@@ -130,6 +130,7 @@ cover the hardening, multi-agent and local-model work that came after it.
 | ED-09 | Vectors are serialised with `vector_literal()` | Accepted |
 | ED-10 | Evals are code-graded and recorded with commit and retrieval mode | Accepted |
 | ED-11 | Weekly watcher of Mexican federal financial laws; first version is a baseline | Accepted |
+| ED-12 | Named users with personal API keys; reviews are signed | Accepted |
 
 ### ED-01: Diff baseline = same regulation, matched by circular number
 
@@ -269,3 +270,33 @@ tells which laws changed. No common official source exists for the 32 states.
   dates stay in the linked decree.
 - State laws need one adapter per state, each checked against that site's robots.txt and terms.
 
+### ED-12: Named users with personal API keys; reviews are signed
+
+**Context.** An API key mapped to a role, not to a person, so review decisions recorded notes and a
+time but not who decided ([RESEARCH.md §4.2](RESEARCH.md)). ADR-001 to ADR-003 all need identities
+(decided by, owners, four-eyes). The browser UI sent no key at all and only worked with auth off.
+
+**Decision.**
+- A `users` table (migration 006). Each person gets a personal key, `rca_` + 256 random bits. Only
+  its SHA-256 digest is stored: the key is random, so no salt or slow hash is needed, and lookup is
+  one indexed match. Keys are shown once, at creation and rotation. Users are deactivated, never
+  deleted.
+- `get_current_user` returns a `Principal` (role, kind, name, user id). `API_KEYS` keys stay, as
+  **service keys**: a role without a person. `require_person` stops them from signing reviews.
+- A review stores `reviewed_by_id` and a copy of the name (`reviewed_by`), so renaming a user later
+  does not rewrite history. The audit log records the reviewer's email. The exports show the name.
+- Auth is off only while `API_KEYS` is empty **and** no user was ever created. Creating the first
+  user (who must be an admin) turns it on; deactivating users never turns it off again.
+- Admins manage users at `/api/v1/users/` and on the Users page. `scripts/create_user.py` creates
+  the first admin, or rotates a lost key.
+- The UI asks for a key, keeps it **in memory only** and sends it on every call. Web storage was
+  rejected (CodeQL: clear-text storage of a credential readable by any injected script), so a
+  reload signs out. An `httpOnly` session cookie is the stronger option, to revisit with SSO.
+  Downloads use fetch + blob, because a link cannot send a header. A 401, or a 403 "Invalid API key",
+  returns to the sign-in screen.
+
+**Consequences.**
+- Every request with a personal key costs one indexed query. Service keys and the no-key path with
+  `API_KEYS` set cost none.
+- Ingestion, mapping, Jira/Asana pushes and exports are not attributed yet (KNOWLEDGE_LEARNED §7).
+- No SSO. An identity provider could map its subject to `users.email` later.

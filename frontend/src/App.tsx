@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
+import { AuthGate } from "./components/AuthGate";
 import { Dashboard } from "./pages/Dashboard";
 
 // Route-level code splitting: each page ships in its own chunk, loaded on first visit
@@ -18,9 +19,11 @@ const Heatmap = page(() => import("./pages/Heatmap"), "Heatmap");
 const Chat = page(() => import("./pages/Chat"), "Chat");
 const Addendum = page(() => import("./pages/Addendum"), "Addendum");
 const Info = page(() => import("./pages/Info"), "Info");
+const Users = page(() => import("./pages/Users"), "Users");
 
 export default function App() {
   return (
+    <AuthGate>
     <div className="h-screen flex flex-col">
       <Navbar />
       <main className="flex-1 overflow-y-auto bg-opb-light flex flex-col">
@@ -38,11 +41,13 @@ export default function App() {
               <Route path="/chat" element={<Chat />} />
               <Route path="/addendum" element={<Addendum />} />
               <Route path="/info" element={<Info />} />
+              <Route path="/users" element={<Users />} />
             </Routes>
           </Suspense>
         </div>
         <Footer />
       </main>
     </div>
+    </AuthGate>
   );
 }
