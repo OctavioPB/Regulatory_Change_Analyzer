@@ -18,7 +18,7 @@ function fmtDate(iso: string) {
   });
 }
 
-const ENTITY_TYPES = ["", "RegulatoryDocument", "ImpactAlert", "ImpactItem"];
+const ENTITY_TYPES = ["", "RegulatoryDocument", "ImpactAlert", "ImpactItem", "User"];
 
 export function AuditLog() {
   const [entries, setEntries] = useState<AuditEntry[]>([]);

@@ -91,8 +91,9 @@ sequenceDiagram
      fintech, reporting, capital/Basel and funds. It flags contracts by type and area.
    - **clause similarity**: pgvector cosine with bge-m3 embeddings. It flags specific clauses.
 5. **Review.** The impact items sit in a queue. Nothing is applied without a human decision, and every
-   decision records its notes and time in the audit log. It does not yet record who decided: API
-   keys carry a role, not a user ([RESEARCH.md §4.2](RESEARCH.md)).
+   decision records who made it, its notes and its time. Each person signs in with a personal key
+   (`users` table, digest only). Service keys from `API_KEYS` carry a role but no person, so they
+   cannot decide.
 6. **Derived views.** These are built from the same data:
    - the risk heatmap, by department;
    - trend signals from proposed rules and no-action letters;

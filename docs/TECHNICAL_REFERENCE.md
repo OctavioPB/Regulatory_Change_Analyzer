@@ -7,7 +7,7 @@
 | Layer | Technologies |
 |-------|-------------|
 | API | FastAPI, Pydantic v2, uvicorn |
-| Auth | API key RBAC (viewer / analyst / compliance_officer / admin) |
+| Auth | Named users with personal API keys (digest stored) + service keys; RBAC viewer / analyst / compliance_officer / admin |
 | Database | PostgreSQL 16 + pgvector (cosine similarity search) |
 | ORM | SQLAlchemy 2.x async, Alembic migrations |
 | NLP | difflib (section comparison), regex patterns (entity extraction), `bge-m3` via Ollama (multilingual embeddings; sentence-transformers optional) |
@@ -111,7 +111,7 @@ The Claude workflow needs the [Claude GitHub App](https://github.com/apps/claude
 
 ## Architecture decisions
 
-The main ones are summarised here. The complete log (ED-01 – ED-10, with context and consequences) is in
+The main ones are summarised here. The complete log (ED-01 – ED-12, with context and consequences) is in
 [docs/ENGINEERING.md](ENGINEERING.md#7-engineering-decisions), and the component view in
 [docs/ARCHITECTURE.md](ARCHITECTURE.md).
 

@@ -71,6 +71,12 @@ class ImpactItem(Base):
     )
     reviewer_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Who decided. The name is copied at decision time so the record survives renames;
+    # the id is NULL when auth is disabled (development) and there is no person to point at.
+    reviewed_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    reviewed_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     alert: Mapped["ImpactAlert"] = relationship("ImpactAlert", back_populates="items")
     change: Mapped["RegulatoryChange"] = relationship(  # noqa: F821

@@ -78,7 +78,7 @@ def export_alert_xlsx(alert: ImpactAlert) -> bytes:
 
     col_headers = [
         "Severity", "Affected Name", "Affected Ref",
-        "Type", "Suggestion", "Status", "Reviewer Notes", "Reviewed At",
+        "Type", "Suggestion", "Status", "Reviewer Notes", "Reviewed By", "Reviewed At",
     ]
     ws_items.append(col_headers)
     for col_idx, header in enumerate(col_headers, 1):
@@ -97,6 +97,7 @@ def export_alert_xlsx(alert: ImpactAlert) -> bytes:
             item.suggestion,
             item.approval_status.value,
             item.reviewer_notes or "",
+            item.reviewed_by or "",
             item.reviewed_at.isoformat(timespec="seconds") if item.reviewed_at else "",
         ]
         ws_items.append(row)
@@ -105,7 +106,7 @@ def export_alert_xlsx(alert: ImpactAlert) -> bytes:
         ws_items.cell(row_idx, 1).font = Font(bold=True, color="FFFFFF")
 
     # Column widths
-    widths = [12, 35, 20, 12, 70, 12, 40, 22]
+    widths = [12, 35, 20, 12, 70, 12, 40, 24, 22]
     for i, w in enumerate(widths, 1):
         ws_items.column_dimensions[get_column_letter(i)].width = w
     for row in ws_items.iter_rows(min_row=2):
@@ -280,6 +281,8 @@ def export_alert_pdf(alert: ImpactAlert) -> bytes:
         story.append(Paragraph(f"<b>Type:</b> {_esc(item.impact_type)}", small))
         story.append(Paragraph(f"<b>Status:</b> {item.approval_status.value}", small))
         story.append(Paragraph(f"<b>Suggestion:</b> {_esc(item.suggestion)}", normal))
+        if item.reviewed_by:
+            story.append(Paragraph(f"<b>Reviewed by:</b> {_esc(item.reviewed_by)}", small))
         if item.reviewer_notes:
             story.append(Paragraph(f"<b>Reviewer notes:</b> {_esc(item.reviewer_notes)}", small))
         if idx < len(alert.items):

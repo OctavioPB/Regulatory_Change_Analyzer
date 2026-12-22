@@ -1,14 +1,30 @@
+import { authFetch } from "./auth";
+
 const BASE = "/api/v1";
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers);
   if (options.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
-  const res = await fetch(`${BASE}${path}`, { ...options, headers });
+  const res = await authFetch(`${BASE}${path}`, { ...options, headers });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`${res.status} ${res.statusText}: ${body}`);
   }
   return res.json() as Promise<T>;
+}
+
+/** Fetch a file with the caller's key and hand it to the browser as a download. */
+async function download(path: string, filename: string): Promise<void> {
+  const res = await authFetch(`${BASE}${path}`);
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${await res.text()}`);
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }
 
 interface Page<T> {
@@ -113,6 +129,7 @@ export interface ImpactItem {
   approval_status: ApprovalStatus;
   reviewer_notes: string | null;
   reviewed_at: string | null;
+  reviewed_by: string | null;
 }
 
 export interface ImpactAlert {
@@ -153,6 +170,32 @@ export interface AuditEntry {
   entity_id: string | null;
   detail: string | null;
   created_at: string;
+}
+
+export type Role = "viewer" | "analyst" | "compliance_officer" | "admin";
+
+/** Who is signed in. kind "dev" = auth disabled on the server; "service" = a key without a person. */
+export interface Me {
+  name: string;
+  email: string | null;
+  role: Role;
+  kind: "user" | "service" | "dev";
+  auth_enabled: boolean;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  is_active: boolean;
+  key_prefix: string;
+  created_at: string;
+}
+
+/** Returned only by create and rotate-key: the key is shown once and never stored in clear. */
+export interface UserWithKey extends User {
+  api_key: string;
 }
 
 export interface DashboardStats {
@@ -219,7 +262,7 @@ export const api = {
 
   chat: {
     stream: (query: string): Promise<Response> =>
-      fetch(`${BASE}/chat/stream`, {
+      authFetch(`${BASE}/chat/stream`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query }),
@@ -229,14 +272,14 @@ export const api = {
   agents: {
     /** Research agent: Claude chains DB lookups before answering (analyst+). */
     chat: (query: string): Promise<Response> =>
-      fetch(`${BASE}/agents/chat`, {
+      authFetch(`${BASE}/agents/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query }),
       }),
     /** Drafting team: one drafting subagent per contract + reviewer loop (analyst+). */
     addendum: (alertId: string): Promise<Response> =>
-      fetch(`${BASE}/agents/addendum/${encodeURIComponent(alertId)}`, { method: "POST" }),
+      authFetch(`${BASE}/agents/addendum/${encodeURIComponent(alertId)}`, { method: "POST" }),
   },
 
   heatmap: {
@@ -261,19 +304,30 @@ export const api = {
 
   addendum: {
     stream: (alertId: string): Promise<Response> =>
-      fetch(`${BASE}/addendum/draft/${alertId}`, { method: "POST" }),
+      authFetch(`${BASE}/addendum/draft/${alertId}`, { method: "POST" }),
     exportDoc: (draft_text: string, title: string, format: "pdf" | "docx"): Promise<Response> =>
-      fetch(`${BASE}/addendum/export`, {
+      authFetch(`${BASE}/addendum/export`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ draft_text, title, format }),
       }),
   },
 
+  // Downloads go through fetch (a plain <a href> cannot send the X-API-Key header)
   export: {
-    alertXlsx: (alertId: string) => `${BASE}/export/alerts/${alertId}.xlsx`,
-    alertPdf: (alertId: string) => `${BASE}/export/alerts/${alertId}.pdf`,
-    allAlertsXlsx: () => `${BASE}/export/alerts.xlsx`,
+    alertXlsx: (alertId: string) => download(`/export/alerts/${alertId}.xlsx`, `alert-${alertId}.xlsx`),
+    alertPdf: (alertId: string) => download(`/export/alerts/${alertId}.pdf`, `alert-${alertId}.pdf`),
+    allAlertsXlsx: () => download("/export/alerts.xlsx", "alerts.xlsx"),
+  },
+
+  users: {
+    me: () => request<Me>("/users/me"),
+    list: () => request<User[]>("/users/"),
+    create: (body: { name: string; email: string; role: Role }) =>
+      request<UserWithKey>("/users/", { method: "POST", body: JSON.stringify(body) }),
+    update: (id: string, body: Partial<Pick<User, "name" | "role" | "is_active">>) =>
+      request<User>(`/users/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+    rotateKey: (id: string) => request<UserWithKey>(`/users/${id}/rotate-key`, { method: "POST" }),
   },
 
   audit: {

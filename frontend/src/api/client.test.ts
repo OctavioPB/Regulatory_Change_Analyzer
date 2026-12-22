@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "./client";
+import { session, UNAUTHORIZED_EVENT } from "./auth";
 
 type FetchArgs = [string, RequestInit];
 
@@ -13,6 +14,17 @@ function mockFetch(body: unknown, init: { status?: number } = {}) {
   vi.stubGlobal("fetch", fn);
   return fn;
 }
+
+// Tests run in Node: give auth.ts a tab-scoped storage and an event target, fresh per test
+beforeEach(() => {
+  const store = new Map<string, string>();
+  vi.stubGlobal("sessionStorage", {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+    removeItem: (k: string) => void store.delete(k),
+  });
+  vi.stubGlobal("window", new EventTarget());
+});
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -43,6 +55,45 @@ describe("api client", () => {
   it("throws with status and body on HTTP errors", async () => {
     mockFetch('{"detail":"Role required"}', { status: 403 });
     await expect(api.stats()).rejects.toThrow(/^403 .*Role required/);
+  });
+
+  it("sends the signed-in user's key on every call, streams included", async () => {
+    session.signIn("rca_test_key");
+    try {
+      const fetchFn = mockFetch({});
+      await api.stats();
+      await api.chat.stream("q");
+      for (const [, init] of fetchFn.mock.calls) {
+        expect(new Headers(init.headers).get("X-API-Key")).toBe("rca_test_key");
+      }
+    } finally {
+      session.signOut();
+    }
+  });
+
+  it("signs out and announces it when the key is rejected", async () => {
+    session.signIn("rca_revoked");
+    const onUnauthorized = vi.fn();
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+    try {
+      mockFetch('{"detail":"Invalid API key"}', { status: 403 });
+      await expect(api.stats()).rejects.toThrow(/^403/);
+      expect(session.key()).toBeNull();
+      expect(onUnauthorized).toHaveBeenCalledTimes(1);
+    } finally {
+      window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+    }
+  });
+
+  it("keeps the session on a role error (403 that is not an invalid key)", async () => {
+    session.signIn("rca_viewer");
+    try {
+      mockFetch('{"detail":"Role \'admin\' or higher required"}', { status: 403 });
+      await expect(api.users.list()).rejects.toThrow(/^403/);
+      expect(session.key()).toBe("rca_viewer");
+    } finally {
+      session.signOut();
+    }
   });
 
   it("encodes query parameters", async () => {

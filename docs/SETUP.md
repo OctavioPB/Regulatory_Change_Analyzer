@@ -61,8 +61,10 @@ EMBEDDING_MODEL=bge-m3
 EMBEDDING_DIM=1024
 LOG_LEVEL=INFO
 
-# RBAC — comma-separated key:role pairs. Leave as "{}" to disable auth (dev mode).
-API_KEYS={"your-key-here":"compliance_officer"}
+# Service keys for automation (JSON key → role). They cannot sign review decisions.
+# People get personal keys instead: see "Sign in and add people" in USAGE.md.
+# With "{}" and no user created yet, auth is off (development mode).
+API_KEYS={}
 
 # Rate limiting — max POST requests to /ingest/* per minute per IP
 INGEST_RATE_LIMIT=10

@@ -8,7 +8,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.api.schemas import ImpactAlertOut, Page, ReviewAction
-from src.auth.dependencies import RequireComplianceOfficer, RequireViewer
+from src.auth.dependencies import (
+    Principal,
+    RequireComplianceOfficer,
+    RequireViewer,
+    require_person,
+)
 from src.database import get_db
 from src.models.audit import AuditLog
 from src.models.impact import ImpactAlert, ImpactItem
@@ -68,9 +73,10 @@ async def review_item(
     item_id: uuid.UUID,
     action: ReviewAction,
     db: AsyncSession = Depends(get_db),
-    _: None = RequireComplianceOfficer,
+    principal: Principal = RequireComplianceOfficer,
 ) -> dict:
-    """Submit a compliance officer's review decision on an impact item."""
+    """Submit a compliance officer's review decision on an impact item, signed by the caller."""
+    require_person(principal)
     result = await db.execute(
         select(ImpactItem).where(ImpactItem.id == item_id, ImpactItem.alert_id == alert_id)
     )
@@ -81,9 +87,11 @@ async def review_item(
     item.approval_status = action.status
     item.reviewer_notes = action.reviewer_notes
     item.reviewed_at = datetime.now(tz=timezone.utc)
+    item.reviewed_by_id = principal.user_id
+    item.reviewed_by = principal.name
 
     db.add(AuditLog(
-        actor="reviewer",
+        actor=principal.actor,
         action=f"item_{action.status.value}",
         entity_type="ImpactItem",
         entity_id=str(item_id),

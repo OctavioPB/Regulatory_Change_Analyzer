@@ -32,6 +32,7 @@ Integration tests TRUNCATE every table — never point them at a dev or prod dat
 
 - **RBAC on every route** except `/health`: `dependencies=[RequireViewer|RequireAnalyst|RequireComplianceOfficer]`.
   `tests/test_regressions.py::test_all_routes_require_role` fails otherwise. Anything that spends LLM tokens or writes data needs analyst+; exports need compliance_officer.
+- **Decisions are signed by a person**: take `principal: Principal = Require…` and call `require_person(principal)` (refuses `API_KEYS` service keys); store `principal.user_id` + `principal.name`, and log `actor=principal.actor`. Personal keys are stored as digests only and shown once. The UI must send `X-API-Key` through `authFetch` (`frontend/src/api/auth.ts`) — plain `<a href>` downloads cannot.
 - **Static routes before `/{param}` routes** in a router, or FastAPI captures them (`/ingest/analyze` vs `/ingest/{source}`).
 - **Background work** goes through `src/api/background.run_with_session(label, fn)` — it commits, rolls back and logs.
 - **Never block the event loop**: embeddings, difflib analysis, PDF/DOCX parsing run via `asyncio.to_thread`; Claude calls use the async client.

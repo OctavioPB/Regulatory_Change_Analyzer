@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Bell, ClipboardCheck, FileText, ShieldCheck, Play, TrendingUp, Flame, MessageSquare, FileSignature, Info } from "lucide-react";
+import { LayoutDashboard, Bell, ClipboardCheck, FileText, ShieldCheck, Play, TrendingUp, Flame, MessageSquare, FileSignature, Info, UserCog, UserRound, LogOut } from "lucide-react";
+import { useMe } from "./AuthGate";
 
 const nav = [
   { to: "/",         label: "Dashboard",   icon: LayoutDashboard },
@@ -15,7 +16,16 @@ const nav = [
   { to: "/info",     label: "Info",        icon: Info },
 ];
 
+const ROLE_LABEL: Record<string, string> = {
+  viewer: "Viewer",
+  analyst: "Analyst",
+  compliance_officer: "Compliance officer",
+  admin: "Admin",
+};
+
 export function Navbar() {
+  const { me, signOut } = useMe();
+  const links = me.role === "admin" ? [...nav, { to: "/users", label: "Users", icon: UserCog }] : nav;
   return (
     <nav
       className="h-[44px] sticky top-0 z-40 flex items-center justify-between px-5 shrink-0"
@@ -44,7 +54,7 @@ export function Navbar() {
 
       {/* Right: nav links */}
       <div className="flex items-center">
-        {nav.map(({ to, label, icon: Icon }) => (
+        {links.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
@@ -64,6 +74,26 @@ export function Navbar() {
             {label}
           </NavLink>
         ))}
+
+        {/* Who is signed in: decisions are recorded under this name */}
+        <div
+          className="flex items-center gap-1.5 ml-3 pl-3"
+          style={{ borderLeft: "1px solid rgba(255,255,255,.15)" }}
+          title={me.email ? `${me.email} · ${ROLE_LABEL[me.role]}` : ROLE_LABEL[me.role]}
+        >
+          <UserRound size={11} className="text-white/60" />
+          <span className="text-white/80 text-[10px] font-medium">{me.name}</span>
+          {me.auth_enabled && (
+            <button
+              onClick={signOut}
+              className="flex items-center text-white/50 hover:text-white/80 ml-1"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <LogOut size={11} />
+            </button>
+          )}
+        </div>
       </div>
     </nav>
   );

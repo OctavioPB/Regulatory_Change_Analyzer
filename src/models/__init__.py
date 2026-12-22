@@ -4,6 +4,7 @@ from src.models.cross_mapping import CrossJurisdictionLink
 from src.models.document import RegulatoryChange, RegulatoryDocument
 from src.models.impact import ImpactAlert, ImpactItem
 from src.models.trend import TrendSignal
+from src.models.user import User
 
 __all__ = [
     "RegulatoryDocument",
@@ -15,4 +16,5 @@ __all__ = [
     "AuditLog",
     "CrossJurisdictionLink",
     "TrendSignal",
+    "User",
 ]

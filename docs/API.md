@@ -83,6 +83,31 @@
 | `POST` | `/api/v1/agents/chat` | analyst | Research agent (SSE: `step`, `token`, `citations`, `done`/`error`) |
 | `POST` | `/api/v1/agents/addendum/{alert_id}` | analyst | Drafting team (SSE: `plan`, `agent`, `review`, `draft`, `done`/`error`) |
 
+### Users
+
+| Method | Endpoint | Role required | Description |
+|--------|----------|---------------|-------------|
+| `GET` | `/api/v1/users/me` | viewer | The caller: name, email, role, `kind` (`user` / `service` / `dev`), `auth_enabled` |
+| `GET` | `/api/v1/users/` | admin | List users (key prefix only, never the key) |
+| `POST` | `/api/v1/users/` | admin | Create a user `{name, email, role}`; returns `api_key` **once**. The first user must be an admin |
+| `PATCH` | `/api/v1/users/{id}` | admin | Rename, change role, deactivate or reactivate. You cannot deactivate yourself or drop your own admin role |
+| `POST` | `/api/v1/users/{id}/rotate-key` | admin | New key, returned once; the old key stops working |
+
 Full interactive docs: `http://localhost:8000/docs`
 
-**RBAC roles** (hierarchy): `viewer` < `analyst` < `compliance_officer` < `admin`. Pass `X-API-Key: <key>` header. Set `API_KEYS={}` in `.env` to disable auth (development mode).
+## Authentication
+
+Send a key in the `X-API-Key` header. There are two kinds:
+
+- **Personal keys** belong to a named user (created on the Users page, with `POST /api/v1/users/`
+  or with `scripts/create_user.py`). Only a SHA-256 digest is stored. Review decisions made with a
+  personal key record the person's name (`reviewed_by`) and the audit log records their email.
+- **Service keys** come from `API_KEYS` in `.env`, as a JSON map of key to role. They are meant
+  for automation. They carry a role but no person, so they **cannot approve, modify or reject**
+  impact items (403).
+
+**Roles** (hierarchy): `viewer` < `analyst` < `compliance_officer` < `admin`.
+
+**Development mode:** with `API_KEYS={}` and no user ever created, auth is off and every request
+runs as admin. Creating the first user turns auth on. Deactivating users never turns it off again.
+To recover from a lost admin key: `python scripts/create_user.py --email <admin email> --rotate-key`.
