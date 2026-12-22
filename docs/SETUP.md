@@ -54,7 +54,8 @@ Edit `.env`:
 ```dotenv
 DATABASE_URL=postgresql+asyncpg://rca_user:rca_pass@localhost:5432/regulatory_db
 REDIS_URL=redis://localhost:6379/0
-ANTHROPIC_API_KEY=sk-ant-...          # optional — reserved for future LLM features
+LLM_PROVIDER=anthropic                 # anthropic | ollama (local models, no key needed)
+ANTHROPIC_API_KEY=sk-ant-...          # needed for chat, agents and addenda when LLM_PROVIDER=anthropic
 EMBEDDING_PROVIDER=ollama              # bge-m3 via Ollama; none = keyword only
 EMBEDDING_MODEL=bge-m3
 EMBEDDING_DIM=1024

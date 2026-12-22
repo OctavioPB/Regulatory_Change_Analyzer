@@ -88,6 +88,7 @@ Python · FastAPI · React · TypeScript · PostgreSQL with pgvector · Celery �
 | [Architecture](docs/ARCHITECTURE.md) | Components and data model · [Technical reference](docs/TECHNICAL_REFERENCE.md) |
 | [Applied AI](docs/APPLIED_AI.md) | Where AI is used, and its evaluation · [Evals](evals/README.md) |
 | [Engineering](docs/ENGINEERING.md) | Conventions and CI · [Lessons learned](docs/KNOWLEDGE_LEARNED.md) |
+| [Research](docs/RESEARCH.md) | Features a compliance analyst needs · [Decision records](docs/adr/README.md) |
 
 ## License
 
