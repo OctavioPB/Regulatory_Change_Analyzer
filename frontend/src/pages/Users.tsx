@@ -21,7 +21,7 @@ const input = {
 
 /** Admin: people who can sign in, their roles, and their personal keys. */
 export function Users() {
-  const { me } = useMe();
+  const { me, refresh } = useMe();
   const [users, setUsers] = useState<User[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [issued, setIssued] = useState<UserWithKey | null>(null);
@@ -60,7 +60,7 @@ export function Users() {
 
   function dismissKey() {
     setIssued(null);
-    if (me.kind === "dev") window.location.reload(); // pick up the new identity everywhere
+    if (me.kind === "dev") refresh(); // pick up the new admin identity (a reload would sign out)
   }
 
   if (me.role !== "admin") {

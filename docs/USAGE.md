@@ -22,7 +22,8 @@ Each person who reviews needs their own key, so every decision carries their nam
 3. **Lost key.** Use **New key** on the Users page. If the admin key itself is lost, run
    `python scripts/create_user.py --email <admin email> --rotate-key`.
 
-The dashboard keeps the key for the browser tab only: closing the tab signs you out.
+The dashboard keeps the key in memory only, never on disk: reloading or closing the page signs you
+out.
 
 ### Ingest regulatory documents
 

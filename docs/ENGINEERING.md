@@ -289,7 +289,9 @@ time but not who decided ([RESEARCH.md §4.2](RESEARCH.md)). ADR-001 to ADR-003 
   user (who must be an admin) turns it on; deactivating users never turns it off again.
 - Admins manage users at `/api/v1/users/` and on the Users page. `scripts/create_user.py` creates
   the first admin, or rotates a lost key.
-- The UI asks for a key, keeps it in `sessionStorage` (this tab only) and sends it on every call.
+- The UI asks for a key, keeps it **in memory only** and sends it on every call. Web storage was
+  rejected (CodeQL: clear-text storage of a credential readable by any injected script), so a
+  reload signs out. An `httpOnly` session cookie is the stronger option, to revisit with SSO.
   Downloads use fetch + blob, because a link cannot send a header. A 401, or a 403 "Invalid API key",
   returns to the sign-in screen.
 

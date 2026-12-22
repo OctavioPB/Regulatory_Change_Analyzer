@@ -6,6 +6,8 @@ import { session, UNAUTHORIZED_EVENT } from "../api/auth";
 interface MeState {
   me: Me;
   signOut: () => void;
+  /** Ask the server again who we are (after signing in with a new key). */
+  refresh: () => void;
 }
 
 const MeContext = createContext<MeState | null>(null);
@@ -61,7 +63,9 @@ export function AuthGate({ children }: { children: ReactNode }) {
       />
     );
   }
-  return <MeContext.Provider value={{ me: status.me, signOut }}>{children}</MeContext.Provider>;
+  return (
+    <MeContext.Provider value={{ me: status.me, signOut, refresh: () => resolve() }}>{children}</MeContext.Provider>
+  );
 }
 
 function SignIn({ error, onSubmit }: { error?: string; onSubmit: (key: string) => void }) {
@@ -103,7 +107,7 @@ function SignIn({ error, onSubmit }: { error?: string; onSubmit: (key: string) =
           <KeyRound size={14} /> Sign in
         </button>
         <p className="font-body mt-3" style={{ fontSize: "11px", color: "var(--mid)" }}>
-          The key stays in this browser tab only and is forgotten when you close it.
+          The key is kept in memory only: reloading or closing the page signs you out.
         </p>
       </form>
     </div>

@@ -15,15 +15,10 @@ function mockFetch(body: unknown, init: { status?: number } = {}) {
   return fn;
 }
 
-// Tests run in Node: give auth.ts a tab-scoped storage and an event target, fresh per test
+// Tests run in Node: give auth.ts an event target, and start each test signed out
 beforeEach(() => {
-  const store = new Map<string, string>();
-  vi.stubGlobal("sessionStorage", {
-    getItem: (k: string) => store.get(k) ?? null,
-    setItem: (k: string, v: string) => void store.set(k, v),
-    removeItem: (k: string) => void store.delete(k),
-  });
   vi.stubGlobal("window", new EventTarget());
+  session.signOut();
 });
 
 afterEach(() => vi.unstubAllGlobals());

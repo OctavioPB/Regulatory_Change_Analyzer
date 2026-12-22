@@ -1,23 +1,28 @@
 /**
- * The signed-in user's personal API key, kept for this browser tab only (sessionStorage):
- * closing the tab signs out, and the key is never written to disk by the app.
+ * The signed-in user's personal API key, held in memory only: it is never written to
+ * localStorage, sessionStorage or cookies, so nothing on disk or in web storage can leak it.
+ * Reloading or closing the tab signs out.
  *
  * Every call to the API goes through `authFetch`, which adds the `X-API-Key` header and
  * announces when the key is missing or no longer valid so the app can show the sign-in screen.
  */
-const STORAGE_KEY = "rca.apiKey";
 export const UNAUTHORIZED_EVENT = "rca:unauthorized";
 
+let currentKey: string | null = null;
+
 export const session = {
-  key: (): string | null => sessionStorage.getItem(STORAGE_KEY),
-  signIn: (key: string) => sessionStorage.setItem(STORAGE_KEY, key.trim()),
-  signOut: () => sessionStorage.removeItem(STORAGE_KEY),
+  key: (): string | null => currentKey,
+  signIn: (key: string) => {
+    currentKey = key.trim() || null;
+  },
+  signOut: () => {
+    currentKey = null;
+  },
 };
 
 export function authHeaders(init?: HeadersInit): Headers {
   const headers = new Headers(init);
-  const key = session.key();
-  if (key) headers.set("X-API-Key", key);
+  if (currentKey) headers.set("X-API-Key", currentKey);
   return headers;
 }
 
