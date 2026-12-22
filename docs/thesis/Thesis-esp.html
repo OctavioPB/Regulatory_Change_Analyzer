@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Regulatory Change Analyzer: una revisión académica</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003366; --primary-80: #1A4D80; --primary-60: #336699; --primary-30: #99BBDD; --primary-10: #E0EAF4;
+  --gold: #C8982A; --gold-light: #E8C46A; --dark: #1C1C2E; --mid: #6B7280; --light: #F4F6F9; --white: #FFFFFF;
+  --green: #27B97C; --green-ice: #E0F7EF; --red: #E03448; --red-ice: #FDE7EA; --orange: #F07020; --orange-ice: #FEF0E6;
+  --purple: #7C4DBD; --purple-ice: #EFE8F8;
+  --fd: 'Fraunces', Georgia, serif; --fb: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--white); color: var(--dark); font-family: var(--fb);
+  font-size: 9.1pt; line-height: 1.43; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.6in 0.66in; position: relative; overflow: hidden;
+  page-break-after: always; break-after: page; }
+.page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold)); }
+.foot { position: absolute; bottom: 0.32in; left: 0.62in; right: 0.62in; display: flex; justify-content: space-between;
+  font-size: 7.2pt; color: var(--mid); border-top: 1px solid var(--primary-10); padding-top: 5px; }
+.foot b { font-family: var(--fd); color: var(--primary); font-weight: 600; letter-spacing: .5px; }
+.foot b i { color: var(--gold); }
+.eyebrow { font-size: 7.4pt; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); font-weight: 600;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+h1 { font-family: var(--fd); font-weight: 300; font-size: 19pt; line-height: 1.1; color: var(--primary); margin: 0 0 6px; }
+h1 em { font-style: italic; color: var(--gold); }
+h2 { font-family: var(--fd); font-weight: 400; font-size: 11.6pt; color: var(--primary); margin: 8px 0 2px; }
+h3 { font-size: 9.6pt; font-weight: 600; color: var(--primary-80); margin: 8px 0 2px; }
+p { margin: 0 0 5px; text-align: justify; hyphens: auto; }
+.lead { font-size: 9.7pt; color: var(--primary-80); margin-bottom: 6px; }
+code, .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 8.2pt; color: var(--primary-80);
+  background: var(--primary-10); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 7.8pt; margin: 3px 0 6px; }
+th { background: var(--primary); color: #fff; font-weight: 500; font-size: 6.9pt; letter-spacing: 1.1px; text-transform: uppercase;
+  text-align: left; padding: 3px 5px; }
+td { padding: 2.6px 5px; border-bottom: 1px solid var(--primary-10); vertical-align: top; }
+tr:nth-child(even) td { background: #F7FAFD; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.cap { font-size: 7.6pt; color: var(--mid); margin: -2px 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.box { background: var(--primary-10); border-left: 3px solid var(--primary); padding: 7px 11px; border-radius: 0 6px 6px 0; margin: 6px 0 8px; }
+.box.gold { background: #FBF4E4; border-left-color: var(--gold); }
+.box.red { background: var(--red-ice); border-left-color: var(--red); }
+.box.green { background: var(--green-ice); border-left-color: var(--green); }
+.box h4 { margin: 0 0 3px; font-size: 7.2pt; letter-spacing: 2.4px; text-transform: uppercase; color: var(--primary); }
+.box.gold h4 { color: #8A6512; } .box.red h4 { color: #9B1C2C; } .box.green h4 { color: #0D5C3A; }
+.box p, .box li { font-size: 8.1pt; margin-bottom: 2px; }
+ul, ol { margin: 0 0 6px 16px; padding: 0; } li { margin-bottom: 2px; }
+.badge { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 7pt; font-weight: 600; white-space: nowrap; }
+.b-acc { background: var(--green-ice); color: #0D5C3A; } .b-rej { background: var(--red-ice); color: #9B1C2C; }
+.b-pro { background: var(--orange-ice); color: #8A3A08; } .b-sup { background: #ECEEF2; color: #4B5563; }
+.b-na { background: var(--purple-ice); color: #4B2A85; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0; }
+.stat { background: var(--light); border-radius: 6px; padding: 7px 9px; }
+.stat .v { font-family: var(--fd); font-size: 17pt; font-weight: 300; color: var(--dark); line-height: 1; }
+.stat .v small { font-size: 8pt; color: var(--gold); font-family: var(--fb); }
+.stat .l { font-size: 6.8pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mid); margin-top: 3px; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 7.8pt; }
+.bar .lab { width: 190px; text-align: right; color: var(--mid); flex-shrink: 0; }
+.bar .track { flex: 1; height: 15px; background: var(--light); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 3px; color: #fff; font-size: 7pt; font-weight: 600; display: flex; align-items: center; padding-left: 6px; }
+.flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: stretch; margin: 6px 0; }
+.flow .st { flex: 1 1 0; min-width: 0; background: var(--primary-10); border-radius: 5px; padding: 5px 6px; font-size: 7.2pt; line-height: 1.3; }
+.flow .st b { display: block; color: var(--primary); font-size: 7.6pt; }
+.flow .st.g { background: #FBF4E4; } .flow .st.r { background: var(--red-ice); } .flow .st.gr { background: var(--green-ice); }
+.flow .ar { align-self: center; color: var(--gold); font-weight: 700; }
+img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px; display: block; }
+.fig { margin: 4px 0 8px; }
+/* cover */
+.cover { background: var(--primary); color: #fff; padding: 0.9in 0.8in;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.cover::before { height: 6px; }
+.cover .series { font-size: 8pt; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); }
+.cover h1 { color: #fff; font-size: 34pt; margin-top: 1.2in; }
+.cover h1 em { color: var(--gold-light); }
+.cover .sub { font-family: var(--fd); font-weight: 300; font-size: 13pt; color: #D7E3F0; max-width: 5.6in; margin-top: 14px; }
+.cover .ed { display: inline-block; margin-top: 22px; border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 12px;
+  border-radius: 14px; font-size: 8pt; letter-spacing: 2.5px; text-transform: uppercase; }
+.cover .meta { position: absolute; bottom: 0.9in; left: 0.8in; right: 0.8in; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.cover .meta .k { font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.cover .meta .vv { font-size: 10pt; color: #fff; } .cover .meta .vv span { display: block; font-size: 8.5pt; color: #B8CBE0; }
+.cover .mono-mark { position: absolute; top: 0.85in; right: 0.8in; font-family: var(--fd); font-weight: 600; font-size: 22pt; color: #fff; }
+.cover .mono-mark i { color: var(--gold-light); }
+.cover .disc { margin-top: 26px; max-width: 5.8in; font-size: 8.4pt; color: #C9D7E6; border-left: 2px solid var(--gold); padding-left: 12px; }
+.toc { columns: 1; font-size: 9pt; }
+.toc div { display: flex; gap: 8px; padding: 3.2px 0; border-bottom: 1px dotted var(--primary-30); }
+.toc div span:first-child { width: 26px; color: var(--gold); font-weight: 600; }
+.toc div span:nth-child(2) { flex: 1; } .toc div span:last-child { color: var(--mid); }
+.kw { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.kw span { font-size: 7pt; padding: 1px 8px; border-radius: 10px; background: var(--primary-10); color: var(--primary-80); }
+.small { font-size: 8pt; } .muted { color: var(--mid); }
+.page.tight { font-size: 8.75pt; line-height: 1.38; }
+.page.tight table { font-size: 7.5pt; } .page.tight td { padding: 2.2px 5px; }
+.page.tight .box p, .page.tight .box li { font-size: 7.8pt; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="series">OPB Reference Series · Revisión académica</div>
+  <div class="mono-mark">O<i>PB</i></div>
+  <h1>Qué cambió, a qué afecta<br><em>y quién lo decidió</em></h1>
+  <div class="sub">Revisión de ingeniería de un analizador de cambios regulatorios para publicaciones de la CNBV y la SEC: detección
+    determinista de cambios, mapeo del impacto a los contratos de la propia institución, modelos de lenguaje sujetos a un contrato de citas
+    y decisiones firmadas por una persona.</div>
+  <div class="ed">Edición 1 · estado del repositorio al 22 de diciembre de 2026</div>
+  <div class="disc">Este documento es una revisión técnica y crítica, no una propuesta comercial. Todas las cifras provienen de los registros
+    de ejecución del propio proyecto (<span class="mono" style="background:transparent;color:#E8C46A">evals/runs/</span>), de sus pruebas y su CI,
+    o de fuentes publicadas citadas en las referencias. Los casos de preguntas y de redacción los escribió el desarrollador sobre un corpus
+    sintético y ningún abogado ni oficial de cumplimiento los ha revisado; los casos de detección de cambios usan reformas reales de la SEC y
+    del DOF con verdad de referencia oficial. La mayor parte del trabajo posterior a noviembre de 2026 la realizó un agente de programación
+    con IA siguiendo las instrucciones del dueño del producto.</div>
+  <div class="meta">
+    <div><div class="k">Autor</div><div class="vv">Octavio Pérez Bravo<span>Data &amp; AI Strategy Architect</span></div></div>
+    <div><div class="k">Sistema analizado</div><div class="vv">Regulatory Change Analyzer<span>38 commits · PR #7, #8, #12, #13</span></div></div>
+    <div><div class="k">Fecha</div><div class="vv">Diciembre de 2026<span>Edición 1</span></div></div>
+  </div>
+</section>
+
+
+<section class="page tight" id="sabs">
+  <div class="eyebrow">Contenido</div>
+  <h1>Índice</h1>
+  <div class="toc">
+    <div><span>—</span><span>Resumen</span><span class="tp" data-ref="sabs"></span></div>
+    <div><span>1</span><span>Introducción: problema, preguntas de investigación y alcance</span><span class="tp" data-ref="s1"></span></div>
+    <div><span>2</span><span>Contexto: dos reguladores, un ciclo de vida y dónde se va el tiempo</span><span class="tp" data-ref="s2"></span></div>
+    <div><span>3</span><span>Valor de negocio: hipótesis, palancas, costos y límites</span><span class="tp" data-ref="s3"></span></div>
+    <div><span>4</span><span>Marco teórico: diferencias, recuperación, fundamentación, agentes y muestras pequeñas</span><span class="tp" data-ref="s4"></span></div>
+    <div><span>5</span><span>Metodología: ciencia del diseño en dos fases</span><span class="tp" data-ref="s5"></span></div>
+    <div><span>6</span><span>Arquitectura: de la publicación a la decisión firmada</span><span class="tp" data-ref="s6"></span></div>
+    <div><span>7</span><span>Detección de cambios: identidad, unidades y ruido</span><span class="tp" data-ref="s7"></span></div>
+    <div><span>8</span><span>Mapeo de impacto y recuperación: reglas, embeddings y umbrales medidos</span><span class="tp" data-ref="s8"></span></div>
+    <div><span>9</span><span>Fundamentación: el modelo se verifica, no se le cree</span><span class="tp" data-ref="s9"></span></div>
+    <div><span>10</span><span>Agentes: un agente de investigación y un equipo de redacción orquestado por código</span><span class="tp" data-ref="s10"></span></div>
+    <div><span>11</span><span>Vigilar las leyes federales mexicanas y firmar las decisiones</span><span class="tp" data-ref="s11"></span></div>
+    <div><span>12</span><span>La interfaz del producto</span><span class="tp" data-ref="s12"></span></div>
+    <div><span>13</span><span>Registro de decisiones: 30 de diseño, 12 de ingeniería, 3 propuestas</span><span class="tp" data-ref="s13"></span></div>
+    <div><span>14</span><span>Evaluación I: detección de cambios en reformas reales</span><span class="tp" data-ref="s14"></span></div>
+    <div><span>15</span><span>Evaluación II: las funciones con modelos de lenguaje</span><span class="tp" data-ref="s15"></span></div>
+    <div><span>16</span><span>Revisión crítica: amenazas a la validez y límites</span><span class="tp" data-ref="s16"></span></div>
+    <div><span>17</span><span>Conclusión: respuestas a las preguntas de investigación y valor real</span><span class="tp" data-ref="s17"></span></div>
+    <div><span>—</span><span>Referencias</span><span class="tp" data-ref="sref"></span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:12px">Resumen</div>
+  <p>Las instituciones financieras supervisadas por la Comisión Nacional Bancaria y de Valores (CNBV) y por la Securities and Exchange
+    Commission (SEC) de Estados Unidos reciben un flujo constante de circulares, reglas y reformas de ley, y cada una puede exigir cambios en
+    contratos y procesos en un plazo de 30 a 180 días. Casi todo ese plazo se va en encontrar qué cambió y averiguar a qué afecta. Esta revisión
+    examina el Regulatory Change Analyzer, un sistema que ingiere publicaciones, detecta cambios a nivel de artículo o de inciso, los mapea a
+    los contratos de la institución y ofrece tres funciones con modelos de lenguaje (un chat con citas, un agente de investigación y un equipo
+    que redacta adendas) bajo una regla: el código determinista toma toda decisión que se pueda comprobar, y la salida del modelo se verifica
+    antes de que la vea una persona.</p>
+  <p>En 16 reformas reales (9 reglas de la SEC tomadas del eCFR y 7 casos de leyes federales mexicanas del DOF, con la verdad de referencia
+    tomada de las etiquetas oficiales de los incisos y de la lista de artículos de cada decreto), el detector pasó de 11/16 a 16/16 tras las
+    correcciones que impusieron los datos reales, y la precisión por artículo en las reformas mexicanas subió de 0.22 a 1.0. En un conjunto
+    pequeño y sintético de preguntas, la recuperación híbrida multilingüe elevó las respuestas citadas de 5/7 a 7/7 en dos modelos locales;
+    un brief cargado por código elevó las adendas que citan una cláusula real de 1–2/9 a 9/9, y ninguna cita inválida llegó a un usuario
+    después de añadir el validador. El hallazgo central: la detección y la procedencia pueden hacerse confiables por construcción; si un
+    impacto es correcto sigue necesitando a un oficial de cumplimiento, y ahora el sistema registra cuál de ellos decidió.</p>
+  <div class="kw"><span>gestión del cambio regulatorio</span><span>RegTech</span><span>detección de cambios</span><span>generación aumentada por recuperación</span>
+    <span>fundamentación de citas</span><span>agentes con herramientas</span><span>modelos locales</span><span>humano en el ciclo</span><span>CNBV</span><span>SEC</span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>Regulatory Change Analyzer · Una revisión académica · O. Pérez Bravo</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s1">
+  <div class="eyebrow">01 · Introducción</div>
+  <h1>Encontrar el cambio es <em>la parte cara</em></h1>
+  <p class="lead">Un equipo de cumplimiento rara vez falla porque no sepa interpretar una regla nueva. Falla porque la encontró tarde, leyó la
+    versión equivocada o después no puede demostrar quién decidió qué.</p>
+  <h2>1.1 Motivación</h2>
+  <p>Una SOFOM mexicana, un banco o una casa de bolsa con operaciones en Estados Unidos responde a varias fuentes a la vez: circulares de la
+    CNBV y la Circular Única, leyes federales reformadas por decreto en el <i>Diario Oficial de la Federación</i> (DOF), y reglas finales,
+    propuestas y cartas de no acción de la SEC. Cada publicación puede cambiar un límite, un plazo o una obligación de reporte que está escrita
+    en los contratos de la institución. El trabajo es a la vez repetitivo y de alto riesgo: leer publicaciones completas para hallar un cambio
+    de una palabra, cruzarlas a mano con la biblioteca de contratos y reconstruir la pista de auditoría cuando la pide un supervisor. Los
+    modelos generativos invitan a entregarle toda la tarea a un chatbot; esos mismos modelos citan fuentes que no existen y afirman cifras que
+    no están en el texto.</p>
+  <h2>1.2 Planteamiento del problema</h2>
+  <p>El proyecto pregunta si el ciclo de vida del cambio regulatorio (vigilar, filtrar, evaluar el impacto, decidir, documentar) puede
+    automatizarse hasta el momento de la decisión sin que ninguna afirmación inverificable llegue a la persona que decide, y manteniendo el
+    texto confidencial de los contratos en el equipo de la propia institución. Divide el trabajo entre el código determinista, que detecta y
+    mapea los cambios, y los modelos de lenguaje, que se usan solo donde la comprensión del lenguaje es insustituible y cuya salida revisa el código.</p>
+  <h2>1.3 Preguntas de investigación</h2>
+  <table>
+    <tr><th>PI</th><th>Pregunta</th><th>Se responde en</th></tr>
+    <tr><td>PI1</td><td>¿Pueden detectarse y clasificarse los cambios entre dos versiones de la misma regulación a nivel de su propia unidad jurídica, con la confiabilidad suficiente en reformas reales como para sustituir la lectura completa?</td><td>§7, §14</td></tr>
+    <tr><td>PI2</td><td>¿Pueden mapearse esos cambios a los contratos y cláusulas que afectan, entre español e inglés, con umbrales medidos y no adivinados?</td><td>§8, §15</td></tr>
+    <tr><td>PI3</td><td>¿Pueden sujetarse las funciones con modelos de lenguaje (chat, agente, redacción) a un contrato de citas que imponga el código, y cuánto cuesta en modelos locales pequeños?</td><td>§9, §10, §15</td></tr>
+    <tr><td>PI4</td><td>¿Produce el sistema evidencia útil para un supervisor: quién decidió, sobre qué y cuándo?</td><td>§11, §16</td></tr>
+    <tr><td>PI5</td><td>¿Cuál es el valor real del sistema hoy y qué queda sin verificar?</td><td>§16, §17</td></tr>
+  </table>
+  <h2>1.4 Contribuciones</h2>
+  <ul>
+    <li>Una arquitectura en la que toda decisión comprobable (qué documento es la versión anterior, qué cambió, qué regla se activa) es código, y los modelos solo escriben lenguaje (§6).</li>
+    <li>Una evaluación de la detección de cambios en 16 reformas reales de la SEC y del DOF con verdad de referencia oficial, no inferida, y los ocho defectos que expuso (§7, §14).</li>
+    <li>Un contrato de citas compartido por un chat RAG y un agente con herramientas, con la negativa escrita por código (§9), y un registro medido de lo que hicieron los modelos locales pequeños bajo él (§15).</li>
+    <li>Un vigilante semanal de 21 leyes financieras federales que respeta el sitio del publicador (§11), y revisores con nombre cuyas decisiones quedan firmadas (§11).</li>
+  </ul>
+  <h2>1.5 Alcance y convenciones</h2>
+  <p>La revisión cubre el repositorio al 22 de diciembre de 2026, después del pull request #13. No da asesoría legal ni juzga si algún impacto
+    es jurídicamente correcto. Los nombres técnicos en inglés del código y de los tipos de cambio se conservan tal como aparecen en el sistema.</p>
+  <div class="box">
+    <h4>Conflicto de interés</h4>
+    <p>El autor es el dueño del producto. Desde noviembre de 2026 la mayor parte del código, las pruebas, los casos de evaluación y los
+      documentos los escribió un agente de programación con IA por instrucción del dueño; ese mismo agente ejecutó las evaluaciones que aquí se
+      reportan. Por eso la revisión cita solo ejecuciones registradas y da a los fallos y a las ideas rechazadas el mismo peso que a los éxitos (§16).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>1 · Introducción</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s2">
+  <div class="eyebrow">02 · Contexto</div>
+  <h1>Dos reguladores, un ciclo de vida y <em>dónde se va el tiempo</em></h1>
+  <h2>2.1 Las fuentes</h2>
+  <table>
+    <tr><th>Fuente</th><th>Qué publica</th><th>Unidad de cambio</th><th>Problema de formato</th></tr>
+    <tr><td>CNBV</td><td>Circulares; resoluciones que modifican la Circular Única de Bancos (CUB)</td><td>Artículo</td><td>PDF; las reformas suelen reescribir artículos completos</td></tr>
+    <tr><td>DOF / Cámara de Diputados</td><td>Decretos que reforman leyes federales; textos vigentes con la fecha de última reforma</td><td>Artículo, con variantes "Bis", "Ter", "-A"</td><td>La capa de texto del PDF parte las palabras de forma distinta en cada versión</td></tr>
+    <tr><td>SEC (eCFR, Federal Register)</td><td>Reglas finales y propuestas, cartas de no acción</td><td>Inciso con letra: (a), (b)(1), (i)</td><td>Sin encabezados de artículo; el romano (i) choca con la letra i</td></tr>
+  </table>
+  <p>Dos hechos dan forma al diseño. Primero, "la versión anterior" de un documento es propiedad de la <i>regulación</i>, no de la fuente:
+    una circular de la CNBV sobre prevención de lavado de dinero no es la versión anterior de una circular sobre límites de SOFOM, aunque ambas
+    vengan de la CNBV en el mismo mes. Segundo, los cambios importantes son pequeños. Un límite que pasa de 20 % a 15 % en una disposición de 40
+    caracteres es una proporción de cambio de alrededor de 0.05, por debajo de casi cualquier umbral de "cambio significativo".</p>
+  <h2>2.2 El ciclo de vida del cumplimiento</h2>
+  <div class="flow">
+    <div class="st"><b>Vigilar</b>Monitorear fuentes oficiales</div><div class="ar">›</div>
+    <div class="st g"><b>Filtrar</b>¿Nos aplica? Registrar por qué</div><div class="ar">›</div>
+    <div class="st"><b>Evaluar impacto</b>Contratos, políticas, controles</div><div class="ar">›</div>
+    <div class="st gr"><b>Decidir</b>Aprobar la respuesta, firmada</div><div class="ar">›</div>
+    <div class="st"><b>Implementar</b>Responsables, plazos, evidencia</div><div class="ar">›</div>
+    <div class="st"><b>Reportar</b>Dirección, consejo, supervisor</div>
+  </div>
+  <p class="cap">Figura 1. Las seis etapas que describen las fuentes profesionales y de supervisión (RESEARCH.md §2). El sistema cubre la
+    vigilancia, la evaluación del impacto, la decisión y parte del reporte; el filtrado y el seguimiento de la implementación están propuestos (ADR-001, ADR-002).</p>
+  <h2>2.3 Lo que esperan los supervisores</h2>
+  <p>Los examinadores estadounidenses tratan la gestión del cambio como parte de la supervisión del consejo y la dirección: el sistema de
+    calificación de cumplimiento del consumidor del FFIEC (2016) la incluye, el manual de Compliance Management Systems de la OCC la enumera y
+    la FDIC espera que las acciones correctivas se implementen a tiempo y se reporten al consejo. Las plataformas comerciales de gestión del
+    cambio regulatorio coinciden en el mismo núcleo: recepción, filtrado de aplicabilidad, un registro de obligaciones con responsables y mapeo
+    a controles. Los equivalentes mexicanos (el <i>contralor normativo</i> de la CNBV y el programa anual de cumplimiento) no se verificaron en
+    la CUB vigente y así se señala.</p>
+  <h2>2.4 Modelos de lenguaje en este dominio</h2>
+  <p>Las mediciones publicadas sobre preguntas jurídicas muestran que los modelos generales alucinan en 58–88 % de las respuestas a preguntas
+    verificables, y las herramientas comerciales que ya usan recuperación en 17–33 %, incluidas respuestas cuyas fuentes reales no sostienen la
+    afirmación. Un proyecto hermano del mismo autor, Legal AI Assistant, encontró que los modelos pequeños a los que se les pide "di que no
+    sabes" se explican y responden de todos modos, y citan etiquetas que nunca vieron. Esos hallazgos se importaron aquí como reglas de diseño (§9).</p>
+  <div class="box gold">
+    <h4>Lo que el sistema no intenta</h4>
+    <p>No decide si un cambio aplica a la institución, si un impacto es jurídicamente correcto ni qué debe decir la adenda. Encuentra, mapea y
+      redacta; decide un oficial de cumplimiento, y la decisión queda registrada con su nombre.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>2 · Contexto</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s3">
+  <div class="eyebrow">03 · Valor de negocio</div>
+  <h1>Una hipótesis de valor, <em>todavía no una prueba</em></h1>
+  <p class="lead">El caso de negocio se basa en mover la capacidad de cumplimiento de producir información a evaluarla. Es plausible y las
+    mediciones del sistema lo sostienen en parte, pero no se ha medido en ninguna institución.</p>
+  <h2>3.1 Antes y después</h2>
+  <table>
+    <tr><th>Etapa</th><th>Antes</th><th>Con el analizador</th><th>Estado de la evidencia</th></tr>
+    <tr><td>Vigilancia</td><td>Revisiones manuales periódicas de los sitios del regulador</td><td>Ingesta diaria de CNBV y SEC; revisión semanal de 21 leyes federales</td><td><span class="badge b-acc">construido</span></td></tr>
+    <tr><td>Filtrado</td><td>Leer publicaciones completas</td><td>Solo los artículos o incisos que cambiaron, tipificados, contra la versión anterior de la misma regulación</td><td><span class="badge b-acc">medido, 16/16</span></td></tr>
+    <tr><td>Impacto</td><td>Semanas de cruce manual</td><td>Reglas y similitud de cláusulas señalan contratos y cláusulas con severidad</td><td><span class="badge b-pro">solo sintético</span></td></tr>
+    <tr><td>Decisión</td><td>Hilos de correo, atribución confusa</td><td>Aprobar, modificar o rechazar; firmado por un revisor con nombre</td><td><span class="badge b-acc">construido</span></td></tr>
+    <tr><td>Redacción</td><td>Página en blanco</td><td>Borrador de adenda que cita la circular y los números reales de cláusula, revisado por un segundo modelo</td><td><span class="badge b-pro">solo sintético</span></td></tr>
+    <tr><td>Evidencia</td><td>Se reconstruye para el supervisor</td><td>Pista de auditoría de solo inserción y exportaciones como subproducto</td><td><span class="badge b-acc">construido</span></td></tr>
+  </table>
+  <h2>3.2 Palancas de valor</h2>
+  <ol>
+    <li><b>Reasignación de capacidad.</b> El caso de negocio estima que 60–70 % de la capacidad de cumplimiento se va en leer y filtrar; reasignar una parte equivale a entre uno y uno y medio oficiales para un equipo de tres. Son referencias del sector, no ahorros medidos en un cliente.</li>
+    <li><b>Una ventana de descubrimiento más corta.</b> Si las cláusulas afectadas se conocen en horas, el plazo de 30–180 días se dedica a remediar.</li>
+    <li><b>Detección consistente.</b> Las mismas reglas corren sobre cada documento; el filtrado humano varía según el lector y la carga.</li>
+    <li><b>Evidencia sin costo marginal.</b> Quién vio qué, cuándo y qué decidió.</li>
+    <li><b>Señal temprana.</b> Las reglas propuestas y las cartas de no acción se vuelven señales de tendencia con un horizonte de 6–12 meses.</li>
+  </ol>
+  <h2>3.3 Estructura de costos</h2>
+  <table>
+    <tr><th>Concepto</th><th>Orden de magnitud</th><th>Nota</th></tr>
+    <tr><td>Infraestructura</td><td class="n">USD 100–450 / mes</td><td>Postgres y Redis gestionados, una instancia de la aplicación</td></tr>
+    <tr><td>IA local</td><td class="n">hardware ya existente</td><td>Una GPU de 8 GB corre bge-m3 y un modelo de 4B–26B; sin costo por consulta</td></tr>
+    <tr><td>Claude (opcional)</td><td class="n">centavos por consulta</td><td>Solo si una instalación lo habilita; nunca evaluado (§15)</td></tr>
+    <tr><td>Mantenimiento</td><td class="n">20–40 horas de desarrollo / año</td><td>Reglas, scrapers, recalibrar umbrales si cambia el modelo de embeddings</td></tr>
+  </table>
+  <h2>3.4 Posición</h2>
+  <p>Las plataformas comerciales (MetricStream, Diligent, SmartSuite, Riskonnect) ofrecen recepción, registros de obligaciones y mapeo a
+    controles a precios empresariales, por lo general como SaaS. Este sistema es más acotado: dos reguladores, contratos en lugar de controles,
+    sin registro de obligaciones. Sus rasgos distintivos son las diferencias por artículo sobre fuentes mexicanas, los modelos locales que
+    mantienen el texto de los contratos en sitio y la verificación de cada cita del modelo. Esos rasgos importan a una institución mexicana
+    mediana; no lo convierten en un sustituto de una plataforma GRC.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>3 · Valor de negocio</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s4">
+  <div class="eyebrow">04 · Marco teórico</div>
+  <h1>Los conceptos <em>de los que depende el diseño</em></h1>
+  <h2>4.1 Comparación de secuencias</h2>
+  <p>La detección de cambios usa <span class="mono">difflib.SequenceMatcher</span> de Python, un comparador al estilo Ratcliff–Obershelp que busca
+    los bloques coincidentes más largos y reporta una proporción de similitud 2M/T. La proporción es barata y determinista, pero mide
+    caracteres, no significado: el texto reacomodado, las palabras partidas o los incisos renumerados la bajan tanto como una reforma real.
+    Por eso el diseño compara a nivel de la unidad jurídica, normaliza el formato antes de comparar y decide "cambió" por palabras y no solo
+    por la proporción (§7).</p>
+  <h2>4.2 Recuperación densa, léxica y fusionada</h2>
+  <p>La generación aumentada por recuperación (Lewis et al., 2020) responde con fragmentos recuperados en el momento de la consulta y no con
+    los parámetros del modelo. La coincidencia léxica es exacta pero no cruza idiomas; los embeddings densos sí. bge-m3 (Chen et al., 2024) es
+    un modelo de embeddings multilingüe con una ventana de 8,192 tokens, así que una pregunta en inglés puede llegar a una circular en español.
+    Los dos brazos se combinan con fusión por rango recíproco (Cormack et al., 2009), puntuación = Σ 1/(k + rango) con k = 60, que usa solo
+    rangos y por eso no requiere calibrar un brazo contra el otro. Los empates se rompen por id para que las ejecuciones sean reproducibles.</p>
+  <h2>4.3 Umbrales de similitud</h2>
+  <p>La similitud coseno no tiene un umbral universal: su distribución depende del modelo, de los idiomas y de la longitud del texto. Un umbral
+    fijado para un modelo solo en inglés no significa nada para uno multilingüe. El diseño trata cada umbral como una medición sobre un
+    conjunto de sondas con preguntas cubiertas y no relacionadas, escrita junto a la constante y repetida cada vez que cambia el modelo.</p>
+  <h2>4.4 Fundamentación y abstención</h2>
+  <p>Un contrato de citas establece que una respuesta solo puede citar las fuentes que se le mostraron. Comprobarlo es una inclusión de
+    conjuntos, así que puede hacerlo una función pura. Lo que prueba es la procedencia, no la fidelidad: una etiqueta correcta pegada a una
+    paráfrasis errónea pasa igual. La abstención se trata como una salida del sistema, no del modelo; la respuesta selectiva a preguntas
+    (Kamath et al., 2020) muestra que la confianza del propio modelo es una mala guía para saber cuándo abstenerse.</p>
+  <h2>4.5 Agentes y flujos de trabajo</h2>
+  <p>Un agente con herramientas deja que el modelo elija qué consultas encadenar; un flujo de trabajo fija los pasos en código y llama al
+    modelo dentro de ellos. Los agentes sirven para preguntas cuyo camino no se conoce de antemano (circular → alerta → contrato → equivalente
+    de la SEC); los flujos, para tareas de estructura conocida (un borrador por contrato afectado y luego una revisión). El proyecto usa ambos
+    y deja la orquestación en código siempre que la decisión es determinista.</p>
+  <h2>4.6 Estadística para conjuntos de evaluación pequeños</h2>
+  <p>Con 7 a 16 casos por suite, las tasas tienen mucha incertidumbre. Esta revisión reporta intervalos exactos de Clopper–Pearson al 95 %:
+    7/7 es [59.0–100 %] y 5/7 es [29.0–96.3 %]. Dos ejecuciones cuyos intervalos se traslapan tanto no establecen por sí solas una mejora; la
+    evidencia sale de leer qué casos cambiaron y por qué.</p>
+  <div class="box">
+    <h4>Ciencia del diseño</h4>
+    <p>El proyecto sigue la investigación en ciencia del diseño (Hevner et al., 2004): construir un artefacto, evaluarlo contra criterios
+      explícitos y dejar que la evaluación cambie el artefacto. Cada cambio se registra como una decisión con su contexto y su consecuencia (Nygard, 2011).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>4 · Marco teórico</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s5">
+  <div class="eyebrow">05 · Metodología</div>
+  <h1>Ciencia del diseño <em>en dos fases</em></h1>
+  <h2>5.1 Fase 1: la construcción (abril–mayo de 2026)</h2>
+  <p>La primera versión se construyó en siete sprints en tres días, a partir de un plan de 12 semanas: ingesta, detección de cambios con
+    NLP, base de conocimiento y mapeo semántico, motor de recomendaciones e interfaz, revisión humana y exportación, integración y
+    endurecimiento, y análisis de tendencias. Se registraron treinta decisiones de diseño (<span class="mono">planning/Decisions.md</span>). El
+    resultado funcionaba con sus datos de demostración, pero nunca se había evaluado contra nada externo.</p>
+  <h2>5.2 Fase 2: medir y luego endurecer (noviembre–diciembre de 2026)</h2>
+  <p>La segunda fase partió de la evaluación. Se corrieron modelos locales a través de los endpoints reales; las lecciones de Legal AI
+    Assistant se importaron de una en una; se trajeron reformas reales para probar el detector; se vigiló al publicador de las leyes federales
+    mexicanas, y un estudio documental de lo que necesita un analista de cumplimiento produjo tres decisiones propuestas y un prerrequisito,
+    los usuarios con nombre, que después se construyó. Doce decisiones de ingeniería (ED-01 a ED-12) registran esta fase.</p>
+  <div class="flow">
+    <div class="st"><b>23–25 abr</b>Siete sprints: pipeline, UI, chat, adendas, tendencias</div><div class="ar">›</div>
+    <div class="st"><b>24–25 nov</b>CI; agentes; evals con modelos locales; fundamentación, bge-m3</div><div class="ar">›</div>
+    <div class="st g"><b>27 nov</b>Reformas reales de SEC y DOF: 8 defectos hallados y corregidos</div><div class="ar">›</div>
+    <div class="st"><b>9–11 dic</b>Vigilante de leyes mexicanas; investigación del analista, ADR-001–003</div><div class="ar">›</div>
+    <div class="st gr"><b>21–22 dic</b>Usuarios con nombre, revisiones firmadas; PR #13 integrado</div>
+  </div>
+  <p class="cap">Figura 2. Cronología a partir del historial de git. La fase 2 se entregó en cuatro pull requests (#7, #8, #12, #13).</p>
+  <h2>5.3 Protocolo de evaluación</h2>
+  <ul>
+    <li><b>A través del sistema real.</b> Las evaluaciones de modelos llaman a los endpoints HTTP mediante un transporte en proceso; no se simula nada salvo la red.</li>
+    <li><b>Calificadas por código.</b> Ningún modelo juzga a otro. Los calificadores tienen sus propias pruebas unitarias, y las salidas guardadas pueden recalificarse sin llamar a un modelo.</li>
+    <li><b>Un cambio por brazo.</b> Cada lección importada se midió por separado, así que cada movimiento de una métrica tiene una sola causa.</li>
+    <li><b>Registradas con el código.</b> Cada ejecución guarda el commit, si el árbol tenía cambios sin confirmar, el modo de recuperación y cada respuesta.</li>
+    <li><b>Verdad de referencia oficial cuando es posible.</b> Las etiquetas de inciso de la SEC y la lista de artículos reformados del propio decreto del DOF, calculadas sin el NLP de la aplicación.</li>
+    <li><b>Aisladas.</b> Las evaluaciones y las pruebas de integración corren sobre un Postgres desechable cuyo nombre debe terminar en <span class="mono">_test</span> o <span class="mono">_eval</span>, porque vacían todas las tablas.</li>
+  </ul>
+  <h2>5.4 Tamaño del artefacto</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">7.9k</div><div class="l">líneas de Python de la aplicación</div></div>
+    <div class="stat"><div class="v">3.6k</div><div class="l">líneas de pruebas · 310 pruebas de backend</div></div>
+    <div class="stat"><div class="v">1.6k</div><div class="l">líneas del arnés de evaluación</div></div>
+    <div class="stat"><div class="v">5.1k</div><div class="l">líneas de TypeScript · 12 páginas</div></div>
+  </div>
+  <p class="small muted">Conteos al 22 de diciembre de 2026: 286 pruebas unitarias y 24 de integración, 13 pruebas de frontend, 16 routers de API.
+    La CI corre lint, pruebas unitarias, integración sobre un servicio con pgvector, pruebas y build del frontend, CodeQL y una prueba de humo del build de Docker.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>5 · Metodología</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s6">
+  <div class="eyebrow">06 · Arquitectura</div>
+  <h1>De la publicación <em>a la decisión firmada</em></h1>
+  <p class="lead">Un servicio FastAPI por capas sobre PostgreSQL con pgvector. Los routers manejan HTTP y roles, los servicios orquestan y los
+    repositorios son dueños del SQL. Los modelos son opcionales: sin ninguno, la ingesta, las diferencias, el mapeo por reglas, la revisión y la auditoría siguen funcionando.</p>
+  <div class="flow">
+    <div class="st"><b>Ingerir</b>CNBV, SEC, DOF; dedup por SHA-1 de la URL</div><div class="ar">›</div>
+    <div class="st"><b>Línea base</b>Misma regulación, por número de circular o nombre de ley</div><div class="ar">›</div>
+    <div class="st"><b>Comparar y tipificar</b>Por artículo o inciso; seis tipos de cambio</div><div class="ar">›</div>
+    <div class="st"><b>Mapear</b>8 reglas + similitud de cláusulas (bge-m3)</div><div class="ar">›</div>
+    <div class="st gr"><b>Revisar</b>Aprobar / modificar / rechazar, firmado</div><div class="ar">›</div>
+    <div class="st g"><b>Derivar</b>Mapa de calor, tendencias, exportes, tareas</div>
+  </div>
+  <p class="cap">Figura 3. El pipeline. Cada paso escribe en una bitácora de auditoría de solo inserción.</p>
+  <h2>6.1 Componentes</h2>
+  <table>
+    <tr><th>Capa</th><th>Ruta</th><th>Responsabilidad</th></tr>
+    <tr><td>API HTTP</td><td class="mono">src/api/routers/</td><td>16 routers; un rol en cada ruta salvo <span class="mono">/health</span>; SSE para streaming</td></tr>
+    <tr><td>Ingesta</td><td class="mono">src/ingestion/</td><td>Scrapers de CNBV y SEC; PDF y DOCX procesados fuera del event loop</td></tr>
+    <tr><td>NLP</td><td class="mono">src/nlp/</td><td>Divisor de secciones, comparador, extractor, clasificador, identidad de la regulación, extractor de tendencias</td></tr>
+    <tr><td>Mapeo</td><td class="mono">src/mapping/</td><td>Reglas R001–R008, embedder (punto de entrada único), mapeadores de cláusulas y entre jurisdicciones</td></tr>
+    <tr><td>Recuperación, fundamentación</td><td class="mono">services/retrieval.py, grounding.py</td><td>Búsqueda híbrida compartida por chat y agente; validador de citas y negativa del sistema</td></tr>
+    <tr><td>Acceso a LLM</td><td class="mono">services/llm.py, ollama_client.py</td><td>Una interfaz sobre Claude y Ollama</td></tr>
+    <tr><td>Agentes</td><td class="mono">src/agents/</td><td>Ciclo de herramientas, 7 herramientas de solo lectura, agente de investigación, equipo de redacción</td></tr>
+    <tr><td>Worker</td><td class="mono">src/worker.py</td><td>Celery beat: scraping diario, revisión semanal de leyes mexicanas</td></tr>
+    <tr><td>Autenticación</td><td class="mono">src/auth/</td><td>Usuarios con nombre y llaves personales; llaves de servicio; cuatro roles</td></tr>
+  </table>
+  <h2>6.2 Modelo de datos</h2>
+  <p>Los documentos tienen cambios; los cambios generan elementos de impacto agrupados en alertas; los contratos tienen cláusulas, y un
+    elemento de impacto puede apuntar a la cláusula afectada. Cambios y cláusulas llevan una columna <span class="mono">vector(EMBEDDING_DIM)</span>,
+    1024 para bge-m3, con un índice HNSW en las cláusulas. Los vínculos entre jurisdicciones emparejan un cambio de la CNBV con uno de la SEC.
+    Los usuarios firman los elementos de impacto (<span class="mono">reviewed_by_id</span> más una copia del nombre). Toda fecha es
+    <span class="mono">timestamptz</span> en UTC. El esquema viene de <span class="mono">create_all</span>; seis migraciones idempotentes de Alembic añaden
+    índices, el cambio de dimensión, la marca de línea base y los usuarios.</p>
+  <h2>6.3 Fronteras que protege el diseño</h2>
+  <table>
+    <tr><th>Frontera</th><th>Mecanismo</th><th>Lo garantiza</th></tr>
+    <tr><td>Toda ruta tiene un rol</td><td>Dependencia viewer · analyst · compliance_officer · admin</td><td>Una prueba que recorre todas las rutas</td></tr>
+    <tr><td>Los modelos nunca escriben datos</td><td>Herramientas de agente solo SELECT, entradas validadas con <span class="mono">extra="forbid"</span></td><td>Pruebas de herramientas; revisión</td></tr>
+    <tr><td>Decide una persona</td><td>Revisar exige llave personal; las llaves de servicio se rechazan</td><td><span class="mono">require_person</span>; prueba de integración</td></tr>
+    <tr><td>El texto de los contratos no sale</td><td>Embeddings y LLM por defecto en Ollama local; Claude es opcional</td><td>Configuración</td></tr>
+    <tr><td>El event loop nunca se bloquea</td><td>Embeddings, difflib y PDF en <span class="mono">asyncio.to_thread</span></td><td>Convención, revisión</td></tr>
+    <tr><td>Texto no confiable en los PDF</td><td>Todo texto dinámico de ReportLab se escapa</td><td>Pruebas de exportación con marcado en nombres</td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>6 · Arquitectura</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s7">
+  <div class="eyebrow">07 · Detección de cambios</div>
+  <h1>Identidad, unidades y <em>formato que no es ley</em></h1>
+  <p class="lead">Detectar un cambio exige tres decisiones antes de comparar nada: qué documento anterior es la versión previa, cuál es la
+    unidad de comparación y qué diferencias son formato y no ley.</p>
+  <h2>7.1 La versión previa es la misma regulación (ED-01)</h2>
+  <p>La primera versión comparaba cada circular con la circular anterior de la misma fuente. La Circular 15/2025 (PLD) se comparó con la
+    Circular 12/2025 (límites de SOFOM), lo que produjo alertas de "sección eliminada (posible derogación)" y confundió a ambos modelos locales
+    en las evaluaciones. <span class="mono">regulation_id.py</span> deriva ahora una clave del título (<span class="mono">circular:12/2025</span>,
+    <span class="mono">circular-unica:bancos</span>, <span class="mono">cfr:17:240.15c6-1</span>, <span class="mono">law:ley del mercado de valores</span>), y un
+    documento solo se compara con el documento anterior más reciente que tenga la misma clave. Un título sin clave no tiene línea base y se
+    analiza como nuevo: más ruido, pero no puede inventar una derogación.</p>
+  <h2>7.2 Cada jurisdicción tiene su propia unidad</h2>
+  <p>Las circulares de la CNBV y las leyes mexicanas se dividen por <i>Artículo</i>. Las secciones del CFR no tienen esos encabezados, solo incisos
+    con letra. Sin ellos, toda la sección era un bloque, una reforma de una palabra quedaba bajo el umbral y a los revisores se les mostraba la
+    sección completa cuando había cambiado entre 20 y 76 %. El divisor sigue ahora la secuencia de incisos, para no leer el romano (i) como la
+    letra i después de (h). La identidad de un artículo incluye su sufijo: "107 Bis" y "17-H" son artículos distintos, no el artículo base.</p>
+  <h2>7.3 Los cambios pequeños son los importantes</h2>
+  <p>Un umbral de modificación de 0.30 descartaba un cambio de 20 % a 15 % en una disposición corta; ahora es 0.02, y cuentan las disposiciones
+    de menos de 60 caracteres. Las cifras se emparejan por posición (la N-ésima cifra anterior con la N-ésima nueva) y no por ventana de
+    contexto, porque dos porcentajes en una misma oración corta comparten ventana.</p>
+  <h2>7.4 El texto del PDF no es el texto de la ley</h2>
+  <p>En cinco reformas reales del DOF, la primera ejecución señaló 100, 173, 64 y 32 artículos cuando habían cambiado entre 1 y 12. Dos causas
+    explicaron casi todo. La capa de texto del PDF parte las palabras al azar y de forma distinta en cada versión ("fo ndo", "Valore s"): eso
+    solo produjo 99 de las 100 falsas alertas en el caso del Código Fiscal. Y los números de artículo perdían su sufijo, lo que fundía las
+    variantes con el artículo base. Comparar palabras sin separadores, conservar los sufijos y quitar los encabezados de página y las notas
+    "Párrafo reformado DOF" del publicador hizo que cada caso señalara exactamente los artículos del decreto.</p>
+  <h2>7.5 Clasificar la edición, no la disposición</h2>
+  <p>Se asignan seis tipos: new_requirement, limit_modification, repeal, clarification, deadline, other. Casi toda disposición contiene
+    "deberán" o "shall", así que las palabras clave sobre el texto completo tipificaban "dentro de 10 días" → "dentro de cinco días hábiles"
+    como un requisito nuevo. En las disposiciones modificadas, el clasificador lee ahora las palabras editadas con un poco de contexto: un
+    monto cambiado es una modificación de límite y un periodo cambiado, un plazo. Solo las reescrituras grandes usan las reglas sobre el texto completo.</p>
+  <div class="box red">
+    <h4>Límites conocidos</h4>
+    <ul>
+      <li>Los incisos renumerados cuentan como modificados (T+1: el antiguo (b)(2) pasó a ser (b)(3)).</li>
+      <li>La división por incisos supone un inciso por línea, como lo entrega el eCFR y quizá no un comunicado de prensa.</li>
+      <li>Los <i>transitorios</i> del decreto, que traen las fechas de entrada en vigor, se eliminan junto con los añadidos del publicador y no se analizan.</li>
+    </ul>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>7 · Detección de cambios</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s8">
+  <div class="eyebrow">08 · Mapeo de impacto y recuperación</div>
+  <h1>Reglas para tipos de contrato, embeddings para <em>cláusulas reformuladas</em></h1>
+  <h2>8.1 Dos caminos independientes</h2>
+  <p>El mapeo de impacto sigue dos caminos cuyos resultados se combinan en elementos de impacto. El <b>motor de reglas</b> tiene ocho reglas
+    bilingües (R001–R008: SOFOM y crédito, derivados, PLD, privacidad de datos, fintech, reportes, capital y Basilea, fondos de inversión) que
+    señalan contratos por tipo y área. Es auditable y atrapa los casos obvios, pero no puede apuntar a una cláusula. La <b>similitud de
+    cláusulas</b> calcula embeddings de cada cambio y cada cláusula con bge-m3 y señala los pares por encima de un umbral, lo que atrapa
+    reformulaciones entre idiomas ("exposure limit" frente a "límite de contraparte"). Los patrones en español necesitaron plurales:
+    <span class="mono">fondo de inversión</span> no coincidía con "fondos de inversión".</p>
+  <h2>8.2 Cambiar el modelo rompió todos los umbrales (ED-07)</h2>
+  <p>La primera versión usaba all-MiniLM-L6-v2, un modelo solo en inglés, con umbrales de 0.65 (media) y 0.80 (alta). Las circulares están en
+    español y muchas preguntas en inglés, así que las preguntas en inglés no recuperaban nada y ambos modelos locales rechazaron, con razón, 2
+    de 5 preguntas con respuesta. Cambiar a bge-m3 arregló la recuperación, pero con él el mejor par cambio × cláusula entre idiomas puntuó
+    0.675: con los umbrales anteriores casi nada se habría mapeado. Los umbrales se volvieron a medir.</p>
+  <table>
+    <tr><th>Objetivo</th><th>Preguntas cubiertas → elemento correcto</th><th>Preguntas no relacionadas → mejor elemento</th><th class="n">Umbral</th></tr>
+    <tr><td>Cambios regulatorios (chat, agente)</td><td>0.577 – 0.853</td><td>≤ 0.50</td><td class="n"><b>0.52</b></td></tr>
+    <tr><td>Cláusulas de contrato (chat, agente)</td><td>aciertos relevantes 0.51 – 0.58</td><td>≤ 0.535</td><td class="n"><b>0.55</b></td></tr>
+    <tr><td>Mapeador de cláusulas, media / alta</td><td colspan="2">132 pares cambio × cláusula: máximo 0.675, mediana 0.50; los seis pares ≥ 0.60 eran coincidencias reales al leerlos</td><td class="n"><b>0.60 / 0.70</b></td></tr>
+    <tr><td>Entre jurisdicciones</td><td colspan="2">no se volvió a medir: el corpus de evaluación no tiene datos de la SEC</td><td class="n">0.60</td></tr>
+  </table>
+  <p class="cap">Tabla 1. Umbrales de similitud medidos con 9 preguntas de evaluación y 6 sondas no relacionadas, en español e inglés (APPLIED_AI.md §3).</p>
+  <h2>8.3 Recuperación híbrida</h2>
+  <p>El chat y las herramientas de búsqueda del agente comparten un recuperador: un brazo semántico (coseno de bge-m3 sobre el umbral, top 20)
+    y un brazo de palabras clave (conteo de coincidencias ILIKE, top 20), fusionados por RRF con k = 60, que devuelve los 5 mejores cambios y
+    las 3 mejores cláusulas. Si el modelo de embeddings no está disponible, el brazo semántico queda vacío y la recuperación cae a palabras
+    clave; las pruebas fuerzan ese modo para que un Ollama encendido en la máquina del desarrollador nunca cambie los resultados.</p>
+  <h2>8.4 Defectos de infraestructura hallados al correr la aplicación</h2>
+  <ul>
+    <li><b>La dimensión como configuración (ED-08).</b> <span class="mono">EMBEDDING_DIM</span> fija el tamaño de las columnas de pgvector; una migración las redimensiona vaciando los vectores, nunca truncándolos ni rellenándolos, y una comprobación al arrancar desactiva los embeddings si no coinciden, en lugar de hacer fallar cada inserción.</li>
+    <li><b>Los vectores no son cadenas (ED-09).</b> pgvector devuelve arreglos de numpy, y <span class="mono">str()</span> abrevia los arreglos de más de 1,000 elementos como <span class="mono">[a b ... z]</span>. Con 384 dimensiones nunca se notó; con 1024 la consulta del mapeo entre jurisdicciones dejó de interpretarse. Solo se encontró al lanzar la demo con datos reales.</li>
+  </ul>
+  <div class="box gold">
+    <h4>Pendiente</h4>
+    <p>El top 5 es un presupuesto que se encoge al crecer el corpus: al añadir tres documentos de la SEC a la base de demostración, el artículo
+      con el umbral de PLD salió del top 5 y el modelo se negó con razón. No se ha medido top 5 contra top 8 en un corpus más grande.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>8 · Mapeo de impacto y recuperación</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s9">
+  <div class="eyebrow">09 · Fundamentación</div>
+  <h1>El modelo se verifica, <em>no se le cree</em></h1>
+  <p class="lead">El chat y el agente de investigación responden con etiquetas como [REG-2] o [CON-1] que apuntan a las fuentes que se les
+    mostraron. Una función pura revisa esas etiquetas antes de aceptar la respuesta (ED-05, importado de Legal AI ADR-007).</p>
+  <div class="flow">
+    <div class="st"><b>Recuperar</b>Búsqueda híbrida</div><div class="ar">›</div>
+    <div class="st r"><b>Nada encontrado</b>Negativa fija; no se llama al modelo</div><div class="ar">›</div>
+    <div class="st"><b>Generar</b>Respuesta con etiquetas REG-n / CON-n</div><div class="ar">›</div>
+    <div class="st g"><b>Validar</b>Etiquetas ⊆ mostradas; ≥ 1 cita; sin marcadores</div><div class="ar">›</div>
+    <div class="st"><b>Reintentar una vez</b>Retroalimentación escrita por código</div><div class="ar">›</div>
+    <div class="st gr"><b>Responder o negarse</b>Texto de negativa fijo, en el idioma del usuario</div>
+  </div>
+  <p class="cap">Figura 4. La frontera de fundamentación, compartida por el chat RAG y el agente de investigación.</p>
+  <h2>9.1 Reglas</h2>
+  <ol>
+    <li><b>Sin fuentes no hay llamada al modelo.</b> Si la recuperación no devuelve nada, el sistema responde con una negativa fija en el idioma de la pregunta.</li>
+    <li><b>La validación es una comprobación de conjuntos.</b> Cada etiqueta debe estar entre las fuentes mostradas; los marcadores de ejemplo como [REG-N] se rechazan; se exige al menos una cita.</li>
+    <li><b>Una regeneración.</b> El modelo recibe retroalimentación escrita por código: qué etiquetas eran inválidas y cuáles se permiten.</li>
+    <li><b>Después se niega el sistema.</b> Si la segunda respuesta falla, o si el modelo se negó en prosa, el sistema escribe la negativa. El modelo nunca la redacta, porque a un modelo al que se le pide "di que no sabes" se explica y responde de todos modos.</li>
+    <li><b>La interfaz descarta el texto reemplazado.</b> Un evento <span class="mono">reset</span> le dice al cliente que descarte lo transmitido; cada stream termina con exactamente un <span class="mono">done</span> o un <span class="mono">error</span>.</li>
+  </ol>
+  <h2>9.2 Lo que prueba y lo que no</h2>
+  <p>Tras añadir el validador, ninguna cita inválida llegó a un usuario en ninguna ejecución; antes, qwen había citado un [CON-7] que nunca se le
+    mostró. El validador prueba la procedencia: cada fuente citada se recuperó en esta consulta. No prueba la fidelidad: una etiqueta correcta
+    sobre una paráfrasis invertida pasa. Ese riesgo residual es la razón de que toda salida sea una recomendación que revisa una persona, y de
+    que el equipo de redacción tenga un revisor aparte (§10).</p>
+  <h2>9.3 Una interfaz sobre dos proveedores (ED-04)</h2>
+  <p><span class="mono">llm.get_client()</span> devuelve el cliente asíncrono de Anthropic o un adaptador de Ollama con la misma superficie
+    <span class="mono">messages.stream()</span> y <span class="mono">messages.create()</span>, así que el código de cada función no sabe qué proveedor lo
+    ejecuta. El adaptador traduce las llamadas a herramientas y la salida con esquema JSON, fuerza temperatura 0 con semilla fija y apaga el
+    razonamiento extendido. Una peculiaridad necesitó un arreglo en el adaptador y no en el prompt: con herramientas y un formato JSON en la
+    misma petición, qwen no producía nada hasta agotar max_tokens. Esos turnos corren ahora en dos fases, primero herramientas y el esquema solo
+    si no se llamó a ninguna, sumando el consumo.</p>
+  <h2>9.4 Darle al modelo la fuente, no una etiqueta de ella</h2>
+  <p>El prompt de la adenda en una sola llamada llevaba al principio solo el resumen de la diferencia, <span class="mono">content modified
+    (ratio=0.96)</span>. qwen lo convirtió en una obligación de "índice de capital neto de 96 %". El prompt lleva ahora el texto de la regulación,
+    y las métricas internas se quitan de todo lo que lee un modelo.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>9 · Fundamentación</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s10">
+  <div class="eyebrow">10 · Agentes</div>
+  <h1>Un agente de investigación y un equipo de redacción <em>orquestado por código</em></h1>
+  <h2>10.1 El agente de investigación (ED-02)</h2>
+  <p>Algunas preguntas requieren varias consultas: ¿a qué contratos afecta la Circular 12/2025 y cuál es el equivalente de la SEC? El agente
+    corre un ciclo de herramientas propio dentro del proceso de la API: transmite texto, ejecuta las llamadas en secuencia, devuelve los
+    resultados y se detiene al terminar el turno, ante una negativa, al agotar max_tokens o a los diez pasos. Sus siete herramientas (buscar
+    regulaciones, abrir un cambio, vínculos entre jurisdicciones, buscar cláusulas, abrir un contrato, listar y abrir alertas) son todas
+    <span class="mono">SELECT</span>, validadas con pydantic y <span class="mono">extra="forbid"</span>, y truncadas a 12,000 caracteres. Un error de
+    herramienta vuelve al modelo como resultado <span class="mono">is_error</span>. La respuesta final pasa por el mismo validador que el chat.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/chat-agent.png" alt="Agente de investigación"><p class="cap">Figura 5. El agente (gemma) lista y abre alertas, busca cláusulas, se recupera de una consulta fallida y responde con citas validadas.</p></div>
+    <div class="fig"><img class="shot" src="../img/addendum-team-progress.png" alt="Equipo de redacción"><p class="cap">Figura 6. El equipo de redacción: un redactor por contrato afectado; el borrador ISDA pasó en la ronda 2 tras dos observaciones del revisor.</p></div>
+  </div>
+  <h2>10.2 El equipo de redacción (ED-03, ED-06)</h2>
+  <p>Para una alerta de impacto, código asyncio simple lanza un subagente redactor por contrato afectado, tres a la vez. Un revisor
+    independiente evalúa cinco criterios (cobertura, exactitud, fidelidad, consistencia, forma) y devuelve observaciones restringidas por un
+    esquema JSON; las de nivel bloqueante y mayor devuelven el borrador al mismo redactor, hasta dos revisiones. Los borradores con
+    observaciones abiertas se marcan, nunca se ocultan. Los subagentes paralelos comparten una sesión de base de datos, serializada con un
+    <span class="mono">asyncio.Lock</span> mientras las lentas llamadas al modelo se traslapan.</p>
+  <p>Se rechazó un orquestador basado en LLM: solo volvería a decidir algo determinista (un redactor por contrato) con más costo y latencia.</p>
+  <h2>10.3 Lo que hicieron en realidad los modelos pequeños</h2>
+  <table>
+    <tr><th>Observación</th><th>Consecuencia para el diseño</th></tr>
+    <tr><td>El redactor de gemma hizo 0 llamadas a herramientas e inventó "Cláusula [X]"; solo 1/9 (qwen) y 2/9 (gemma) borradores en una llamada nombraban una cláusula real</td><td>El brief carga ahora por código todas las cláusulas del contrato (8,000 caracteres) y hasta 3,000 caracteres de la regulación; las herramientas pasaron a ser opcionales. Cláusulas reales: 9/9 en ambos</td></tr>
+    <tr><td>El revisor de qwen aprobó todos los borradores en la ronda 1</td><td>"Aprobado por el revisor" no se cuenta como calidad cuando el revisor es un modelo pequeño; con gemma el revisor detectó una obligación inventada y una cláusula inexistente</td></tr>
+    <tr><td>qwen se rindió en las preguntas de varios saltos (5/9 en todas las ejecuciones)</td><td>La elección de modelo por tarea sigue abierta; gemma resolvió todos los casos de varios saltos</td></tr>
+  </table>
+  <div class="box">
+    <h4>La regla detrás de ambos agentes</h4>
+    <p>El pipeline recupera; el modelo escribe. Todo lo que la salida deba citar lo carga el código. Las herramientas son para lo que de verdad es opcional.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>10 · Agentes</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s11">
+  <div class="eyebrow">11 · Fuentes y rendición de cuentas</div>
+  <h1>Vigilar la ley federal mexicana y <em>firmar las decisiones</em></h1>
+  <h2>11.1 Un vigilante semanal de 21 leyes financieras federales (ED-11)</h2>
+  <p>Las reformas a las leyes federales mexicanas solo llegaban a la aplicación si alguien las subía. La Cámara de Diputados publica un índice
+    de todas las leyes federales con la fecha de su última reforma, así que una sola petición dice qué leyes cambiaron. El vigilante corre los
+    lunes (Celery beat) y a demanda. Revisa un registro cerrado de 21 leyes financieras y descarga una ley solo cuando la fecha del índice es
+    más reciente que la versión guardada <i>y</i> la fecha "Última reforma publicada DOF" del propio PDF lo confirma; si no, la ley queda como
+    pendiente. La primera versión de cada ley se guarda como línea base y nunca se analiza; las versiones siguientes enlazan al decreto del DOF
+    y se comparan artículo por artículo con la anterior, y después se analizan y mapean.</p>
+  <table>
+    <tr><th>Propiedad</th><th>Valor</th></tr>
+    <tr><td>Primera ejecución</td><td>unos 2.5 minutos; 21 líneas base guardadas (verificado contra el sitio real, 9 de diciembre de 2026)</td></tr>
+    <tr><td>Una ejecución sin cambios</td><td>una petición</td></tr>
+    <tr><td>Conducta en la red</td><td>User-Agent genérico; peticiones secuenciales con pausa; un 403 o 429 se registra y nunca se evade; verificación del formato del índice</td></tr>
+    <tr><td>Sin cubrir</td><td>los 32 estados (no hay una fuente oficial común: un sitio no respondió y otro contesta 403 a clientes automatizados); la CUB</td></tr>
+  </table>
+  <p>El texto vigente es una referencia; el texto oficial es el decreto del DOF, y el análisis enlaza a él.</p>
+  <h2>11.2 Usuarios con nombre y revisiones firmadas (ED-12)</h2>
+  <p>Un estudio documental de lo que necesita un analista de cumplimiento (§13.3) encontró un prerrequisito antes de cualquier función nueva:
+    una llave de API correspondía a un rol, no a una persona, así que las decisiones de revisión guardaban notas y hora pero no quién decidió.
+    El plan de negocio afirmaba que cada decisión quedaba atribuida por nombre; no era así. La solución:</p>
+  <ul>
+    <li><b>Llaves personales.</b> Cada usuario recibe <span class="mono">rca_</span> más 256 bits aleatorios, que se muestran una sola vez al crearla o rotarla. Solo se guarda el resumen SHA-256: la llave es aleatoria, así que no hace falta sal ni un hash lento, y la búsqueda es una coincidencia indexada. Los usuarios se desactivan, nunca se borran.</li>
+    <li><b>Principales.</b> Cada petición se resuelve en un principal con rol, tipo (usuario, servicio, desarrollo) y nombre. Las llaves de <span class="mono">API_KEYS</span> siguen como llaves de servicio, un rol sin persona, y no pueden firmar una revisión.</li>
+    <li><b>Revisiones firmadas.</b> Una revisión guarda el id del revisor y una copia del nombre, para que un cambio de nombre posterior no reescriba la historia; la bitácora registra el correo; las exportaciones muestran el nombre.</li>
+    <li><b>Arranque.</b> La autenticación solo está apagada mientras no haya llaves de servicio ni se haya creado nunca un usuario. El primer usuario debe ser administrador; desactivar usuarios nunca vuelve a apagar la autenticación.</li>
+    <li><b>Navegador.</b> La llave se guarda solo en memoria y se envía en cada llamada; las descargas usan fetch y un blob, porque un enlace no puede enviar un encabezado.</li>
+  </ul>
+  <div class="box gold">
+    <h4>Dos hallazgos de seguridad y cómo se atendieron</h4>
+    <p>CodeQL señaló que guardar la llave en sessionStorage la deja legible para cualquier script inyectado: la llave pasó a memoria, a costa de
+      cerrar la sesión al recargar. CodeQL también señaló SHA-256 como hash débil de contraseñas: se descartó como falso positivo, porque la
+      entrada es un token aleatorio de 256 bits y no una contraseña, y el razonamiento quedó en ED-12.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>11 · Fuentes y rendición de cuentas</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s12">
+  <div class="eyebrow">12 · Interfaz del producto</div>
+  <h1>Doce páginas construidas alrededor <em>de la cola de revisión</em></h1>
+  <p class="lead">Una aplicación de una sola página con React, Vite y Tailwind. Cada llamada pasa por un único helper de fetch autenticado;
+    las funciones con streaming usan eventos enviados por el servidor cuya forma es un contrato probado con la interfaz.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/alerts.png" alt="Alertas de impacto"><p class="cap">Figura 7. Alertas de impacto: cada artículo que cambió, su tipo y severidad, y los contratos y cláusulas que toca.</p></div>
+    <div class="fig"><img class="shot" src="../img/reviews.png" alt="Cola de revisión"><p class="cap">Figura 8. La cola de revisión: aprobar, modificar o rechazar, con notas; la decisión queda registrada con el nombre del revisor que inició sesión.</p></div>
+  </div>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/heatmap.png" alt="Mapa de calor de riesgo"><p class="cap">Figura 9. Mapa de calor de riesgo por área, derivado de los mismos datos de impacto.</p></div>
+    <div class="fig"><img class="shot" src="../img/chat-rag.png" alt="Respuesta citada"><p class="cap">Figura 10. Chat de políticas: una respuesta cuyas etiquetas se validaron todas contra las fuentes mostradas al modelo.</p></div>
+  </div>
+  <table>
+    <tr><th>Página</th><th>Propósito</th><th>Rol mínimo</th></tr>
+    <tr><td>Dashboard, Documents, Pipeline</td><td>Qué llegó, qué se analizó, ejecutar el pipeline</td><td>viewer (ejecutar: analyst)</td></tr>
+    <tr><td>Alerts, Reviews</td><td>Elementos de impacto y la cola de decisión</td><td>viewer (decidir: compliance officer)</td></tr>
+    <tr><td>Heatmap, Trends, Cross-mapping</td><td>Vistas derivadas</td><td>viewer</td></tr>
+    <tr><td>Chat, Addendum</td><td>Respuestas citadas, agente de investigación, equipo de redacción</td><td>analyst (consume tokens)</td></tr>
+    <tr><td>Audit log, Users</td><td>Evidencia; gestión de usuarios</td><td>viewer; admin</td></tr>
+  </table>
+  <p class="small">Las respuestas del chat se muestran como Markdown sin HTML crudo. Las exportaciones (XLSX, PDF, DOCX) exigen el rol de oficial de
+    cumplimiento y ahora incluyen una columna "Reviewed by". Las capturas se tomaron de la demo local con el corpus sintético; la interfaz está en inglés.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · Interfaz del producto</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s13">
+  <div class="eyebrow">13 · Registro de decisiones</div>
+  <h1>30 decisiones de diseño, 12 de ingeniería, <em>3 propuestas</em></h1>
+  <h2>13.1 Fase 1: decisiones de diseño (selección)</h2>
+  <table>
+    <tr><th>#</th><th>Decisión</th><th>Estado hoy</th></tr>
+    <tr><td>2</td><td>PostgreSQL 16 con pgvector: un solo almacén para filas y vectores</td><td><span class="badge b-acc">vigente</span></td></tr>
+    <tr><td>5–6</td><td>all-MiniLM-L6-v2, <span class="mono">vector(384)</span></td><td><span class="badge b-sup">sustituida por ED-07, ED-08</span></td></tr>
+    <tr><td>7</td><td>Mapeo de impacto por dos caminos: búsqueda semántica más motor de reglas</td><td><span class="badge b-acc">vigente</span></td></tr>
+    <tr><td>8</td><td>Umbrales 0.65 / 0.80, piso de RAG 0.35</td><td><span class="badge b-sup">sustituida: umbrales medidos</span></td></tr>
+    <tr><td>9</td><td>difflib con umbral de modificación de 0.02</td><td><span class="badge b-acc">vigente, con otras unidades</span></td></tr>
+    <tr><td>11</td><td>Reglas de palabras clave en lugar de un clasificador de ML para los tipos de cambio</td><td><span class="badge b-acc">vigente, lee la edición</span></td></tr>
+    <tr><td>12</td><td>Entre jurisdicciones: candidatos semánticos y luego filtro por dominio común</td><td><span class="badge b-acc">vigente, umbral sin medir</span></td></tr>
+    <tr><td>14–15</td><td>Claude solo para RAG y adendas, nunca para clasificar ni emparejar</td><td><span class="badge b-acc">vigente; se añadió Ollama</span></td></tr>
+    <tr><td>16</td><td>SSE en lugar de WebSocket para streaming</td><td><span class="badge b-acc">vigente</span></td></tr>
+    <tr><td>20</td><td>RBAC con llaves de API en lugar de JWT/OAuth2</td><td><span class="badge b-sup">ampliada por ED-12</span></td></tr>
+  </table>
+  <h2>13.2 Fase 2: decisiones de ingeniería</h2>
+  <table>
+    <tr><th>ID</th><th>Decisión</th><th>Evidencia</th></tr>
+    <tr><td>ED-01</td><td>Línea base de la diferencia = misma regulación, por número de circular</td><td>Sin falsas derogaciones; alertas de eval 10 → 8</td></tr>
+    <tr><td>ED-02</td><td>Ciclo de herramientas propio sobre herramientas de solo lectura</td><td>Los agentes no pueden modificar datos</td></tr>
+    <tr><td>ED-03</td><td>Equipo de redacción orquestado por código; el revisor devuelve un esquema JSON</td><td>Costo predecible; observaciones abiertas marcadas</td></tr>
+    <tr><td>ED-04</td><td>Una interfaz de cliente sobre Claude y Ollama; herramientas + esquema en dos fases</td><td>Las cuatro funciones en ambos proveedores</td></tr>
+    <tr><td>ED-05</td><td>Citas validadas; negativa escrita por código</td><td>0 citas inválidas llegaron a un usuario</td></tr>
+    <tr><td>ED-06</td><td>El brief del redactor lleva las cláusulas, cargadas por código</td><td>Cláusulas reales 1–2/9 → 9/9</td></tr>
+    <tr><td>ED-07</td><td>bge-m3 vía Ollama; recuperación híbrida RRF; umbrales medidos</td><td>RAG 5/7 → 7/7; imagen Docker sin torch</td></tr>
+    <tr><td>ED-08</td><td>La dimensión del embedding como configuración, verificada al arrancar</td><td>Comprobado en una base de 384 dimensiones</td></tr>
+    <tr><td>ED-09</td><td>Vectores serializados con <span class="mono">vector_literal()</span></td><td>Prueba de regresión con 1024 dimensiones</td></tr>
+    <tr><td>ED-10</td><td>Evals calificadas por código, registradas con commit y modo de recuperación</td><td>Dos errores de calificador; recalificar sin modelos</td></tr>
+    <tr><td>ED-11</td><td>Vigilante semanal de 21 leyes federales; la primera versión es línea base</td><td>Ejecución real, 9 dic 2026</td></tr>
+    <tr><td>ED-12</td><td>Usuarios con nombre y llaves personales; revisiones firmadas</td><td>3 pruebas de integración; prueba de humo real</td></tr>
+  </table>
+  <h2>13.3 Propuestas: lo que necesitaría después un analista de cumplimiento</h2>
+  <table>
+    <tr><th>ADR</th><th>Función</th><th>Brecha que cierra</th><th>Esfuerzo</th></tr>
+    <tr><td>001</td><td>Filtrado de aplicabilidad contra un perfil de la institución</td><td>Toda ley y regla de la SEC llega a una SOFOM; un "no" nunca se registra con su razón</td><td>Bajo</td></tr>
+    <tr><td>002</td><td>Seguimiento de implementación: responsables, plazos, evidencia, calendario</td><td>El ciclo termina en "aprobado"; se pierden las fechas de entrada en vigor</td><td>Medio</td></tr>
+    <tr><td>003</td><td>Registro de obligaciones vinculado a controles, políticas y contratos</td><td>No hay inventario de obligaciones vigentes ni cobertura de controles</td><td>Alto</td></tr>
+  </table>
+  <p class="small muted">De un estudio documental (RESEARCH.md, 10 de diciembre de 2026) de fuentes profesionales y de supervisión de EE. UU. No se
+    entrevistó a ningún analista; los tres ADR están propuestos, y el prerrequisito de identidad que comparten se construyó como ED-12.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>13 · Registro de decisiones</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s14">
+  <div class="eyebrow">14 · Evaluación I</div>
+  <h1>Detección de cambios en <em>reformas reales</em></h1>
+  <p class="lead">Las tres circulares sintéticas de la demo siempre pasaban. Las reformas reales, con una verdad de referencia independiente de
+    la aplicación, encontraron ocho defectos en sus dos primeras ejecuciones.</p>
+  <h2>14.1 Diseño</h2>
+  <table>
+    <tr><th>Conjunto</th><th>Casos</th><th>Texto antes / después</th><th>Verdad de referencia</th></tr>
+    <tr><td>SEC (eCFR)</td><td>T+1 (2023), T+2 (2017), Marketing Rule (2021), Rule 10b5-1 (2023), Schedule 13D/G (2024), Names Rule (2023), registros electrónicos (2023), 2 controles</td><td>API de fecha puntual del eCFR: la sección el día anterior y el día en que entró en vigor la reforma</td><td>Incisos cambiados alineados por etiqueta oficial; coincide con la instrucción de reforma del Federal Register cuando enumera incisos</td></tr>
+    <tr><td>México (DOF)</td><td>LIC (2024), LGOAAC almacenes (2024, 12 artículos), CFF art. 124 (2025), LMV y Ley Fintech (2025, una referencia en más de 230 páginas), 2 controles</td><td>PDF vigentes de la Cámara de Diputados archivados por Internet Archive, cada par con exactamente un decreto en medio</td><td>La lista de artículos reformados del propio decreto; coincidió con los cambios de texto en los cinco casos</td></tr>
+  </table>
+  <p>Cada caso lleva además hechos textuales ("second business day" → "first business day") que deben aparecer del lado correcto de un cambio
+    reportado. El criterio mexicano es estricto: al menos la mitad de los artículos señalados deben ser reales.</p>
+  <h2>14.2 Resultados</h2>
+  <table>
+    <tr><th>Métrica</th><th class="n">EE. UU. 1.ª ejecución</th><th class="n">EE. UU. corregido</th><th class="n">MX 1.ª ejecución</th><th class="n">MX corregido</th></tr>
+    <tr><td>Casos aprobados</td><td class="n">7/9</td><td class="n">9/9</td><td class="n">2/7</td><td class="n"><b>7/7</b></td></tr>
+    <tr><td>Cambios detectados / controles sin alerta</td><td class="n">—</td><td class="n">7/7 · 2/2</td><td class="n">5/5 · 2/2</td><td class="n">5/5 · 2/2</td></tr>
+    <tr><td>Hechos encontrados</td><td class="n">—</td><td class="n">13/13</td><td class="n">7/7</td><td class="n">7/7</td></tr>
+    <tr><td>Exhaustividad / precisión por unidad</td><td class="n">—</td><td class="n">0.96 / 1.0</td><td class="n">0.68 / 0.22</td><td class="n">1.0 / 1.0</td></tr>
+    <tr><td>Proporción señalada vs realmente cambiada</td><td class="n">sección completa</td><td class="n">0.76 vs 0.61</td><td class="n">0.37 vs 0.02</td><td class="n">0.02 vs 0.02</td></tr>
+    <tr><td>Versiones que la aplicación emparejaría</td><td class="n">0/9</td><td class="n">9/9</td><td class="n">0/7</td><td class="n">7/7</td></tr>
+  </table>
+  <p class="cap">Tabla 2. Ejecuciones del 27 de noviembre de 2026 (<span class="mono">evals/runs/*-change-detection-*</span>). Suite completa: 16/16, IC 95 % [79.4–100 %].</p>
+  <div class="bar"><span class="lab">Artículos señalados, CFF (real: 1)</span><span class="track"><span class="fill" style="width:100%;background:var(--red)">100 → 1</span></span></div>
+  <div class="bar"><span class="lab">Artículos señalados, LIC (real: 3)</span><span class="track"><span class="fill" style="width:100%;background:var(--red)">173 → 3</span></span></div>
+  <div class="bar"><span class="lab">Artículos señalados, LGOAAC (real: 12)</span><span class="track"><span class="fill" style="width:37%;background:var(--orange)">64 → 12</span></span></div>
+  <div class="bar"><span class="lab">Artículos señalados, LMV (real: 1)</span><span class="track"><span class="fill" style="width:18.5%;background:var(--orange)">32 → 1</span></span></div>
+  <h2>14.3 Los ocho defectos</h2>
+  <p><b>SEC:</b> no detectaba T+3 → T+2; señalaba cada cambio como la sección completa; tipificaba un cambio de plazo como requisito nuevo; los
+    documentos de la SEC nunca se emparejaban con su versión anterior. <b>México:</b> las palabras partidas del PDF se leían como cambios; se
+    perdían los sufijos "Bis"; tipos de cambio erróneos en actualizaciones de solo referencias; sin clave para leyes mexicanas, de ahí 0/7
+    emparejadas. Cada corrección está en §7.</p>
+  <div class="box red">
+    <h4>Lo que 16/16 no muestra</h4>
+    <p>Las correcciones se hicieron mirando estos casos, así que 16/16 es un resultado sobre el conjunto de entrenamiento, no sobre uno reservado.
+      Los tipos de cambio los juzga "aceptables" el desarrollador. No hay resoluciones de la CUB en la suite, y la reforma de 2025 a la ley
+      antilavado no pudo incluirse (no hay texto "anterior" archivado).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Evaluación I</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s15">
+  <div class="eyebrow">15 · Evaluación II</div>
+  <h1>Las funciones con modelos de lenguaje, <em>medidas de un cambio a la vez</em></h1>
+  <h2>15.1 Diseño</h2>
+  <p>Corpus: 3 circulares sintéticas de la CNBV y 6 contratos de demostración. Nueve casos de preguntas (2 de varios saltos, 2 sin respuesta)
+    para el chat y el agente; 3 alertas para la redacción en una llamada; 1 alerta para el equipo. Dos modelos locales vía Ollama, temperatura 0,
+    semilla fija, sin razonamiento extendido: <span class="mono">qwen3:4b-instruct</span> (4B, cuantizado) y <span class="mono">gemma4:26b-a4b</span>
+    (26B de mezcla de expertos, 4B activos), en una GPU de 8 GB. Calificados por código. Claude no se evaluó porque no había llave de API configurada.</p>
+  <h2>15.2 Trayectoria (qwen / gemma)</h2>
+  <table>
+    <tr><th>Suite</th><th class="n">Base (palabras clave)</th><th class="n">+ fundamentación, brief por código</th><th class="n">+ bge-m3 híbrido</th></tr>
+    <tr><td>Chat RAG, aprobados</td><td class="n">5/7 · 5/7</td><td class="n">5/7 · 5/7</td><td class="n"><b>7/7 · 7/7</b></td></tr>
+    <tr><td>Agente de investigación, aprobados</td><td class="n">4/9 · 7/9</td><td class="n">5/9 · 8/9</td><td class="n">5/9 · <b>9/9</b></td></tr>
+    <tr><td>Adenda (una llamada), aprobados</td><td class="n">6/9 · 6/9</td><td class="n">9/9 · 7/9</td><td class="n">7/9 · 7/9</td></tr>
+    <tr><td>La adenda cita una cláusula real</td><td class="n">1/9 · 2/9</td><td class="n"><b>9/9 · 9/9</b></td><td class="n">9/9 · 9/9</td></tr>
+    <tr><td>Borradores con un porcentaje ausente de las fuentes</td><td class="n">3 · 0</td><td class="n">0 · 0</td><td class="n">0 · 0</td></tr>
+    <tr><td>Citas inválidas que llegan al usuario</td><td class="n">no se revisaba</td><td class="n">0</td><td class="n">0</td></tr>
+    <tr><td>Latencia p50 del RAG (s)</td><td class="n">0.4 · 3.2</td><td class="n">—</td><td class="n">9.4 · 33.3</td></tr>
+  </table>
+  <p class="cap">Tabla 3. Ejecuciones del 25 de noviembre de 2026. Intervalos: 5/7 [29.0–96.3 %] frente a 7/7 [59.0–100 %]; 1/9 [0.3–48.2 %] frente a 9/9 [66.4–100 %].</p>
+  <h2>15.3 Cómo leer las cifras</h2>
+  <ul>
+    <li><b>Cláusulas reales, 1–2/9 → 9/9,</b> es el único cambio cuyos intervalos no se traslapan. Su causa es clara en las salidas: el redactor ahora ve el contrato.</li>
+    <li><b>RAG, 5/7 → 7/7,</b> se traslapa en el intervalo, pero los dos casos que cambiaron son las preguntas en inglés sobre circulares en español que la recuperación por palabras clave no alcanzaba; la evidencia es el mecanismo, no la tasa.</li>
+    <li><b>La fundamentación no movió ninguna tasa de aprobación.</b> No tenía por qué: bloquea citas inventadas, y eso la tasa no lo mide.</li>
+    <li><b>Los 7/9 de la adenda</b> vienen de una sola regla estricta del calificador: los borradores escriben "Master Investment Agreement" y tratan a "Fintech ABC" como [PARTY B], lo que cuenta como no nombrar el contrato. No se relajó el calificador para mejorar la cifra.</li>
+    <li><b>Perfil de los modelos.</b> gemma es el mejor agente; qwen es varias veces más rápido y bueno redactando en una llamada, pero se rinde en las preguntas de varios saltos, y el sistema responde con una negativa honesta.</li>
+    <li><b>Latencia.</b> Con bge-m3 y un modelo de 26B compartiendo 8 GB de VRAM, el p50 del RAG subió de 3 s a 33 s con gemma: exactitud y latencia deben reportarse juntas.</li>
+  </ul>
+  <div class="box">
+    <h4>Los calificadores son código, y el código tiene errores</h4>
+    <p>Sus propias pruebas unitarias encontraron dos errores de calificador: un <span class="mono">\b</span> escrito en una cadena de Python se volvió un
+      retroceso, así que "cita una cláusula real" siempre era falso; y "12.0 %" se comparaba como texto con "12 %" y se marcaba como inventado.
+      Las salidas guardadas se recalificaron sin volver a llamar a los modelos.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>15 · Evaluación II</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s16">
+  <div class="eyebrow">16 · Revisión crítica</div>
+  <h1>Amenazas a la validez, <em>dichas con claridad</em></h1>
+  <h2>16.1 Validez de constructo</h2>
+  <p>Las métricas de los modelos miden lo que el código puede comprobar: hechos presentes, citas válidas, estructura completa, una cláusula real
+    nombrada, ningún porcentaje sin sustento. No miden si una respuesta es jurídicamente correcta ni si un borrador le sirve a un abogado. El
+    validador prueba la procedencia, no la fidelidad. Los tipos de cambio los juzga "aceptables" el desarrollador, no un oficial de cumplimiento.</p>
+  <h2>16.2 Validez interna</h2>
+  <p>El mismo agente construyó el sistema, escribió los casos y corrió las evaluaciones. Las correcciones del detector se desarrollaron sobre los
+    mismos casos que después dieron 16/16, así que ese resultado no tiene conjunto reservado. Los modelos locales variaron en un caso entre
+    ejecuciones aun con temperatura 0 y semilla fija; las fallas de GPU (un error de CUDA al cargar gemma) obligaron a repetir ejecuciones. Medir
+    un cambio por brazo y registrar el commit mitigan estas amenazas, pero no las eliminan.</p>
+  <h2>16.3 Validez externa</h2>
+  <p>El corpus de preguntas son tres circulares sintéticas y seis contratos de demostración; una institución real tiene cientos de contratos y la
+    CUB ronda las mil páginas. Ya se vio que la recuperación empeora al añadir tres documentos de la SEC (§8.4). Nueve casos no alcanzan para
+    ordenar modelos. El conjunto de detección es real pero pequeño (16), con más incisos de EE. UU. y sin resoluciones de la CUB. Claude, el
+    proveedor por defecto en la configuración, nunca se ha evaluado.</p>
+  <h2>16.4 Límites de ingeniería y deuda</h2>
+  <table>
+    <tr><th>Límite</th><th>Consecuencia</th><th>Siguiente paso</th></tr>
+    <tr><td>Solo las revisiones y la gestión de usuarios quedan atribuidas</td><td>Ingesta, mapeo, exportaciones y envío de tareas no registran persona</td><td>Pasar el principal a esos servicios</td></tr>
+    <tr><td>Sin SSO; la llave se pega al iniciar sesión y se pierde al recargar</td><td>Fricción para el uso diario</td><td>OIDC mapeado al correo del usuario; sesión httpOnly</td></tr>
+    <tr><td>Umbral entre jurisdicciones sin volver a medir</td><td>Los vínculos CNBV↔SEC dependen de un umbral viejo</td><td>Un conjunto de sondas CNBV + SEC</td></tr>
+    <tr><td>Sin leyes estatales; sin vigilante de la CUB</td><td>Brecha de cobertura para instituciones mexicanas</td><td>Un adaptador por estado, tras revisar robots.txt y términos</td></tr>
+    <tr><td>Se descartan los transitorios</td><td>No se extraen las fechas de entrada en vigor</td><td>Plazos a partir del decreto (ADR-002)</td></tr>
+    <tr><td>Sin filtrado de aplicabilidad</td><td>Se mapea todo documento; ruido para una SOFOM</td><td>ADR-001</td></tr>
+  </table>
+  <h2>16.5 Lo que el proyecto hace inusualmente bien</h2>
+  <ul>
+    <li>Usa una verdad de referencia oficial para la detección de cambios, y dejó que su primera ejecución real fallara a la vista.</li>
+    <li>Mide cada cambio por separado y registra el commit con la ejecución.</li>
+    <li>Mantiene a los modelos fuera de toda decisión comprobable y, por defecto, el texto de los contratos en hardware local.</li>
+    <li>Corrigió una afirmación de su propio plan de negocio (atribución por nombre) construyendo la función en lugar de editar la afirmación.</li>
+    <li>Los resultados negativos (un revisor que lo aprueba todo, un modelo que no usa sus herramientas, una primera ejecución fallida) están documentados junto a los éxitos.</li>
+  </ul>
+  <div class="foot"><b>O<i>PB</i></b><span>16 · Revisión crítica</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s17">
+  <div class="eyebrow">17 · Conclusión</div>
+  <h1>Detección y procedencia por construcción. <em>La corrección, todavía en manos de personas.</em></h1>
+  <h2>17.1 Respuestas a las preguntas de investigación</h2>
+  <table>
+    <tr><th>PI</th><th>Respuesta</th><th>Solidez de la evidencia</th></tr>
+    <tr><td>PI1</td><td><b>Sí, en los casos medidos.</b> Con la regulación identificada, la unidad propia de la jurisdicción y el formato normalizado, el detector señaló exactamente los artículos del decreto en las cinco reformas mexicanas y pasó 16/16 en total</td><td><span class="badge b-acc">verdad oficial</span> <span class="badge b-pro">sin conjunto reservado</span></td></tr>
+    <tr><td>PI2</td><td><b>En parte.</b> Reglas más similitud de cláusulas con bge-m3 mapean cambios a cláusulas entre idiomas con umbrales medidos; el umbral entre jurisdicciones no está medido, y la calidad del mapeo solo se ha mostrado con datos sintéticos</td><td><span class="badge b-pro">sintético</span></td></tr>
+    <tr><td>PI3</td><td><b>Sí, en procedencia.</b> Ninguna cita inválida llegó a un usuario; las negativas las escribe el código. El costo es latencia en hardware local y negativas falsas de agentes débiles; la fidelidad no se verifica</td><td><span class="badge b-acc">por construcción</span> <span class="badge b-pro">n = 9</span></td></tr>
+    <tr><td>PI4</td><td><b>Ahora sí, para las decisiones.</b> Cada revisión la firma una persona con nombre y queda auditada; las demás acciones todavía no se atribuyen</td><td><span class="badge b-acc">construido y probado</span></td></tr>
+    <tr><td>PI5</td><td>Ver §17.2</td><td>—</td></tr>
+  </table>
+  <h2>17.2 El valor real del proyecto hoy</h2>
+  <p>Como artefacto de ingeniería, el sistema muestra que la parte cara de la gestión del cambio regulatorio (encontrar el cambio y averiguar a
+    qué afecta) puede automatizarse con código determinista contrastado con fuentes oficiales, y que se pueden añadir modelos de lenguaje encima
+    sin que una cita sin sustento llegue al usuario. Corre en hardware local, así que el texto de los contratos puede quedarse dentro de la institución.</p>
+  <p>Como herramienta de cumplimiento, su valor aún no está establecido. La calidad de su mapeo y su redacción solo se ha medido con datos
+    sintéticos escritos por su desarrollador; ningún oficial de cumplimiento lo ha usado; Claude no se ha evaluado, y tres funciones que los
+    profesionales consideran centrales (filtrado de aplicabilidad, seguimiento de implementación, registro de obligaciones) están propuestas pero
+    no construidas. La afirmación defendible es "esto cambió, este es el texto oficial y esta es la persona que decidió", no "esto es lo que la
+    regulación le exige".</p>
+  <h2>17.3 Siguientes pasos recomendados, por valor como evidencia</h2>
+  <ol>
+    <li>Validar los ADR-001–003 con dos o tres analistas de cumplimiento o <i>contralores normativos</i> en ejercicio; confirmar las obligaciones mexicanas en la CUB vigente.</li>
+    <li>Casos revisados por abogados sobre circulares y contratos reales y anonimizados, para poder citar las cifras de mapeo y redacción.</li>
+    <li>Evaluar Claude frente a los modelos locales con los mismos casos y elegir un modelo por función con evidencia.</li>
+    <li>Filtrado de aplicabilidad (ADR-001) y después seguimiento de implementación con plazos tomados de los transitorios (ADR-002).</li>
+    <li>Un conjunto reservado de reformas reales, con resoluciones de la CUB, para volver a medir el detector sin los casos con los que se corrigió.</li>
+  </ol>
+  <div class="box gold">
+    <p style="font-family:var(--fd);font-size:10.5pt;color:var(--primary)">El sistema encuentra qué cambió, muestra el texto oficial, lo mapea a
+      los contratos que toca y registra quién decidió. Lo primero son problemas de ingeniería y están resueltos en buena medida. Si el impacto es
+      correcto es un juicio profesional; ahora el sistema sabe de quién.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>17 · Conclusión</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="sref">
+  <div class="eyebrow">Referencias</div>
+  <h1>Fuentes</h1>
+  <div class="cols small">
+    <div>
+      <p>Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., &amp; Liu, Z. (2024). BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings. arXiv:2402.03216.</p>
+      <p>Clopper, C. J., &amp; Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika, 26(4), 404–413.</p>
+      <p>Cormack, G. V., Clarke, C. L. A., &amp; Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. SIGIR 2009.</p>
+      <p>Dahl, M., Magesh, V., Suzgun, M., &amp; Ho, D. E. (2024). Large Legal Fictions. Journal of Legal Analysis, 16(1), 64–93.</p>
+      <p>Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design Science in Information Systems Research. MIS Quarterly, 28(1), 75–105.</p>
+      <p>Kamath, A., Jia, R., &amp; Liang, P. (2020). Selective Question Answering under Domain Shift. ACL 2020.</p>
+      <p>Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS 33.</p>
+      <p>Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., &amp; Ho, D. E. (2025). Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools. Journal of Empirical Legal Studies; arXiv:2405.20362.</p>
+      <p>Malkov, Y. A., &amp; Yashunin, D. A. (2020). Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs. IEEE TPAMI.</p>
+      <p>Nygard, M. (2011). Documenting Architecture Decisions.</p>
+      <p>Ratcliff, J. W., &amp; Metzener, D. E. (1988). Pattern Matching: The Gestalt Approach. Dr. Dobb's Journal, 13(7).</p>
+      <p>Reimers, N., &amp; Gurevych, I. (2019). Sentence-BERT. EMNLP 2019.</p>
+      <p>RIRAG: Regulatory Information Retrieval and Answer Generation, con el conjunto ObliQA (2024). arXiv:2409.05677.</p>
+    </div>
+    <div>
+      <p>FDIC. Consumer Compliance Examination Manual, II-3: Compliance Management System.</p>
+      <p>Federal Reserve. Consumer Compliance Outlook (2019, 2.º número): Promoting effective change management; (2022, 3.er número): Elements of a strong CMS under the FFIEC rating system.</p>
+      <p>OCC (2018). Comptroller's Handbook: Compliance Management Systems; Bulletin 2018-18.</p>
+      <p>KPMG. Regulatory horizon scanning; Regulatory change management enhancement and transformation (2020).</p>
+      <p>SmartSuite, MetricStream, Diligent, Riskonnect: material de producto sobre gestión del cambio regulatorio (fuentes de proveedores, usadas solo como lista de capacidades).</p>
+      <p>US Government Publishing Office. Electronic Code of Federal Regulations (eCFR), API de fecha puntual; Federal Register vía GovInfo.</p>
+      <p>Cámara de Diputados. Leyes Federales Vigentes (índice y textos vigentes); Diario Oficial de la Federación; capturas de Internet Archive (Wayback Machine).</p>
+      <p>Anthropic. Documentación de la API de Claude. Ollama. Biblioteca de modelos (qwen3, gemma4, bge-m3).</p>
+      <h3 style="margin-top:8px">Registros del proyecto</h3>
+      <p>Decisiones de diseño: <span class="mono">planning/Decisions.md</span> (1–30). Decisiones de ingeniería: <span class="mono">docs/ENGINEERING.md</span> (ED-01–12).
+        Propuestas: <span class="mono">docs/adr/</span> (ADR-001–003). Investigación: <span class="mono">docs/RESEARCH.md</span>. Lecciones:
+        <span class="mono">docs/KNOWLEDGE_LEARNED.md</span>. Arnés y ejecuciones de evaluación: <span class="mono">evals/</span>, <span class="mono">evals/runs/</span>.
+        Capturas: <span class="mono">docs/img/</span>, tomadas de la demo local con el corpus sintético. Proyecto hermano: Legal AI Assistant
+        (lecciones importadas el 25 de noviembre de 2026).</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>Referencias</span><span class="pn"></span></div>
+</section>
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+  pages.forEach(function (p, i) { var n = p.querySelector(".pn"); if (n) n.textContent = String(i + 1); });
+  document.querySelectorAll(".tp").forEach(function (t) {
+    var target = document.getElementById(t.getAttribute("data-ref"));
+    t.textContent = target ? String(pages.indexOf(target) + 1) : "";
+  });
+  if (location.search.indexOf("check") >= 0) {
+    var over = [];
+    pages.forEach(function (p, i) {
+      var foot = p.querySelector(".foot"); var limit = foot ? foot.getBoundingClientRect().top : p.getBoundingClientRect().bottom;
+      var maxBottom = 0;
+      Array.prototype.forEach.call(p.children, function (c) { if (c !== foot && !c.classList.contains("meta")) { maxBottom = Math.max(maxBottom, c.getBoundingClientRect().bottom); } });
+      if (maxBottom > limit - 2) over.push((i + 1) + ":" + (p.id || "cover") + ":+" + Math.round(maxBottom - limit) + "px");
+    });
+    var d = document.createElement("div"); d.id = "overflow-report"; d.textContent = "OVERFLOW[" + over.join(",") + "]"; document.body.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
