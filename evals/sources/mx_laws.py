@@ -21,7 +21,6 @@ that law.
 from __future__ import annotations
 
 import hashlib
-import io
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -30,6 +29,7 @@ from pathlib import Path
 import httpx
 
 from evals.sources.ecfr import USER_AGENT
+from src.ingestion.mx_law_text import clean, parse_reform_links, pdf_text  # shared with the app
 
 DIPUTADOS = "https://www.diputados.gob.mx/LeyesBiblio"
 WAYBACK = "https://web.archive.org"
@@ -73,11 +73,7 @@ class MxLawsClient:
     def reforms(self, slug: str) -> list[tuple[str, str]]:
         """(YYYYMMDD, decree PDF path) for every reform of a law, oldest first."""
         page = self._get(f"{DIPUTADOS}/ref/{slug}.htm").decode("latin-1")
-        out = set()
-        for href, d, mon, y in re.findall(r'href="([^"]*_ref\d+_(\d{2})([a-z]{3})(\d{2})\.pdf)"', page):
-            year = int(y) + (2000 if int(y) < 70 else 1900)
-            out.add((f"{year}{_MONTHS[mon]:02d}{d}", href))
-        return sorted(out)
+        return [(d.strftime("%Y%m%d"), href) for d, href in parse_reform_links(page)]
 
     def captures(self, law: str) -> list[str]:
         """Archive timestamps of distinct versions of the consolidated PDF (HTTP 200 only)."""
@@ -101,23 +97,8 @@ def capture_intervals(captures: list[str], reforms: list[tuple[str, str]]) -> li
     return [(a, b, [d for d, _ in reforms if a[:8] < d <= b[:8]]) for a, b in zip(captures, captures[1:])]
 
 
-def pdf_text(data: bytes) -> str:
-    from pypdf import PdfReader
-
-    return "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages)
-
-
 # ── cleaning + article split ──────────────────────────────────────────────────
 
-_PAGE_NOISE = re.compile(
-    r"^\s*(?:CÁMARA DE DIPUTADOS DEL H\. CONGRESO DE LA UNIÓN|Secretaría General|"
-    r"Secretaría de Servicios Parlamentarios|Última [Rr]eforma(?: publicada)? DOF.*|TEXTO VIGENTE|"
-    r"\d+\s+de\s+\d+)\s*$"
-)
-_NOTE_HEAD = (r"(?:Art[íi]culos?|P[áa]rrafos?|Fracci(?:ón|ones)|Incisos?|Subincisos?|Apartados?|Cap[íi]tulos?|"
-              r"Secci(?:ón|ones)|T[íi]tulos?|Denominaci[óo]n|Numerales?|Fe de erratas|Reforma|Nota|Libro)")
-_EDITORIAL_NOTE = re.compile(rf"^\s*{_NOTE_HEAD}\b[^\n]{{0,240}}\bDOF\s+\d{{2}}-\d{{2}}-\d{{4}}[^\n]*$")
-_TRANSITORIOS = re.compile(r"(?m)^\s*(?:ART[ÍI]CULOS\s+)?TRANSITORIOS?\b")
 _SUFFIX = r"(?:Bis|Ter|Qu[áa]ter|Quinquies|Sexies|Septies|Octies|Nonies|Decies)"
 _ARTICLE = re.compile(
     # digits may come apart in the PDF text layer: "Artículo 2 79.-" is article 279
@@ -138,21 +119,6 @@ def article_key(number: str, suffix: str = "") -> str:
     if suffix.startswith("-"):
         return f"{number}{suffix.replace(' ', '')}"
     return f"{number} {suffix}".strip()
-
-
-def clean(text: str, law_name: str = "") -> str:
-    title = " ".join(law_name.split()).upper()
-    keep = []
-    for line in text.splitlines():
-        stripped = " ".join(line.split())
-        if not stripped or _PAGE_NOISE.match(stripped) or (title and stripped.upper() == title):
-            continue
-        if _EDITORIAL_NOTE.match(stripped):
-            continue
-        keep.append(line.rstrip())
-    body = "\n".join(keep)
-    m = _TRANSITORIOS.search(body)
-    return body[: m.start()].rstrip() if m else body
 
 
 def parse_law(raw: str, *, law: str, on: str) -> LawText:

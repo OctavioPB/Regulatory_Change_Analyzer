@@ -69,8 +69,8 @@ The provider settings live in `.env`:
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit (249) | `python -m pytest` | Services, NLP, mapping, agents (scripted fake model), grounding, Ollama adapter, embedder, graders |
-| Integration (18) | `DATABASE_URL=…_test python -m pytest -m integration` | Full HTTP pipeline against Postgres + pgvector, agent tools, migrations-sensitive paths |
+| Unit (282) | `python -m pytest` | Services, NLP, mapping, agents (scripted fake model), grounding, Ollama adapter, embedder, graders |
+| Integration (21) | `DATABASE_URL=…_test python -m pytest -m integration` | Full HTTP pipeline against Postgres + pgvector, agent tools, migrations-sensitive paths |
 | Frontend (10) | `cd frontend && npm test && npm run build` | SSE parser, Markdown rendering (no raw HTML), components; `tsc` type-check |
 | Evals | `python -m evals.run --model ollama:<tag> [--embeddings on]` | Real models through the real endpoints, graded by code ([evals/README.md](../evals/README.md)) |
 
@@ -129,6 +129,7 @@ cover the hardening, multi-agent and local-model work that came after it.
 | ED-08 | Embedding dimension is configuration, guarded at startup | Accepted |
 | ED-09 | Vectors are serialised with `vector_literal()` | Accepted |
 | ED-10 | Evals are code-graded and recorded with commit and retrieval mode | Accepted |
+| ED-11 | Weekly watcher of Mexican federal financial laws; first version is a baseline | Accepted |
 
 ### ED-01: Diff baseline = same regulation, matched by circular number
 
@@ -241,3 +242,30 @@ with no LLM judge. Each report stores the commit, the dirty flag, the retrieval 
 
 **Consequences.** Comparisons can be reproduced and tied to code. With 9 cases, a difference of one case
 is noise.
+
+### ED-11: Weekly watcher of Mexican federal financial laws; first version is a baseline
+
+**Context.** Reforms to Mexican federal laws reached the app only if someone uploaded them. The
+Cámara de Diputados index lists every federal law with the date of its last reform, so one request
+tells which laws changed. No common official source exists for the 32 states.
+
+**Decision.**
+- `services/mx_law_watcher.py` runs weekly (Celery beat, Mondays 12:00 UTC) and on
+  `POST /ingest/mx-laws`.
+- It reads the index and checks a closed registry of 21 financial laws. It downloads a law only when
+  its index date is newer than the stored version, and only if the PDF's own "Última reforma
+  publicada DOF" date confirms the change; otherwise the law is reported as `pending`.
+- The first version of each law is stored with `is_baseline` (migration 005) and is never analysed.
+  Later versions link to the DOF decree and are diffed by article against the previous version
+  (`regulation_key` → `law:…`), then analysed and mapped.
+- Network rules follow Legal_AI ADR-017/026: a generic User-Agent, sequential requests with a pause,
+  a 403/429 recorded and never evaded, and a layout check on the index.
+
+**Consequences.**
+- A first run takes about 2.5 minutes and stores 21 baselines. A run with no changes costs one
+  request. Both were verified against the live site on 2026-12-09.
+- The consolidated text is a reference; the DOF decree is the official text.
+- Transitory articles are dropped with the rest of the publisher's additions, so entry-into-force
+  dates stay in the linked decree.
+- State laws need one adapter per state, each checked against that site's robots.txt and terms.
+

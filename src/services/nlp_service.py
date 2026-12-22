@@ -46,6 +46,9 @@ async def analyze_document(document_id: uuid.UUID, db: AsyncSession) -> NlpResul
     if not doc.raw_text:
         return NlpResult(document_id=document_id, skipped=True, error="No raw text available")
 
+    if getattr(doc, "is_baseline", False) is True:  # reference version only (see RegulatoryDocument)
+        return NlpResult(document_id=document_id, skipped=True)
+
     already_analyzed = await db.execute(
         select(RegulatoryChange.id).where(RegulatoryChange.document_id == document_id).limit(1)
     )
@@ -90,6 +93,7 @@ async def analyze_all_pending(db: AsyncSession) -> dict[str, int]:
     stmt = (
         select(RegulatoryDocument)
         .where(RegulatoryDocument.raw_text.isnot(None))
+        .where(RegulatoryDocument.is_baseline.is_(False))
         .where(
             ~RegulatoryDocument.id.in_(
                 select(RegulatoryChange.document_id).distinct()

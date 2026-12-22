@@ -24,7 +24,7 @@ Missed changes, slow assessments and audit trails rebuilt after the fact are the
 | Monitoring | Periodic manual checks of regulator sites and newsletters | Daily automated ingestion of CNBV and SEC, with deduplication |
 | Triage | Read whole publications to find what changed | Every changed article extracted, classified, and compared with the previous version of *the same* circular |
 | Impact assessment | Weeks of cross-referencing regulation text against contracts | Minutes: rules and semantic matching flag the specific contracts and clauses, with severity |
-| Decision | Email threads and spreadsheets, unclear attribution | Approve, modify or reject in the app, with the reviewer and notes recorded |
+| Decision | Email threads and spreadsheets, unclear attribution | Approve, modify or reject in the app, with notes and time recorded. Named reviewers are not recorded yet ([RESEARCH.md §4.2](RESEARCH.md)) |
 | Drafting | Counsel starts from a blank page | A draft addendum citing the circular and the real clause numbers, checked by a reviewer agent, ready for an attorney |
 | Evidence | Rebuilt by hand for the examiner | Append-only audit trail produced as a by-product |
 
