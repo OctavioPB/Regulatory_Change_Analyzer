@@ -1,0 +1,160 @@
+# Public regulatory radar (ADR-005, ADR-009, ADR-010). Runbook: docs/radar/README.md
+#
+# Daily at 08:37 America/Mexico_City (14:37 UTC; Mexico has no daylight saving time), re-reading the
+# last 7 days so a late or dropped run loses nothing. Weekly pg_dump backup on Sundays.
+# Manual modes: run | render (site from the database) | retract (needs external_id and reason) | backup.
+#
+# Triggers are schedule and workflow_dispatch only: no pull_request event can reach the secrets.
+# Logs are public: nothing here prints a secret, a connection string or a prompt.
+name: Radar
+
+on:
+  schedule:
+    - cron: "37 14 * * *"
+    - cron: "11 15 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run, render, retract or backup"
+        type: choice
+        options: [run, render, retract, backup]
+        default: run
+      no_llm:
+        description: "run without the model (fallback entries only)"
+        type: boolean
+        default: false
+      external_id:
+        description: "retract: entry id, e.g. DOF-5808107"
+        type: string
+        required: false
+      reason:
+        description: "retract: what was wrong"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '37 14 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'backup')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write          # ADR-010: one issue per failure, opened or commented by the run
+    outputs:
+      code: ${{ steps.radar.outputs.code }}
+      site: ${{ steps.radar.outputs.site }}
+    env:
+      DATABASE_URL: ${{ secrets.RADAR_DATABASE_URL }}
+      RADAR_MODE: "true"
+      LLM_PROVIDER: gemini
+      LLM_MODEL: ${{ vars.RADAR_LLM_MODEL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GOVINFO_API_KEY: ${{ secrets.GOVINFO_API_KEY }}
+      RADAR_HEARTBEAT_URL: ${{ secrets.RADAR_HEARTBEAT_URL }}
+      RADAR_SITE_URL: ${{ vars.RADAR_SITE_URL }}
+      EMBEDDING_PROVIDER: none
+      GITHUB_TOKEN: ${{ github.token }}
+      # Inputs reach the shell only as environment variables, never interpolated into the script
+      MODE: ${{ inputs.mode || 'run' }}
+      NO_LLM: ${{ inputs.no_llm && 'true' || 'false' }}
+      EXTERNAL_ID: ${{ inputs.external_id }}
+      REASON: ${{ inputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e .
+      - name: Radar
+        id: radar
+        run: |
+          set +e
+          case "$MODE" in
+            run)
+              if [ "$NO_LLM" = "true" ]; then python -m src.radar.run --no-llm; else python -m src.radar.run; fi ;;
+            render)
+              python -m src.radar.run --render-only ;;
+            retract)
+              python -m src.radar.retract --id "$EXTERNAL_ID" --reason "$REASON" ;;
+            *)
+              echo "unknown mode"; false ;;
+          esac
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ -f site/index.html ]; then echo "site=true" >> "$GITHUB_OUTPUT"; fi
+          exit 0
+      - name: Configure Pages
+        if: steps.radar.outputs.site == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Upload site
+        if: steps.radar.outputs.site == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  deploy:
+    needs: radar
+    if: needs.radar.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # A partial failure still publishes (above), then the workflow ends red so the owner sees it
+  result:
+    needs: [radar, deploy]
+    if: always() && needs.radar.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      CODE: ${{ needs.radar.outputs.code }}
+      DEPLOY: ${{ needs.deploy.result }}
+    steps:
+      - name: Radar exit code
+        run: |
+          echo "radar exit code: $CODE, deploy: $DEPLOY"
+          if [ "$DEPLOY" = "failure" ]; then exit 1; fi
+          exit "${CODE:-1}"
+
+  backup:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '11 15 * * 0') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'backup')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: pg_dump (client version matches the server, 17)
+        env:
+          BACKUP_URL: ${{ secrets.RADAR_BACKUP_URL }}
+        run: |
+          set -o pipefail
+          docker run --rm -e BACKUP_URL postgres:17 sh -c 'pg_dump --format=custom --no-owner "$BACKUP_URL"' > radar.dump
+          test -s radar.dump
+          ls -l radar.dump
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: radar-db-${{ github.run_id }}
+          path: radar.dump
+          retention-days: 35

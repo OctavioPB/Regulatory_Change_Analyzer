@@ -39,6 +39,9 @@ class RegulatoryDocument(Base):
     # starts following): kept as the diff baseline, never analysed itself — otherwise every article
     # of every law would surface as a "new requirement".
     is_baseline: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    # SHA-256 of the downloaded file, when the file itself is not kept (the radar's runner disk is
+    # deleted after each run: ADR-006 keeps the URL, this digest and the extracted text)
+    content_sha256: Mapped[str] = mapped_column(String(64), nullable=True)
     fetched_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

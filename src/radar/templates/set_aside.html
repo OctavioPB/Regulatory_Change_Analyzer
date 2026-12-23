@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set active = 'set_aside' %}
+{% block title %}Revisadas y descartadas · Radar regulatorio{% endblock %}
+{% block content %}
+<section class="hero small">
+  <p class="label">Nada se descarta en silencio</p>
+  <h1>Revisadas y <em>descartadas</em></h1>
+  <p class="lead">Publicaciones que pasaron el primer filtro y que el agente juzgó no relevantes para el sector financiero, con su motivo.</p>
+</section>
+{% if entries %}
+<ul class="entries plain">
+{% for e in entries %}
+<li class="card">
+  <p class="meta"><span class="tag">{{ e.country }}</span> <span class="tag">{{ e.issuer }}</span> <time datetime="{{ e.published_on.isoformat() }}">{{ e.published_on | fecha }}</time></p>
+  <h3><a href="{{ root }}e/{{ e.slug }}/">{{ e.title }}</a></h3>
+  <p><strong>Motivo:</strong> {{ e.reason }}</p>
+  <p class="official"><a href="{{ e.official_url }}" rel="noopener noreferrer">Texto oficial ↗</a></p>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="card muted">No hay publicaciones descartadas.</p>
+{% endif %}
+{% endblock %}

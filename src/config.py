@@ -2,7 +2,7 @@ import logging
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 logger = logging.getLogger(__name__)
@@ -15,19 +15,47 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://rca_user:rca_pass@localhost:5432/regulatory_db"
     database_url_sync: str = "postgresql://rca_user:rca_pass@localhost:5432/regulatory_db"
 
-    # LLM — "anthropic" (Claude API) or "ollama" (local models such as Qwen / Gemma)
-    llm_provider: Literal["anthropic", "ollama"] = "anthropic"
+    # LLM — "anthropic" (Claude API), "ollama" (local models such as Qwen / Gemma) or "gemini"
+    # (Gemini API free tier, public radar only: ADR-007)
+    llm_provider: Literal["anthropic", "ollama", "gemini"] = "anthropic"
     anthropic_api_key: str = ""
-    # Claude model id, or an Ollama tag (e.g. "qwen3:4b-instruct-2507-q4_K_M") when provider is ollama
+    # Claude model id, an Ollama tag (e.g. "qwen3:4b-instruct-2507-q4_K_M") or an exact Gemini model id
     llm_model: str = "claude-opus-5-5"
     ollama_url: str = "http://localhost:11434"
     ollama_num_ctx: int = 32768       # Ollama defaults to 4096, too small for agent transcripts
     ollama_timeout_s: float = 900.0   # large local models can be slow on partial GPU offload
+    gemini_api_key: str = ""
+    gemini_url: str = "https://generativelanguage.googleapis.com/v1beta"
 
     @property
     def llm_enabled(self) -> bool:
         """Whether LLM features run for real (else they use their no-LLM fallbacks)."""
-        return self.llm_provider == "ollama" or bool(self.anthropic_api_key)
+        if self.llm_provider == "ollama":
+            return True
+        if self.llm_provider == "gemini":
+            return bool(self.gemini_api_key)
+        return bool(self.anthropic_api_key)
+
+    # Public regulatory radar (ADR-004 to ADR-010). RADAR_MODE marks the radar process: it holds
+    # public data only, so it is the only process allowed to use a free-tier provider.
+    radar_mode: bool = False
+    radar_window_days: int = 7               # every run re-reads the last N days (catch-up, ADR-005)
+    radar_max_model_requests: int = 150      # hard budget per run (ADR-007)
+    radar_max_turns: int = 6                 # agent turns per item (ADR-008)
+    radar_prompt_version: str = "radar-v1"
+    radar_site_dir: Path = Path("./site")
+    radar_site_url: str = ""                 # public base URL, for the RSS feed
+    radar_heartbeat_url: str = ""            # external dead-man's switch, pinged after each run
+    radar_pause_s: float = 1.0               # between requests to the same host
+    radar_stale_hours: int = 36              # the site warns when the last run is older
+
+    @model_validator(mode="after")
+    def gemini_only_in_radar(self) -> "Settings":
+        # Free-tier content is used by the provider to improve its products: no contract text may
+        # ever reach it, so only the radar process (public data, its own database) may select it.
+        if self.llm_provider == "gemini" and not self.radar_mode:
+            raise ValueError("LLM_PROVIDER=gemini is allowed only with RADAR_MODE=true (ADR-007)")
+        return self
 
     # Storage
     data_dir: Path = Path("./data")

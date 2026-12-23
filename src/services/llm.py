@@ -7,6 +7,8 @@ being async it never blocks the event loop while a model streams.
   * ``anthropic`` — ``anthropic.AsyncAnthropic`` (Claude API)
   * ``ollama``    — :class:`src.services.ollama_client.AsyncOllama`, local models
     behind the same ``messages.stream`` / ``messages.create`` surface
+  * ``gemini``    — :class:`src.services.gemini_client.AsyncGemini`, Gemini API free tier, allowed
+    only in the radar process (``RADAR_MODE``; enforced by ``Settings`` and again here)
 The model name is passed on every call (``settings.llm_model``).
 """
 from functools import lru_cache
@@ -19,7 +21,18 @@ from src.config import settings
 def get_client():
     if settings.llm_provider == "ollama":
         return _ollama(settings.ollama_url, settings.ollama_num_ctx, settings.ollama_timeout_s)
+    if settings.llm_provider == "gemini":
+        if not settings.radar_mode:  # settings can be changed after start-up (tests, scripts)
+            raise RuntimeError("the gemini provider is only available in the radar (RADAR_MODE=true)")
+        return _gemini(settings.gemini_url, settings.gemini_api_key)
     return _anthropic(settings.anthropic_api_key)
+
+
+@lru_cache(maxsize=2)
+def _gemini(base_url: str, api_key: str):
+    from src.services.gemini_client import AsyncGemini
+
+    return AsyncGemini(base_url, api_key=api_key)
 
 
 @lru_cache(maxsize=4)

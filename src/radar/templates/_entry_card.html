@@ -1,0 +1,15 @@
+<li class="entry card" data-country="{{ e.country }}" data-issuer="{{ e.issuer }}" data-relevance="{{ e.relevance or 'none' }}">
+  <div class="meta">
+    <span class="tag rel-{{ e.relevance or 'none' }}">{{ RELEVANCE_LABELS[e.relevance] }}</span>
+    <span class="tag">{{ e.country }}</span>
+    <span class="tag">{{ e.issuer }}</span>
+    <span class="tag track">{{ 'Versión' if e.track == 'A' else 'Publicación' }}</span>
+    <time datetime="{{ e.published_on.isoformat() }}">{{ e.published_on | fecha }}</time>
+    {% if e.status == 'retracted' %}<span class="tag retracted">Retirada</span>{% endif %}
+  </div>
+  <h3><a href="{{ root }}e/{{ e.slug }}/">{{ e.title }}</a></h3>
+  {% if e.summary_es %}<p>{{ e.summary_es | untag }}</p>
+  {% elif e.track == 'A' and e.changes %}<p class="muted">{{ e.changes | length }} cambio(s) detectado(s) por código. Sin resumen de IA.</p>
+  {% else %}<p class="muted">Sin resumir: título, emisor, fecha y enlace al texto oficial.</p>{% endif %}
+  <p class="official"><a href="{{ e.official_url }}" rel="noopener noreferrer">Texto oficial ↗</a></p>
+</li>

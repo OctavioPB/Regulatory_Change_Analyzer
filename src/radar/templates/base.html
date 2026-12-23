@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{% block title %}Radar regulatorio financiero{% endblock %}</title>
+<meta name="description" content="Radar público de regulación financiera de México y Estados Unidos: publicaciones oficiales del día, resumidas y verificadas.">
+<link rel="stylesheet" href="{{ root }}static/site.css">
+<link rel="alternate" type="application/rss+xml" title="Radar regulatorio" href="{{ root }}feed.xml">
+<script src="{{ root }}static/site.js" defer></script>
+</head>
+<body data-last-run="{{ last_run_iso }}" data-stale-hours="{{ stale_hours }}">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="nav">
+  <a class="brand" href="{{ root }}"><span class="o">O</span><span class="pb">PB</span> <span class="brand-name">Radar regulatorio</span></a>
+  <nav aria-label="Principal">
+    <a href="{{ root }}"{% if active == 'index' %} aria-current="page"{% endif %}>Entradas</a>
+    <a href="{{ root }}set-aside/"{% if active == 'set_aside' %} aria-current="page"{% endif %}>Descartadas</a>
+    <a href="{{ root }}status/"{% if active == 'status' %} aria-current="page"{% endif %}>Estado</a>
+    <a href="{{ root }}about/"{% if active == 'about' %} aria-current="page"{% endif %}>Acerca de</a>
+    <a href="{{ root }}feed.xml">RSS</a>
+  </nav>
+</header>
+<div id="stale" class="banner warn" role="alert" hidden>
+  La última revisión de fuentes fue hace más de {{ stale_hours }} horas. Esta página puede estar desactualizada.
+</div>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <p>Resúmenes escritos por IA y verificados por código contra el texto oficial. <strong>No es asesoría legal.</strong> Consulte siempre la publicación oficial.</p>
+  <p>Última revisión: {% if last_run %}<time datetime="{{ last_run_iso }}">{{ last_run_iso[:16] | replace('T', ' ') }} UTC</time>{% else %}aún no hay revisiones{% endif %} · Sin cookies ni rastreo · <a href="{{ root }}data/entries.json">Datos abiertos (JSON)</a></p>
+</footer>
+</body>
+</html>

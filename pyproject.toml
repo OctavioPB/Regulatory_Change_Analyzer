@@ -30,6 +30,8 @@ dependencies = [
     "beautifulsoup4>=4.12.0",
     "lxml>=5.0.0",
     "feedparser>=6.0.0",
+    # Public radar static site (ADR-009); autoescaped templates
+    "jinja2>=3.1.0",
     # LLM (Claude)
     "anthropic>=0.97.0",
     # Task queue

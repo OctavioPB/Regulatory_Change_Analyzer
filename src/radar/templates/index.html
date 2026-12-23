@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set active = 'index' %}
+{% block content %}
+<section class="hero">
+  <p class="label">México · Estados Unidos</p>
+  <h1>Radar de regulación <em>financiera</em></h1>
+  <p class="lead">Cada día se leen las fuentes oficiales, se juzga qué importa al sector y se publica un resumen que el código verifica contra el texto original.</p>
+</section>
+
+{% if quiet %}
+<p class="banner {{ 'warn' if quiet.failed else 'info' }}">
+  {{ quiet.read }} fuente{{ 's' if quiet.read != 1 }} leída{{ 's' if quiet.read != 1 }},
+  {% if quiet.new %}{{ quiet.new }} {{ 'publicación nueva' if quiet.new == 1 else 'publicaciones nuevas' }}{% else %}nada nuevo{% endif %}.
+  {% for name in quiet.failed %}<br>{{ SOURCE_LABELS.get(name, name) }} no respondió en la última revisión.{% endfor %}
+</p>
+{% endif %}
+
+<form class="filters" id="filters" hidden aria-label="Filtros">
+  <label>País <select data-filter="country"><option value="">Todos</option>{% for c in countries %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <label>Emisor <select data-filter="issuer"><option value="">Todos</option>{% for i in issuers %}<option>{{ i }}</option>{% endfor %}</select></label>
+  <label>Relevancia <select data-filter="relevance"><option value="">Todas</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option><option value="none">Sin resumir</option></select></label>
+</form>
+
+{% if entries %}
+<ul class="entries" id="entries">
+{% for e in entries %}{% include "_entry_card.html" %}{% endfor %}
+</ul>
+{% if total > entries | length %}<p class="muted">Se muestran las {{ entries | length }} más recientes de {{ total }}. Todas están en los <a href="{{ root }}data/entries.json">datos abiertos</a>.</p>{% endif %}
+{% else %}
+<p class="card muted">Todavía no hay entradas publicadas.</p>
+{% endif %}
+{% endblock %}
