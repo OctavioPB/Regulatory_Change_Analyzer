@@ -1,6 +1,6 @@
 # ADR-003: Obligations register linked to controls, policies and contracts
 
-- **Status:** Proposed — 2026-12-10, awaiting the product owner's decision
+- **Status:** Accepted — 2026-12-23 (option D). Implemented; see [Implementation](#implementation). A grounding and schema run on 30 real candidates is recorded under [Validation](#validation); the extraction eval against a lawyer-annotated gold set is still open
 - **Deciders:** product owner
 - **Research:** [RESEARCH.md §3.1, §4](../RESEARCH.md)
 - **Depends on:** ADR-001 (scopes which laws to extract from), ADR-002 (control gaps become actions)
@@ -37,7 +37,7 @@ into obligations, policies, controls, systems, vendors, training and board mater
 | C | Import obligations from a commercial regulatory content provider | Curated, fast to start | Licence cost, vendor lock-in, little CNBV coverage; does not use the app's own corpus |
 | D | **B, then A, then human confirmation** (hybrid) | Rules find the candidates; the LLM only structures them; grounding is checked by code | More pieces to build |
 
-## Decision (proposed)
+## Decision
 
 **Option D.** It follows the lessons already in this repo: the pipeline selects, the model only
 structures, and code verifies (APPLIED_AI §4, KNOWLEDGE_LEARNED §3).
@@ -82,10 +82,19 @@ obligations enter the register.
 
 ## Open questions
 
-1. Granularity: one obligation per sentence, or per article with sub-obligations.
-2. Whether CNBV secondary rules (the CUB) enter the register before they are covered by a watcher.
-   Today they are not watched (KNOWLEDGE_LEARNED §7).
-3. Which control taxonomy to use: the client's own, or a default starter set per entity type.
+This ADR gave no suggestions for them. These are the implementer's defaults, chosen to be the cheapest to
+change later; **the owner should confirm or overrule them**:
+
+1. **Granularity: one obligation per sentence.** The candidate unit is the sentence (fracciones introduced
+   by "I.", "a)" are split as sentences), and the verified span must come from that sentence. An article
+   with several duties yields several obligations.
+2. **CUB: not until it is watched.** Any document already in the app can be extracted once it is decided
+   as applying (ADR-001), including CNBV circulars the scraper ingests. Lineage, though, works only where
+   the app tracks versions, which today means the 21 federal laws. CUB obligations entered by hand would
+   silently go stale, so no CUB-specific path was built.
+3. **Taxonomy: the client's own.** Controls are imported from the client's CSV/XLSX
+   (`name`, `external_id`, `description`, `owner`, `department`, `frequency`); no starter set ships,
+   because a default control catalogue per entity type would be content no lawyer has reviewed.
 
 ## Validation
 
@@ -96,3 +105,78 @@ obligations enter the register.
   ([RIRAG](https://arxiv.org/abs/2409.05677v2)).
 - **Product metrics.** Track the share of applicable obligations with at least one control, and the
   time to review controls after a reform.
+
+### What was measured (2026-12-23), without a gold set
+
+`python -X utf8 -m evals.obligations --model ollama:<tag> --limit 30` structures 30 deontic candidates
+taken round-robin from the modified articles of the five DOF decrees (21 of them come from the LGOAAC
+reform, which has the most candidates; 7 LIC, 1 LRITF, 1 LMV). Local models only, no billed API. It measures
+**grounding and schema**, not correctness: there is no lawyer's gold set yet, so "structured" means "passed
+the code checks", not "right".
+
+| Model | Structured | Not an obligation | Discarded | Regenerations | s / candidate |
+|---|---|---|---|---|---|
+| `qwen3:4b-instruct-2507-q4_K_M` | 24 of 30 | 3 | 3 | 3 | 1.8 |
+| `gemma4:26b-a4b-it-qat` | 28 of 30 | 2 | 0 | 0 | 7.1 |
+
+Report: `evals/runs/20261223T231204Z-obligations/report.json`. What reading every row showed:
+
+- **The span check works as intended.** qwen's two span discards are one-letter changes to the law
+  ("se emitan" → "se emiten", "obligatorias" → "obligatoria"); the check refused both, twice, and nothing
+  reached the register. Its third discard is a schema failure (no `subject`/`action`).
+- **A check change with no effect on this sample, recorded as such.** After a first qwen run
+  (`evals/runs/20261223T230659Z-obligations/`, identical counts) I read the two span discards as PDF split
+  words ("legít imos" in the sentence) and made the obligation check blind to spaces
+  (`verbatim.occurs_ignoring_spaces`). The re-run showed the cause was the model's edits, not the spaces:
+  the change did not alter any outcome here. It stays, because a model that quotes a split word whole is still
+  quoting the source, but no figure above depends on it. The radar keeps the strict check.
+- **Small models write the JSON null as the string `"null"`**: 14 of qwen's 24 rows, 5 of gemma's 28. The
+  schema now maps it to null (`Structured._empty_is_none`, tested); the report above predates the fix and still
+  shows the strings.
+- **Subjects are where the models differ**, read by the developer, not a lawyer. qwen gave 5 subjects that
+  are not a party (a fine, a condition clause, "el cliente" where the duty falls on the institution);
+  gemma gave 1 ("las mercancías en tránsito"). This is why confirmation edits subject, action, condition and
+  deadline, and never the span.
+- **Duties of the authority** ("la Comisión … establecerá") were structured as obligations in some rows and
+  refused in others, by both models. Whether the register holds the supervisor's duties is a scope decision for
+  the owner; the prompt was not tuned on this sample, because it is not held out.
+
+Still open: the gold set below, with a held-out split, before any precision or recall is quoted.
+
+## Implementation
+
+- Candidates: `src/obligations/candidates.py`, deterministic. Spanish and English deontic markers
+  ("deberá", "estará obligado", "tendrá la obligación", "queda prohibido", "no podrá", "shall", "must",
+  "may not"). Permissions ("podrá", "may") and interpretive clauses ("se entenderá", "shall mean") are not
+  candidates. Articles come from `nlp.section_splitter`, the same keys `RegulatoryChange.article_ref` uses.
+- Structure: `src/obligations/structure.py`. The configured model (`services/llm.get_client`, so Claude or
+  Ollama) gets the article as data plus one sentence and returns `{subject, action, condition, deadline,
+  span}` or `{not_an_obligation, reason}`. Code checks the schema (`extra="forbid"`), that the span occurs
+  in the article (`services/verbatim`, moved out of `radar/gate.py`; spaces ignored because the PDF text
+  layer splits words) and that it comes from the given sentence. One regeneration with code-written
+  feedback, then the candidate is discarded. The model never writes the refusal or repairs a span.
+- Models: `src/models/obligation.py` (`Obligation`, `Control`, `ObligationLink`, `ExtractionRun`);
+  migration `alembic/versions/010_obligations.py`. `remediation_actions.impact_item_id` becomes nullable,
+  and the table gains `control_id` and `obligation_id`, so a control review is an ADR-002 action.
+- Service: `src/services/obligation_service.py`.
+  - Extraction is refused unless the document's applicability is `applies` / `partially_applies` (409),
+    or when no model is configured. `max_candidates` (default 300) bounds the cost of one run.
+  - Each run is recorded with counts, tokens and model. Re-running does not duplicate proposals.
+  - Confirmation can edit subject, action, condition and deadline, never the span. Rejection needs a
+    reason. Links (control, policy, contract clause) attach to active obligations only.
+  - Lineage (`apply_new_version`, also run by the weekly watcher): obligations of the changed articles
+    become `superseded`. Their controls are flagged `review_required`, and one review action is opened per
+    control, with its due date proposed from the new decree's transitorios. A re-extracted obligation points
+    to the confirmed one it replaces; confirming it carries the links over. Closing a control review needs
+    a note.
+- Reports: coverage (active obligations with at least one control), the list without control, change
+  exposure (controls linked to obligations superseded in a period), and the examiner XLSX
+  (compliance officer).
+- API under `/api/v1/obligations`: `GET /coverage`, `GET /exposure`, `GET /export`, `GET /runs`,
+  `POST /extract/{document_id}`, `POST /lineage/{document_id}`, `GET|POST /controls`,
+  `POST /controls/import`, `POST /controls/{id}/reviewed`, `GET /`, `GET /{id}`, `POST /{id}/confirm`,
+  `POST /{id}/reject`, `POST /{id}/links`, `DELETE /{id}/links/{link_id}`.
+- UI: `frontend/src/pages/Obligations.tsx`, with five tabs: to review, register, without control, controls
+  (import, reviews) and extract (runs).
+- Tests: `tests/test_obligations.py` (fake model, offline) and `tests/integration/test_obligations.py`
+  (extraction, review, controls, lineage with carried links, reports, the ADR-001 gate).

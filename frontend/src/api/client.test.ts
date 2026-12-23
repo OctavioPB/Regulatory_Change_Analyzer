@@ -42,6 +42,15 @@ describe("api client", () => {
     expect(JSON.parse(init.body as string)).toEqual({ status: "approved", reviewer_notes: "fine" });
   });
 
+  it("lets FormData uploads set their own multipart content-type", async () => {
+    const fetchFn = mockFetch({ id: "a1", evidence: [] });
+    await api.actions.uploadEvidence("a1", new File(["x"], "minuta.txt"), "nota");
+    const [url, init] = fetchFn.mock.calls[0];
+    expect(url).toBe("/api/v1/actions/a1/evidence");
+    expect(init.body).toBeInstanceOf(FormData);
+    expect(new Headers(init.headers).has("Content-Type")).toBe(false);
+  });
+
   it("unwraps paginated list responses", async () => {
     mockFetch({ items: [{ id: "x" }], total: 1, page: 1, page_size: 20, pages: 1 });
     await expect(api.alerts.list()).resolves.toEqual([{ id: "x" }]);

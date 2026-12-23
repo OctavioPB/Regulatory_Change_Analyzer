@@ -1,0 +1,40 @@
+{
+ "id": "cnbv-bulletin-note5-2023",
+ "origin": "real",
+ "split": "dev",
+ "source": {
+  "title": "CNBV, Boletín estadístico de Banca Múltiple: nota 5/ de Portadilla II, 2023-02 frente a 2023-03",
+  "published": "2023-03-01",
+  "collected_on": "2026-12-23",
+  "url": "https://portafolioinfo.cnbv.gob.mx/PortafolioInformacion/BE_BM_202303.xlsx",
+  "sha256": "84ec6ab9e557b2c8ebfc30ec891279250aac8d8643987b0a9ea79a7e69a36cb7",
+  "sha256_of": "bulletin xlsx bytes",
+  "citation": "Comisión Nacional Bancaria y de Valores (CNBV), Boletín estadístico de Banca Múltiple 2023-02, Portafolio de Información, https://portafolioinfo.cnbv.gob.mx/PortafolioInformacion/BE_BM_202302.xlsx. Recolectado el 2026-12-23. Comisión Nacional Bancaria y de Valores (CNBV), Boletín estadístico de Banca Múltiple 2023-03, Portafolio de Información, https://portafolioinfo.cnbv.gob.mx/PortafolioInformacion/BE_BM_202303.xlsx. Recolectado el 2026-12-23."
+ },
+ "text": "Nota 5/ (boletín 202302):\n5/ Hasta diciembre 2021: IMOR = Índice de Morosidad = cartera vencida / cartera total. Cartera total = Cartera vigente + cartera vencida. A partir de enero 2022: IMOR = Índice de Morosidad = cartera de crédito con riesgo de crédito en etapa 3 / cartera total. Cartera total = Cartera de crédito con riesgo de crédito en etapa 1 + 2 + 3 + cartera de crédito valuada a valor razonable.\n\nNota 5/ (boletín 202303):\n5/ Hasta diciembre 2021: IMOR = Índice de Morosidad = cartera vencida / (Cartera vigente + cartera vencida). A partir de enero 2022: IMOR = Índice de Morosidad = cartera de crédito con riesgo de crédito en etapa 3 / (Cartera de crédito con riesgo de crédito en etapa 1 + 2 + 3).",
+ "direct": [
+  "imor_auto",
+  "imor_cards",
+  "imor_commercial",
+  "imor_companies",
+  "imor_consumer",
+  "imor_durable_goods",
+  "imor_financial_entities",
+  "imor_government",
+  "imor_housing",
+  "imor_leasing",
+  "imor_microcredit",
+  "imor_other_consumer",
+  "imor_other_government",
+  "imor_payroll",
+  "imor_personal",
+  "imor_states_municipalities",
+  "imor_total"
+ ],
+ "rationale": "Note 5/ drops 'cartera de crédito valuada a valor razonable' from the IMOR denominator ('cartera de crédito con riesgo de crédito en etapa 3 / (Cartera de crédito con riesgo de crédito en etapa 1 + 2 + 3)'): every IMOR changes its denominator (catalogue v2 → v3). Notes 6/ and 7/ change wording only. A publisher's change, with no announcement found.",
+ "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
+ "proposed_on": "2026-12-23",
+ "labelled_by": "",
+ "labelled_on": "",
+ "text_sha256": "7bc99b8db890912c97e1f24aeb2fb172f43c019008a44799c340edab200d4b99"
+}

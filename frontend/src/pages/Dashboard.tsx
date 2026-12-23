@@ -106,6 +106,20 @@ export function Dashboard() {
                   value={stats.impact_items.pending_review}
                   sub={`${stats.impact_items.total} total items`}
                 />
+                {stats.triage && (
+                  <StatsCard
+                    label="Awaiting Triage"
+                    value={stats.triage.pending}
+                    sub="documents not yet decided as applicable"
+                  />
+                )}
+                {stats.actions && (
+                  <StatsCard
+                    label="Overdue Actions"
+                    value={stats.actions.overdue}
+                    sub={`${stats.actions.due_soon} due within 15 days · ${stats.actions.awaiting_verification} awaiting verification`}
+                  />
+                )}
               </div>
             )}
           </div>

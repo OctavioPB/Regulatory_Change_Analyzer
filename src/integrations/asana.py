@@ -33,3 +33,13 @@ class AsanaTaskManager(BaseTaskManager):
 
     def task_url(self, task_id: str) -> str:
         return f"https://app.asana.com/0/{settings.asana_project_gid}/{task_id}"
+
+    async def get_status(self, task_id: str) -> str:
+        from urllib.parse import quote
+
+        headers = {"Authorization": f"Bearer {settings.asana_access_token}", "Accept": "application/json"}
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            resp = await client.get(f"{_ASANA_TASKS_URL}/{quote(task_id, safe='')}",
+                                    params={"opt_fields": "completed"}, headers=headers)
+            resp.raise_for_status()
+        return "completed" if resp.json()["data"].get("completed") else "open"

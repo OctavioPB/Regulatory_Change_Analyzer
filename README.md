@@ -23,9 +23,12 @@ Financial companies working on both sides of the border must follow two regulato
 
 | Feature | What it gives you |
 |---|---|
+| **Applicability triage** | Each new publication is checked against your institution's profile. You decide whether it applies before anything is mapped, and the reason is recorded |
 | **Change detection** | What was added, removed or modified, including figures such as 20 % → 15 % |
 | **Impact on your contracts** | The clauses affected, ranked by severity |
 | **Suggestions with review** | Approve, modify or reject, with every decision recorded |
+| **Implementation tracking** | Each approved change becomes an action. It has an owner and a due date taken from the decree's transitory articles. A second person verifies the evidence before it closes |
+| **Obligations register** | Obligations in force, each quoted from the law. You see the controls that cover them, the ones without a control, and the controls a reform exposed |
 | **Contract addenda** | Drafts prepared by AI agents and checked by a reviewer agent |
 | **Policy chat** | Answers that cite the regulation or contract, or say that there is no basis |
 | **Mexico ↔ U.S. links** | Changes in one country that matter in the other |
@@ -45,10 +48,12 @@ More screens are in the [gallery](docs/README.md#screenshots).
 ```mermaid
 flowchart LR
     A[CNBV and SEC<br/>publications] --> B[Compare with the<br/>previous version]
-    B --> C[Match with your<br/>contracts]
+    B --> T[Does it apply<br/>to us?]
+    T --> C[Match with your<br/>contracts]
     C --> D[Suggested<br/>changes]
     D --> E[Compliance officer<br/>decides]
-    E --> F[Report and<br/>audit trail]
+    E --> F[Action, owner, due date,<br/>verified evidence]
+    F --> G[Report and<br/>audit trail]
 ```
 
 ## Quick start

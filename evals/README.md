@@ -105,3 +105,47 @@ recordkeeping (2023), and two controls with identical text.
 
 The model comes from the settings (`LLM_PROVIDER`, `LLM_MODEL`; `RADAR_MODE=true` for gemini). See
 [docs/radar/README.md](../docs/radar/README.md).
+
+## Applicability (ADR-001)
+
+```bash
+python -m evals.applicability            # offline, deterministic: no model, no network
+```
+
+The deterministic applicability suggestion on the real amendments above, under two profiles (SOFOM ENR in
+Mexico, US broker-dealer). Graded on recall of "applies or partially applies": nothing that applies may be
+suggested `not_applicable` (target 0.95). Labels are the developer's, with a reason each, not
+lawyer-reviewed; `tests/test_applicability.py` fails if any applicable case is dropped.
+
+## Deadline extraction (ADR-002)
+
+```bash
+python -m evals.deadlines                # offline, deterministic
+```
+
+Exact dates extracted from the transitorios of the real DOF decrees and the SEC `DATES:` sections
+(`evals/data/deadlines.json`). Expected dates are the developer's reading; sentences whose period cannot be
+dated (business days, later notices) must come back undated, never guessed. The texts were the development
+set: add new decrees before changing `src/nlp/deadlines.py`.
+
+## Obligation extraction (ADR-003)
+
+```bash
+python -X utf8 -m evals.obligations --model ollama:qwen3:4b-instruct-2507-q4_K_M --model ollama:gemma4:26b-a4b-it-qat --limit 30
+```
+
+Local models only (it refuses any other provider). Structures 30 deontic candidates from the modified
+articles of the five DOF decrees and reports how many pass the code checks (span verbatim in the article and
+from the given sentence, schema), how many need the one regeneration, and how many are discarded. It measures
+grounding, not correctness: there is no lawyer's gold set yet. Results and what reading every row showed are in
+ADR-003, Validation. The sample is not held out, so do not tune the prompt on it.
+
+## Metric impact (ADR-011, phase 2)
+
+```bash
+python -m evals.metric_impact            # validate the cases and show how many a person has confirmed
+```
+
+Which catalogued metrics a regulatory text changes the definition of (`evals/data/metric_impact/`, rules in
+`RULES.md`). 27 real cases: 4 positives, 23 negatives, split dev/held-out by rule. Every label is still a
+proposal: nothing is graded until a person confirms it, and no model has run on these cases.

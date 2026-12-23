@@ -1,0 +1,28 @@
+{
+ "id": "cub-b6-roa-housing-2024",
+ "origin": "real",
+ "split": "held_out",
+ "source": {
+  "title": "RESOLUCIÓN",
+  "published": "2024-12-30",
+  "collected_on": "2026-12-23",
+  "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5746329",
+  "sha256": "9d0426dc726cd7fbc5ff19294a1449786e9d43b0e209e01f31c2deb894507a77",
+  "sha256_of": "text as returned by SIDOF, HTML stripped"
+ },
+ "text": "RESOLUCIÓN\nque modifica las Disposiciones de carácter general aplicables a las instituciones de crédito.\nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Hacienda.- Secretaría de\nHacienda y Crédito Público.- Comisión Nacional Bancaria y de Valores.\nLa Comisión Nacional Bancaria y de Valores con fundamento en los artículos 96 Bis, párrafo primero;\n98\nBis y 99, párrafo primero de la Ley de Instituciones de Crédito, así como 4, fracciones II, III, V, XXXVI y\nXXXVIII; 16, fracción I de la Ley de la Comisión Nacional Bancaria y de Valores, y\nCONSIDERANDO\nQue, con el propósito de fortalecer el marco normativo y dotar a las instituciones de crédito de mayores\nelementos de certeza jurídica que les permitan el reconocimiento oportuno de los riesgos de crédito, resulta\nnecesario realizar precisiones respecto del traspaso a cartera de crédito con riesgo de crédito etapa 3 de los\ncréditos a la vivienda adquiridos al Instituto del Fondo Nacional de la Vivienda para los Trabajadores o al\nFondo de la Vivienda del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado, ha\nresuelto expedir la siguiente:\nRESOLUCIÓN QUE MODIFICA LAS DISPOSICIONES DE CARÁCTER\nGENERAL APLICABLES A LAS\nINSTITUCIONES DE CRÉDITO\nÚNICO.-\nSe\nREFORMA\nel párrafo 93 del Criterio B-6\n\"\nCartera de crédito\n\"\ndel Anexo 33, de las\n\"\nDisposiciones de carácter general aplicables a las instituciones de crédito\n\"\npublicadas en el Diario Oficial de\nla Federación el 2 de diciembre de 2005 y modificadas por última vez mediante la resolución publicada en el\ncitado medio de difusión el 30 de septiembre de 2024; para quedar como sigue:\n\"\nANEXO 33\n. . .\nB-6\nCARTERA DE CRÉDITO\nPárrafos 1 a 92\n. . .\nEl traspaso a cartera de crédito con riesgo de crédito etapa 3 de los créditos que la entidad\nhaya adquirido del INFONAVIT o el FOVISSSTE conforme a la modalidad de pago ROA,\ncontarán con el plazo establecido en el numeral 5 del párrafo anterior más un plazo adicional\nde 90 días, es decir, no podrán exceder de 180 días naturales vencidos para el traspaso a\ncartera de crédito con riesgo de crédito etapa 3 contados a partir de la fecha en la que ocurra\nalguno de los siguientes eventos:\na)\ntratándose de créditos de nueva originación, a partir de la fecha en que se efectúe el\nreconocimiento inicial del crédito en los registros contables del INFONAVIT o\nFOVISSSTE;\nb)\nel acreditado inicie una nueva relación laboral por la que tenga un nuevo patrón, o\n93\nc)\nla entidad haya recibido el pago parcial de la amortización correspondiente. La\nexcepción contenida en el presente inciso será aplicable siempre y cuando cada uno de\nlos pagos realizados, representen al menos, el 5 % de la amortización pactada.\nPárrafos 94 a 149\n. . .\"\nTRANSITORIO\nÚNICO\n.- La presente Resolución entrará en vigor el día siguiente al de su publicación en el Diario Oficial\nde la Federación.\nAtentamente\nCiudad de México, a 20 de diciembre de 2024.-\nPresidente\nde la\nComisión Nacional Bancaria y de Valores\n,\nDr.\nJesús\nde\nla\nFuente\nRodríguez\n.- Rúbrica.",
+ "direct": [
+  "icor_housing",
+  "icor_total",
+  "imor_housing",
+  "imor_total",
+  "stage2_share_housing",
+  "stage2_share_total"
+ ],
+ "rationale": "Párrafo 93 of B-6: housing loans bought from INFONAVIT/FOVISSSTE under ROA 'no podrán exceder de 180 días naturales vencidos para el traspaso a cartera de crédito con riesgo de crédito etapa 3'. A threshold that moves balances between stages: housing and total IMOR, ICOR and stage 2 share. expected_loss_total is not labelled: its denominator is the sum of the stages, which does not change. DOUBT: whether the threshold is new or a precision of the previous text.",
+ "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
+ "proposed_on": "2026-12-23",
+ "labelled_by": "",
+ "labelled_on": "",
+ "text_sha256": "9d0426dc726cd7fbc5ff19294a1449786e9d43b0e209e01f31c2deb894507a77"
+}

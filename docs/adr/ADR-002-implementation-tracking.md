@@ -1,6 +1,6 @@
 # ADR-002: Implementation tracking — owners, due dates, evidence and a compliance calendar
 
-- **Status:** Proposed — 2026-12-10, awaiting the product owner's decision
+- **Status:** Accepted — 2026-12-23 (option A, with B as an integration). Implemented; see [Implementation](#implementation)
 - **Deciders:** product owner
 - **Research:** [RESEARCH.md §3.3, §4](../RESEARCH.md)
 - **Depends on:** ADR-001 (soft: tracking applies to impacts of applicable changes)
@@ -40,7 +40,7 @@ Supervisors and practitioners expect the loop to close:
 | B | Delegate tracking to Jira/Asana, with two-way status sync | Teams keep their tool | Evidence and the audit trail live outside the compliance record; depends on a third party; works only for clients with those tools |
 | C | Add a status field to `ImpactItem` only | Smallest change | No owner, no due date, no evidence: does not close the loop |
 
-## Decision (proposed)
+## Decision
 
 **Option A, with B as an integration.**
 
@@ -89,11 +89,18 @@ pulled back by a scheduled sync, and the app's record stays authoritative.
 
 ## Open questions
 
-1. The default due date when the source gives none: suggest 30 days before entry into force.
-2. Whether `rejected` impact items need a recorded reason to close. Suggest yes, as with ADR-001's
-   "no".
-3. Who can extend a due date, and whether an extension needs a rationale. Suggest
-   compliance_officer, with the rationale audited.
+Resolved on acceptance by applying this ADR's own suggestions:
+
+1. **Default due date:** 30 days before entry into force when the source states no duty date. With no
+   dated sentence at all the action has no due date (`manual`) and the UI asks for one.
+2. **Rejected impacts need a reason:** `POST /alerts/{id}/items/{id}/review` refuses `rejected` without
+   notes of at least 10 characters.
+3. **Extensions:** changing a *confirmed* due date is compliance_officer only, with a rationale written to
+   the audit log (`action_due_date_extended`). A proposed date can be set by the analyst; setting or
+   confirming it records who confirmed it.
+
+Not decided here and left to the owner: the **retention policy** for evidence files (they are kept
+indefinitely, stored by SHA-256 under `EVIDENCE_DIR`), and email/Slack notifications (later phase).
 
 ## Validation
 
@@ -102,3 +109,53 @@ pulled back by a scheduled sync, and the app's record stays authoritative.
   accuracy and run a sample of the verbatim sentences past a lawyer.
 - **Product metrics.** Track overdue actions per department, the median days from approval to
   `verified`, and the share of actions closed with evidence. The target for that last share is 100%.
+
+## Implementation
+
+- Models: `src/models/remediation.py` (`RemediationAction`, `RemediationEvidence`);
+  `regulatory_documents.transitory_text`; migration `alembic/versions/009_remediation.py` (idempotent).
+- Deadlines: `src/nlp/deadlines.py`, deterministic. `decree_block`/`transitorios` cut the new decree's
+  transitory articles out of the consolidated law; `extract_mx` reads entry into force ("al día siguiente
+  de su publicación", "el 1o. de enero de 2025", "a los noventa días naturales…") and period-bound duties
+  ("a más tardar a los 18 meses siguientes a la entrada en vigor"); `extract_fr_dates` reads the Federal
+  Register `DATES:` section. A period in business days, or counted from an event the code cannot date (a
+  later notice, a body taking office), is returned **without a date** and with its sentence: never guessed.
+  `mx_law_watcher` stores the transitorios; circulars with their own "TRANSITORIOS" heading and SEC texts
+  with a `DATES:` section are read on the fly (`remediation_service.source_deadlines`).
+- Service: `src/services/remediation_service.py`. An approved or modified item creates one action
+  (idempotent; `POST /actions/backfill` covers earlier approvals) with the proposed due date, its source
+  and the verbatim sentence; department from the contract's area or the change type (as the heatmap).
+  Transitions: open ⇄ in progress → implemented (needs evidence) → verified (a person who is neither the
+  owner nor the implementer) or back to in progress with a note; cancelled by a compliance officer with a
+  rationale. Verified and cancelled are final.
+- Evidence: stored once per SHA-256 under `EVIDENCE_DIR`; the client's file name is only a label; a closed
+  list of extensions; `MAX_UPLOAD_BYTES` applies.
+- Reminders: Celery beat `flag-due-actions` daily at 13:00 UTC flags `due_soon` (≤ 15 days) and `overdue`,
+  audits each newly flagged action, and the dashboard shows the counts.
+- Board report: `GET /actions/export?format=xlsx|pdf` (compliance officer): overdue, open, awaiting
+  verification, and verified in the period.
+- Jira/Asana: `POST /actions/{id}/push` creates the issue once; `sync-external-actions` (daily 13:30 UTC)
+  pulls its status (`get_status` on both clients). The external status is **displayed only**: it never
+  closes an action, because an external tool cannot prove evidence or a second verifier.
+- API, all under `/api/v1/actions`: `GET /stats`, `GET /calendar`, `GET /export`, `GET /owners`,
+  `POST /backfill`, `POST /flag-due`, `POST /sync`, `GET /`, `GET|PATCH /{id}`, `POST /{id}/split`,
+  `POST /{id}/status`, `POST /{id}/evidence`, `GET /{id}/evidence/{evidence_id}`, `POST /{id}/push`.
+- UI: `frontend/src/pages/Actions.tsx` (list and calendar, proposed date with its quote, evidence upload,
+  four-eyes buttons, board export); dashboard cards for triage backlog and overdue actions.
+- Tests: `tests/test_deadlines.py`, `tests/integration/test_remediation.py` (full flow),
+  `tests/integration/test_mx_law_watcher.py` (transitorios stored).
+
+### Deadline extraction eval (2026-12-23)
+
+`python -m evals.deadlines`: the transitorios of the five real DOF decrees in `evals/data/mx` and the
+`DATES:` sections of seven SEC final rules, frozen in `evals/data/deadlines.json` with their URLs.
+
+| Dated deadlines right | Wrong | Missed | Stated-but-undatable sentences kept |
+|---|---|---|---|
+| 19 | 0 | 0 | 11 of 12 |
+
+Limits: these texts were also the development set, so this is an upper bound, not a held-out score; the
+expected dates are the developer's reading, not yet a lawyer's (the ADR asks for a sample past one). The
+missed sentence is "entrará en vigo r", a word the PDF text layer split. Three SEC rules put their compliance
+dates in the body of the release ("See Section III"); those are returned undated, so T+1's real compliance
+date (2024-05-28) is not proposed.

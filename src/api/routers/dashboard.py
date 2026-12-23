@@ -53,7 +53,23 @@ async def get_stats(db: AsyncSession = Depends(get_db)) -> dict:
         ),
     )
 
+    # ADR-001 triage backlog and ADR-002 reminders (flags set by the daily job)
+    from src.models.applicability import ApplicabilityAssessment, Decision
+    from src.models.remediation import ActionStatus, RemediationAction
+
+    triage_pending = await _scalar(db, select(func.count(ApplicabilityAssessment.id)).where(
+        ApplicabilityAssessment.decision == Decision.pending))
+    open_states = [ActionStatus.open, ActionStatus.in_progress]
+    flags = dict((await db.execute(
+        select(RemediationAction.flag, func.count()).where(RemediationAction.status.in_(open_states))
+        .group_by(RemediationAction.flag))).all())
+    awaiting = await _scalar(db, select(func.count(RemediationAction.id)).where(
+        RemediationAction.status == ActionStatus.implemented))
+
     return {
+        "triage": {"pending": triage_pending},
+        "actions": {"open": sum(flags.values()), "due_soon": flags.get("due_soon", 0),
+                    "overdue": flags.get("overdue", 0), "awaiting_verification": awaiting},
         "documents": {
             "total": total_docs,
             "by_source": docs_by_source,

@@ -11,6 +11,9 @@ const page = <K extends string>(loader: () => Promise<Record<K, React.ComponentT
 
 const Alerts = page(() => import("./pages/Alerts"), "Alerts");
 const Documents = page(() => import("./pages/Documents"), "Documents");
+const Triage = page(() => import("./pages/Triage"), "Triage");
+const Actions = page(() => import("./pages/Actions"), "Actions");
+const Obligations = page(() => import("./pages/Obligations"), "Obligations");
 const Reviews = page(() => import("./pages/Reviews"), "Reviews");
 const AuditLog = page(() => import("./pages/AuditLog"), "AuditLog");
 const Pipeline = page(() => import("./pages/Pipeline"), "Pipeline");
@@ -32,6 +35,9 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/alerts" element={<Alerts />} />
+              <Route path="/triage" element={<Triage />} />
+              <Route path="/actions" element={<Actions />} />
+              <Route path="/obligations" element={<Obligations />} />
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/documents" element={<Documents />} />
               <Route path="/audit" element={<AuditLog />} />

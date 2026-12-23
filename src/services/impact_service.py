@@ -245,17 +245,12 @@ def _max_severity(matches: list[RuleMatch]) -> Severity:
 
 
 async def map_all_pending(db: AsyncSession) -> int:
-    """Map every document that has changes but no impact alert yet; returns how many were mapped."""
-    from sqlalchemy import exists, not_
+    """Map every document that has changes, no impact alert yet, and an applicability decision of
+    ``applies`` or ``partially_applies`` (ADR-001). Documents seen for the first time get their suggestion
+    on the way; without an institution profile every document applies. Returns how many were mapped."""
+    from src.services.applicability_service import mappable_document_ids
 
-    from src.models.impact import ImpactAlert
-
-    stmt = (
-        select(RegulatoryDocument.id)
-        .where(exists().where(RegulatoryChange.document_id == RegulatoryDocument.id))
-        .where(not_(exists().where(ImpactAlert.document_id == RegulatoryDocument.id)))
-    )
-    doc_ids = (await db.execute(stmt)).scalars().all()
+    doc_ids = await mappable_document_ids(db)
     for did in doc_ids:
         await map_document_impacts(did, db)
     return len(doc_ids)

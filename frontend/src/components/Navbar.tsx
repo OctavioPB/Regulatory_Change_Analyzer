@@ -1,11 +1,14 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Bell, ClipboardCheck, FileText, ShieldCheck, Play, TrendingUp, Flame, MessageSquare, FileSignature, Info, UserCog, UserRound, LogOut } from "lucide-react";
+import { LayoutDashboard, Bell, ClipboardCheck, Filter, ListChecks, Scale, FileText, ShieldCheck, Play, TrendingUp, Flame, MessageSquare, FileSignature, Info, UserCog, UserRound, LogOut } from "lucide-react";
 import { useMe } from "./AuthGate";
 
 const nav = [
   { to: "/",         label: "Dashboard",   icon: LayoutDashboard },
   { to: "/alerts",   label: "Alerts",      icon: Bell },
+  { to: "/triage",   label: "Triage",      icon: Filter },
   { to: "/reviews",  label: "Reviews",     icon: ClipboardCheck },
+  { to: "/actions",  label: "Actions",     icon: ListChecks },
+  { to: "/obligations", label: "Obligations", icon: Scale },
   { to: "/documents",label: "Documents",   icon: FileText },
   { to: "/audit",    label: "Audit Trail", icon: ShieldCheck },
   { to: "/heatmap",  label: "Heatmap",     icon: Flame },

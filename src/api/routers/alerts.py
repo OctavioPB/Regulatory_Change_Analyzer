@@ -16,7 +16,8 @@ from src.auth.dependencies import (
 )
 from src.database import get_db
 from src.models.audit import AuditLog
-from src.models.impact import ImpactAlert, ImpactItem
+from src.models.impact import ApprovalStatus, ImpactAlert, ImpactItem
+from src.services import remediation_service
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
 
@@ -83,6 +84,9 @@ async def review_item(
     item = result.scalar_one_or_none()
     if item is None:
         raise HTTPException(status_code=404, detail="Impact item not found")
+    if action.status == ApprovalStatus.rejected and len((action.reviewer_notes or "").strip()) < 10:
+        # ADR-002: a rejected impact is a decision not to act; like ADR-001's "no", it needs its reason
+        raise HTTPException(status_code=422, detail="Rejecting an impact needs a reason of at least 10 characters")
 
     item.approval_status = action.status
     item.reviewer_notes = action.reviewer_notes
@@ -98,4 +102,7 @@ async def review_item(
         detail=action.reviewer_notes,
     ))
 
-    return {"detail": "Review recorded", "status": action.status.value}
+    # ADR-002: an approved or modified impact becomes a tracked remediation action (idempotent)
+    created = await remediation_service.create_for_item(db, item, created_by=principal.name)
+    return {"detail": "Review recorded", "status": action.status.value,
+            "action_id": str(created.id) if created else None}

@@ -12,6 +12,15 @@ pytestmark = pytest.mark.integration
 LMV = ("lmv", "LMV", "Ley del Mercado de Valores")
 
 
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre"]
+
+
+def reform_es(reform: str) -> str:
+    d, m, y = reform.split("-")
+    return f"{int(d)} de {MESES[int(m) - 1]} de {y}"
+
+
 def law_pdf(reform: str, art_389: str) -> bytes:
     """A small consolidated-law PDF laid out like Diputados' (header, notes, articles, transitorios)."""
     from reportlab.pdfgen import canvas
@@ -27,6 +36,11 @@ def law_pdf(reform: str, art_389: str) -> bytes:
         f"Artículo 389.- {art_389}", "Párrafo reformado DOF 28-12-2023",
         "Artículo 390.- La Comisión podrá imponer las sanciones administrativas.",
         "TRANSITORIOS", "Artículo Primero.- El presente Decreto entrará en vigor al día siguiente.",
+        "DECRETO por el que se reforman diversas leyes.",
+        f"Publicado en el Diario Oficial de la Federación el {reform_es(reform)}",
+        "Transitorios",
+        "Primero.- El presente Decreto entrará en vigor el día siguiente al de su publicación.",
+        "Ciudad de México, a 1 de enero de 2020.- Rúbrica.",
     ]
     y = 800
     for line in lines:
@@ -100,6 +114,9 @@ async def test_baseline_then_reform_is_diffed_article_by_article(session):
     new = (await session.execute(select(RegulatoryDocument).where(RegulatoryDocument.is_baseline.is_(False)))).scalar_one()
     assert new.url.endswith("/ref/lmv/LMV_ref08_14nov25.pdf")
     assert new.title.startswith("Ley del Mercado de Valores — texto vigente, última reforma DOF 14-11-2025")
+    # ADR-002: the decree's transitorios are kept apart (the analysed text drops them)
+    assert new.transitory_text.startswith("Primero.- El presente Decreto entrará en vigor")
+    assert "Rúbrica" not in new.transitory_text and "Decreto entrará" not in new.raw_text
 
     totals = await nlp_service.analyze_all_pending(session)
     await session.commit()

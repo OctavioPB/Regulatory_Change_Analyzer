@@ -149,7 +149,7 @@ export function Reviews() {
                       color: "var(--dark)",
                     }}
                     rows={2}
-                    placeholder="Reviewer notes (optional)"
+                    placeholder="Reviewer notes (required to reject: say why no action is needed)"
                     value={notes[p.item.id] ?? ""}
                     onChange={(e) => setNotes((prev) => ({ ...prev, [p.item.id]: e.target.value }))}
                   />

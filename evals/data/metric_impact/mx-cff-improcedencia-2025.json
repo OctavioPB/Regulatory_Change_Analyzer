@@ -1,0 +1,21 @@
+{
+ "id": "mx-cff-improcedencia-2025",
+ "origin": "real",
+ "split": "held_out",
+ "source": {
+  "title": "CFF — DOF 16oct25",
+  "url": "https://web.archive.org/web/20251018023320id_/https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+  "published": "",
+  "collected_on": "",
+  "sha256": "83fd16271a23753663ca0769b59f5bfaf03615d348f21b96f05b7c0e9ec63d4d",
+  "sha256_of": "frozen case file evals/data/mx/mx-cff-improcedencia-2025.json.gz"
+ },
+ "text": "Es improcedente el recurso cuando se haga valer contra actos administrativos:\nI.  Que no afecten el interés jurídico del recurrente.\nII.  Que sean resoluciones dictadas en recurso administrativo o en cumplimiento de sentencias.\nIII.  Que hayan sido impugnados ante el Tribunal Federal de Justicia Fiscal y Administrativa.\nIV.  Que se hayan consentido, entendiéndo se por consentimiento el de aquellos contra los que no\nse promovió el recurso en el plazo señalado al efecto.\nV.  Que sean conexos a otro que haya sido impugnado por medio de algún recurso o medio de\ndefensa diferente.\nVI.  (Se deroga).\nVII.  Si son revocados los actos por la autoridad.\nVIII.  Que hayan sido dictados por la autoridad administrativa en un procedimiento de resolución de\ncontroversias previsto en un tratado para evitar la doble tributación, si dicho procedimiento se\ninició con posteriorida d a la resolución que resuelve un recurso de revocación o después de la\nconclusión de un juicio ante el Tribunal Federal de Justicia Fiscal y Administrativa.\nIX.  Que sean resoluciones dictadas por autoridades extranjeras que determinen impuestos y sus\naccesorios cuyo cobro y recaudación hayan sido solicitados a las autoridades fiscales\nmexicanas, de conformidad con lo dispuesto en los tratados internacionales sobre asistencia\nmutua en el cobro de los que México sea parte.\nX. Que el contribuyente manifieste desconocer.\nXI. Que exijan el pago de créditos fiscales determinados en resoluciones liquidatorias que hubieren\nsido impugnadas y hayan quedado firmes por resolución de autoridad competente.\nXII. Que resuelvan sobre solicitudes de prescripción de créditos fiscales determinados en\nresoluciones liquidatorias que hubieren sido impugnadas y hayan quedado firmes por resolución\nde autoridad competente.",
+ "direct": [],
+ "rationale": "Amendment from the change-detection eval (DOF 16-10-2025: three new grounds of inadmissibility (art. 124, fracciones X-XII).). No portfolio balance, stage, provision or perimeter of a catalogued metric is changed. Not direct.",
+ "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
+ "proposed_on": "2026-12-23",
+ "labelled_by": "",
+ "labelled_on": "",
+ "text_sha256": "dd85100a5eda249a5c8517fb947a497e5625123dc9c639d9c89c495fd24ec592"
+}

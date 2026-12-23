@@ -1,0 +1,558 @@
+[
+ {
+  "model": "ollama:qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "obligations-v1",
+  "when": "2026-12-23T23:07:53.194800+00:00",
+  "candidates": 30,
+  "structured": 24,
+  "not_obligation": 3,
+  "discarded": 3,
+  "first_attempt_failure_rate": 0.1,
+  "discard_rate": 0.1,
+  "regenerations": 3,
+  "seconds_per_candidate": 1.8,
+  "rows": [
+   {
+    "case": "mx-lic-procedimiento-2024",
+    "article": "artículo 109 bis 1",
+    "kind": "obligation",
+    "sentence": "Las multas que las citadas Comisiones, así como el Instituto para la Protección al Ahorro Bancario impongan deberán ser pagadas dentro de los quince días hábiles siguientes al de su notificación.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1218,
+    "seconds": 5.1,
+    "structured": {
+     "subject": "Las multas que las citadas Comisiones, así como el Instituto para la Protección al Ahorro Bancario impongan",
+     "action": "deberán ser pagadas dentro de los quince días hábiles siguientes al de su notificación",
+     "condition": "null",
+     "deadline": "dentro de los quince días hábiles siguientes al de su notificación",
+     "span": "Las multas que las citadas Comisiones, así como el Instituto para la Protección al Ahorro Bancario impongan deberán ser pagadas dentro de los quince días hábiles siguientes al de su notificación."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 11 bis",
+    "kind": "obligation",
+    "sentence": "- Los almacenes generales de depósito tendrán a su cargo la facultad exclusiva de expedir certificados de depósito lo cual deberá llevarse a cabo a través de un sistema criptográfico a que se refiere la Ley General de Títulos y Operaciones de Crédito.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1465,
+    "seconds": 1.7,
+    "structured": {
+     "subject": "los almacenes generales de depósito",
+     "action": "tendrán a su cargo la facultad exclusiva de expedir certificados de depósito lo cual deberá llevarse a cabo a través de un sistema criptográfico a que se refiere la Ley General de Títulos y Operaciones de Créd",
+     "condition": "null",
+     "deadline": "null",
+     "span": "Los almacenes generales de depósito tendrán a su cargo la facultad exclusiva de expedir certificados de depósito lo cual deberá llevarse a cabo a través de un sistema criptográfico a que se refiere la Ley General de Títulos y Operaciones de Crédito."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lritf-homologacion-2025",
+    "article": "artículo 102",
+    "kind": "obligation",
+    "sentence": "En caso de la confesional a cargo de autoridades, esta deberá ser desahogada por escrito.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 683,
+    "seconds": 0.9,
+    "structured": {
+     "subject": "en caso de la confesional a cargo de autoridades",
+     "action": "esta deberá ser desahogada por escrito",
+     "condition": "null",
+     "deadline": "null",
+     "span": "En caso de la confesional a cargo de autoridades, esta deberá ser desahogada por escrito."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lmv-homologacion-2025",
+    "article": "artículo 389",
+    "kind": "obligation",
+    "sentence": "En el caso de la confesional a cargo de autoridades, la misma deberá ser desahogada por escrito.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 727,
+    "seconds": 0.9,
+    "structured": {
+     "subject": "en el caso de la confesional a cargo de autoridades",
+     "action": "la misma deberá ser desahogada por escrito",
+     "condition": "null",
+     "deadline": "null",
+     "span": "En el caso de la confesional a cargo de autoridades, la misma deberá ser desahogada por escrito."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lic-procedimiento-2024",
+    "article": "artículo 48 bis 1",
+    "kind": "obligation",
+    "sentence": "- Cuando a las instituciones de crédito les sean presentados por sus clientes billetes presuntamente falsos que les hubieran sido entregados en cajeros automáticos o en las ventanillas de alguna de sus sucursales, deberán proceder de la forma siguiente:",
+    "status": "not_obligation",
+    "attempts": 1,
+    "tokens": 1343,
+    "seconds": 0.7,
+    "structured": null,
+    "not_obligation": "The sentence describes a procedural framework for institutions of credit to follow when receiving claims from customers, but it does not impose a specific duty or prohibition on any party.",
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 11 bis",
+    "kind": "obligation",
+    "sentence": "Los almacenes generales de depósito deberán garantizar a los tenedores legít imos acreedores prendarios, autoridades supervisoras y demás intervinientes en las operaciones con dichos títulos de crédito, el acceso al sistema criptográfico a través del cual se emitan para el ejercicio de los derechos y facultades que esta Ley y la Le y General de Títulos y Operaciones de Crédito conceden, respecto de los certificados que emitan, y en caso contrario podrán ser sujetos de responsabilidad civil, debiendo responder por los daños y perjuicios que se pudieran causar.",
+    "status": "discarded",
+    "attempts": 2,
+    "tokens": 3609,
+    "seconds": 5.2,
+    "structured": null,
+    "not_obligation": null,
+    "discarded": [
+     "span: not found verbatim in the article; copy it character for character"
+    ]
+   },
+   {
+    "case": "mx-lic-procedimiento-2024",
+    "article": "artículo 48 bis 1",
+    "kind": "obligation",
+    "sentence": "Además, a dicho formato deberá anexarse fotocopia de alguna identificación oficial del cliente.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1336,
+    "seconds": 0.8,
+    "structured": {
+     "subject": "el cliente",
+     "action": "Además, a dicho formato deberá anexarse fotocopia de alguna identificación oficial del cliente.",
+     "condition": "null",
+     "deadline": "null",
+     "span": "Además, a dicho formato deberá anexarse fotocopia de alguna identificación oficial del cliente."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 11 bis",
+    "kind": "obligation",
+    "sentence": "Dichos sistemas criptográficos deberán contar con los estándares mínimos de seguridad que garanticen la confidencialidad, disponibilidad e integridad de la información y prevención de fraudes y ataques cibernéticos, cuyo cumplimiento será respon sabilidad del almacén general de depósito emisor.",
+    "status": "discarded",
+    "attempts": 2,
+    "tokens": 3101,
+    "seconds": 2.5,
+    "structured": null,
+    "not_obligation": null,
+    "discarded": [
+     "schema: subject: Field required",
+     "schema: action: Field required"
+    ]
+   },
+   {
+    "case": "mx-lic-procedimiento-2024",
+    "article": "artículo 48 bis 1",
+    "kind": "obligation",
+    "sentence": "Las in stituciones deberán proporcionar al Banco de México la información que al efecto requiera.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1382,
+    "seconds": 1.2,
+    "structured": {
+     "subject": "las instituciones",
+     "action": "deberán proporcionar al Banco de México la información que al efecto requiera",
+     "condition": "cuando a las instituciones de crédito les sean presentados por sus clientes billetes presuntamente falsos que les hubieran sido entregados en cajeros automáticos o en las ventanillas de alguna de sus sucursales",
+     "deadline": null,
+     "span": "Las in stituciones deberán proporcionar al Banco de México la información que al efecto requiera."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 11 bis",
+    "kind": "obligation",
+    "sentence": "Para estos efectos, la Comisión Nacional Bancaria y de Valores deberá mediante reglas de carácter general determinar los requerimientos y características que en estas materias deberá cumplir el sistema que utilice el almacén general de depósito para la emisión de sus certificados.",
+    "status": "not_obligation",
+    "attempts": 1,
+    "tokens": 1348,
+    "seconds": 0.6,
+    "structured": null,
+    "not_obligation": "The sentence describes a requirement for the Comisión Nacional Bancaria y de Valores to establish rules, but does not impose a duty or prohibition on any entity.",
+    "discarded": []
+   },
+   {
+    "case": "mx-lic-procedimiento-2024",
+    "article": "artículo 48 bis 1",
+    "kind": "obligation",
+    "sentence": "Si la información proporcionada por el cliente y el resultado de la verificación que se realice, permiten presumir que las piezas en cuestión fueron entregadas en cajeros automáticos o ventanilla de alguna de sus sucursales, deberán entregar a éste el importe de las piezas presentadas, siempre que éstas provengan de un máximo de dos diferentes operaciones.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1533,
+    "seconds": 2.0,
+    "structured": {
+     "subject": "las instituciones de crédito",
+     "action": "deberán entregar a éste el importe de las piezas presentadas, siempre que éstas provengan de un máximo de dos diferentes operaciones",
+     "condition": "cuando la información proporcionada por el cliente y el resultado de la verificación que se realice, permiten presumir que las piezas en cuestión fueron entregadas en cajeros automáticos o ventanilla de alguna de sus sucursales",
+     "deadline": null,
+     "span": "Si la información proporcionada por el cliente y el resultado de la verificación que se realice, permiten presumir que las piezas en cuestión fueron entregadas en cajeros automáticos o ventanilla de alguna de sus sucursales, deberán entregar a éste el importe de las piezas presentadas, siempre que éstas provengan de un máximo de dos diferentes operaciones."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 11 bis",
+    "kind": "obligation",
+    "sentence": "En sus operaciones, los almacenes generales de depósito deberán recabar y verificar la información y documentación relativa a la identificación de sus clientes y usuarios.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1384,
+    "seconds": 1.1,
+    "structured": {
+     "subject": "los almacenes generales de depósito",
+     "action": "deberán recabar y verificar la información y documentación relativa a la identificación de sus clientes y usuarios",
+     "condition": "en sus operaciones",
+     "deadline": null,
+     "span": "En sus operaciones, los almacenes generales de depósito deberán recabar y verificar la información y documentación relativa a la identificación de sus clientes y usuarios."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lic-procedimiento-2024",
+    "article": "artículo 48 bis 1",
+    "kind": "obligation",
+    "sentence": "Previo a la imposición de cualquie r sanción, deberá respetarse el derecho de audiencia de la institución de crédito involucrada.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1383,
+    "seconds": 1.1,
+    "structured": {
+     "subject": "las instituciones de crédito involucradas",
+     "action": "deberá respetarse el derecho de audiencia de la institución de crédito involucrada",
+     "condition": "previo a la imposición de cualquiera sanción",
+     "deadline": null,
+     "span": "Previo a la imposición de cualquie r sanción, deberá respetarse el derecho de audiencia de la institución de crédito involucrada."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 11 bis",
+    "kind": "obligation",
+    "sentence": "Para es tos efectos, las mercancías en tránsito deberán asegurarse a favor del almacén general de depósito, el cual podrá contratar directamente el seguro respectivo, designándose beneficiario de la póliza que al efecto fuere expedida por la compañía aseguradora c orrespondiente, o bien, tratándose de mercancías previamente aseguradas, deberá obtener el endoso correspondiente de la póliza respectiva en su favor, en términos de la Ley del Contrato de Seguro.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1639,
+    "seconds": 2.6,
+    "structured": {
+     "subject": "los almacenes generales de depósito",
+     "action": "deberán asegurar las mercancías en tránsito a favor del almacén general de depósito, el cual podrá contratar directamente el seguro respectivo, designándose beneficiario de la póliza que al efecto fuere expedida por la compañía aseguradora c orrespondiente, o bien, tratándose de mercancías previamente aseguradas, deberá obtener el endoso correspondiente de la póliza respectiva en su favor, en términos de la Ley del Contrato de Seguro",
+     "condition": "para estos efectos",
+     "deadline": null,
+     "span": "Para es tos efectos, las mercancías en tránsito deberán asegurarse a favor del almacén general de depósito, el cual podrá contratar directamente el seguro respectivo, designándose beneficiario de la póliza que al efecto fuere expedida por la compañía aseguradora c orrespondiente, o bien, tratándose de mercancías previamente aseguradas, deberá obtener el endoso correspondiente de la póliza respectiva en su favor, en términos de la Ley del Contrato de Seguro."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lic-procedimiento-2024",
+    "article": "artículo 48 bis 1",
+    "kind": "obligation",
+    "sentence": "Contra las resoluciones por las que el Banco de México imponga alguna multa, procederá el recurso de reconsideración previsto en los artículos 64 y 65 de la Ley del Banco de México, el cual será de agotamiento obligatorio y deberá interponerse dentro de los 15 días hábiles bancarios siguientes a la fecha de notificación de tales resoluciones.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1532,
+    "seconds": 1.9,
+    "structured": {
+     "subject": "las instituciones de crédito involucradas",
+     "action": "procederá el recurso de reconsideración previsto en los artículos 64 y 65 de la Ley del Banco de México",
+     "condition": "contra las resoluciones por las que el Banco de México imponga alguna multa",
+     "deadline": "dentro de los 15 días hábiles bancarios siguientes a la fecha de notificación de tales resoluciones",
+     "span": "Contra las resoluciones por las que el Banco de México imponga alguna multa, procederá el recurso de reconsideración previsto en los artículos 64 y 65 de la Ley del Banco de México, el cual será de agotamiento obligatorio y deberá interponerse dentro de los 15 días hábiles bancarios siguientes a la fecha de notificación de tales resoluciones."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 11 bis",
+    "kind": "obligation",
+    "sentence": "Los documentos de embarque deberán estar expedidos o endosados a favor de los almacenes generales de depósito.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1357,
+    "seconds": 1.0,
+    "structured": {
+     "subject": "Los documentos de embarque",
+     "action": "deberán estar expedidos o endosados a favor de los almacenes generales de depósito",
+     "condition": "null",
+     "deadline": "null",
+     "span": "Los documentos de embarque deberán estar expedidos o endosados a favor de los almacenes generales de depósito."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 15",
+    "kind": "obligation",
+    "sentence": "- El capital y reservas de capital de los almacenes generales de depósito deberá estar invertido:",
+    "status": "not_obligation",
+    "attempts": 1,
+    "tokens": 1249,
+    "seconds": 0.6,
+    "structured": null,
+    "not_obligation": "The sentence begins with a heading that describes the subject and scope of investment but does not impose a specific duty or prohibition on anyone.",
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 15",
+    "kind": "obligation",
+    "sentence": "Los almacenes generales de depósito deberán contar con los locales propios para bodegas, desde el in icio de sus operaciones así como con la superficie y capacidad mínima obligatorias que se fijen para cada nivel, en las reglas de carácter general que al efecto expida la Secretaría de Hacienda y Crédito Público con opinión de la Comisión Nacional Bancaria y de Valores;",
+    "status": "discarded",
+    "attempts": 2,
+    "tokens": 3236,
+    "seconds": 3.8,
+    "structured": null,
+    "not_obligation": null,
+    "discarded": [
+     "span: not found verbatim in the article; copy it character for character"
+    ]
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "Los almacenes generales de depósito deberán dar aviso a la Comisión Nacional Bancaria y de Valores, con cuando menos diez días hábiles de anticipación a la fecha de inicio de operación de los locales destinados para bodegas, oficinas y demás servicios, que tengan en propiedad.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1804,
+    "seconds": 2.0,
+    "structured": {
+     "subject": "Los almacenes generales de depósito",
+     "action": "deberán dar aviso a la Comisión Nacional Bancaria y de Valores, con cuando menos diez días hábiles de anticipación a la fecha de inicio de operación de los locales destinados para bodegas, oficinas y demás servicios, que tengan en propiedad.",
+     "condition": "null",
+     "deadline": "cuando menos diez días hábiles de anticipación a la fecha de inicio de operación",
+     "span": "Los almacenes generales de depósito deberán dar aviso a la Comisión Nacional Bancaria y de Valores, con cuando menos diez días hábiles de anticipación a la fecha de inicio de operación de los locales destinados para bodegas, oficinas y demás servicios, que tengan en propiedad."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "Los locales arrendados, recibidos en comodato o en habilitación deberán contar con acceso directo a la vía pública y estarán independientes del resto de las construcciones que se localicen en el mismo inmueble, debiendo tener, asimismo, buenas condiciones físicas de estabilidad y adaptabilidad que aseguren la conservación de las mercancías sujetas a depósito.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1845,
+    "seconds": 1.9,
+    "structured": {
+     "subject": "Los locales arrendados, recibidos en comodato o en habilitación",
+     "action": "deberán contar con acceso directo a la vía pública y estarán independientes del resto de las construcciones que se localicen en el mismo inmueble, debiendo tener, asimismo, buenas condiciones físicas de estabilidad y adaptabilidad que aseguren la conservación de las mercancías sujetas a depósito.",
+     "condition": "null",
+     "deadline": "null",
+     "span": "Los locales arrendados, recibidos en comodato o en habilitación deberán contar con acceso directo a la vía pública y estarán independientes del resto de las construcciones que se localicen en el mismo inmueble, debiendo tener, asimismo, buenas condiciones físicas de estabilidad y adaptabilidad que aseguren la conservación de las mercancías sujetas a depósito."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "El documento en que se haga la afectación, deberá ser ratificado por el propietario del inmueble ante juez, notario o corredor público, y se inscribirá, a petición del almacén general de depósito, en el Registro Público de la Propiedad respectivo.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1771,
+    "seconds": 1.5,
+    "structured": {
+     "subject": "el propietario del inmueble",
+     "action": "deberá ratificar el documento en que se haga la afectación ante juez, notario o corredor público",
+     "condition": "y se inscribirá, a petición del almacén general de depósito, en el Registro Público de la Propiedad respectivo",
+     "deadline": null,
+     "span": "El documento en que se haga la afectación, deberá ser ratificado por el propietario del inmueble ante juez, notario o corredor público, y se inscribirá, a petición del almacén general de depósito, en el Registro Público de la Propiedad respectivo."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "Los bodegueros hab ilitados deberán dar acceso a las bodegas o locales habilitados a las personas designadas por el almacén general de depósito, para realizar visitas de inspección, quienes para estos efectos, tendrán facultades de certificación incluso para el caso de falta ntes de bienes o mercancías amparados con certificados de depósito y las actas circunstanciadas de hechos que al efecto se levanten harán prueba plena en caso de controversia.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1854,
+    "seconds": 1.8,
+    "structured": {
+     "subject": "Los bodegueros habilitados",
+     "action": "deberán dar acceso a las bodegas o locales habilitados a las personas designadas por el almacén general de depósito, para realizar visitas de inspección",
+     "condition": "null",
+     "deadline": "null",
+     "span": "Los bodegueros hab ilitados deberán dar acceso a las bodegas o locales habilitados a las personas designadas por el almacén general de depósito, para realizar visitas de inspección, quienes para estos efectos, tendrán facultades de certificación incluso para el caso de falta ntes de bienes o mercancías amparados con certificados de depósito y las actas circunstanciadas de hechos que al efecto se levanten harán prueba plena en caso de controversia."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "La Comisión Nacional Bancaria y de Valores determinará en disposiciones de carác ter general la frecuencia con que dichas visitas deberán realizarse, para lo cual considerará el valor de los inventarios en cada local habilitado, la situación financiera y antecedentes crediticios de cada cliente.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1773,
+    "seconds": 1.5,
+    "structured": {
+     "subject": "La Comisión Nacional Bancaria y de Valores",
+     "action": "determinará en disposiciones de carác ter general la frecuencia con que dichas visitas deberán realizarse",
+     "condition": "para lo cual considerará el valor de los inventarios en cada local habilitado, la situación financiera y antecedentes crediticios de cada cliente",
+     "deadline": null,
+     "span": "La Comisión Nacional Bancaria y de Valores determinará en disposiciones de carác ter general la frecuencia con que dichas visitas deberán realizarse, para lo cual considerará el valor de los inventarios en cada local habilitado, la situación financiera y antecedentes crediticios de cada cliente."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "Asimismo, en las citadas disposiciones s e determinarán los requisitos que deberán cumplir las personas encargadas de realizar las referidas visitas de inspección, quienes levantarán acta circunstanciada al efecto.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1740,
+    "seconds": 1.3,
+    "structured": {
+     "subject": "las personas encargadas de realizar las referidas visitas de inspección",
+     "action": "deberán cumplir los requisitos que se determinarán en las citadas disposiciones y levantarán acta circunstanciada al efecto",
+     "condition": "null",
+     "deadline": "null",
+     "span": "Asimismo, en las citadas disposiciones s e determinarán los requisitos que deberán cumplir las personas encargadas de realizar las referidas visitas de inspección, quienes levantarán acta circunstanciada al efecto."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "Dichas actas circunstanciadas deberán estar en todo momento a disposición de la Comisión Nacional Bancaria y de Valores.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1674,
+    "seconds": 0.9,
+    "structured": {
+     "subject": "Dichas actas circunstanciadas",
+     "action": "deberán estar en todo momento a disposición de la Comisión Nacional Bancaria y de Valores",
+     "condition": "null",
+     "deadline": "null",
+     "span": "Dichas actas circunstanciadas deberán estar en todo momento a disposición de la Comisión Nacional Bancaria y de Valores."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "La Comisión Nacional Bancaria y de Valores adicionalmente establecerá mediante disposiciones de carácter general los procedimientos o mecanismos que deberán adoptar los almacenes generales de depósito para determi nar la procedencia de habilitaciones, así como los lineamientos para realizar la supervisión.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1778,
+    "seconds": 1.5,
+    "structured": {
+     "subject": "La Comisión Nacional Bancaria y de Valores",
+     "action": "adicionalmente establecerá mediante disposiciones de carácter general los procedimientos o mecanismos que deberán adoptar los almacenes generales de depósito para determi nar la procedencia de habilitaciones, así como los lineamientos para realizar la supervisión.",
+     "condition": "null",
+     "deadline": "null",
+     "span": "La Comisión Nacional Bancaria y de Valores adicionalmente establecerá mediante disposiciones de carácter general los procedimientos o mecanismos que deberán adoptar los almacenes generales de depósito para determi nar la procedencia de habilitaciones, así como los lineamientos para realizar la supervisión."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 17",
+    "kind": "obligation",
+    "sentence": "Asimismo, la Comisión Nacional Bancaria y de Valores establecerá mediante disposiciones de carácter general los lineamientos mínimos que deberán seguir los almace nes generales de depósito para el control de las existencias, calidad, condiciones de conservación y demás características de los bienes o mercancía que le sea entregada en depósito en almacenes o locales propios, arrendados, en comodato o habilitados, a fin de brindar mayor certeza y seguridad jurídica a sus depositantes.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1922,
+    "seconds": 2.4,
+    "structured": {
+     "subject": "la Comisión Nacional Bancaria y de Valores",
+     "action": "establecerá mediante disposiciones de carácter general los lineamientos mínimos que deberán seguir los almace nes generales de depósito para el control de las existencias, calidad, condiciones de conservación y demás características de los bienes o mercancía que le sea entregada en depósito en almacenes o locales propios, arrendados, en comodato o habilitados",
+     "condition": "a fin de brindar mayor certeza y seguridad jurídica a sus depositantes",
+     "deadline": null,
+     "span": "Asimismo, la Comisión Nacional Bancaria y de Valores establecerá mediante disposiciones de carácter general los lineamientos mínimos que deberán seguir los almace nes generales de depósito para el control de las existencias, calidad, condiciones de conservación y demás características de los bienes o mercancía que le sea entregada en depósito en almacenes o locales propios, arrendados, en comodato o habilitados, a fin de brindar mayor certeza y seguridad jurídica a sus depositantes."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 22",
+    "kind": "obligation",
+    "sentence": "El aviso deberá publicarse cuando menos con ocho días naturales de anticipación a la fecha señalada para el remate.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1363,
+    "seconds": 1.1,
+    "structured": {
+     "subject": "El aviso",
+     "action": "debirá publicarse cuando menos con ocho días naturales de anticipación a la fecha señalada para el remate",
+     "condition": "null",
+     "deadline": "null",
+     "span": "El aviso deberá publicarse cuando menos con ocho días naturales de anticipación a la fecha señalada para el remate."
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 22",
+    "kind": "obligation",
+    "sentence": "Cuando se trate del remate de mercancías o efectos que hubieren sufrido demérito, deberán mediar cuando menos tres días naturales entre la publicación del aviso y el día del remate;",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1450,
+    "seconds": 1.4,
+    "structured": {
+     "subject": "cuando se trate del remate de mercancías o efectos que hubieren sufrido demérito",
+     "action": "deberán mediar cuando menos tres días naturales entre la publicación del aviso y el día del remate",
+     "condition": "cuando se trate del remate de mercancías o efectos que hubieren sufrido demérito",
+     "deadline": null,
+     "span": "Cuando se trate del remate de mercancías o efectos que hubieren sufrido demérito, deberán mediar cuando menos tres días naturales entre la publicación del aviso y el día del remate;"
+    },
+    "not_obligation": null,
+    "discarded": []
+   },
+   {
+    "case": "mx-lgoaac-almacenes-2024",
+    "article": "artículo 22",
+    "kind": "obligation",
+    "sentence": "El acreedor prendario deberá notificar a través del sistema criptográfico en que conste el certificado de depósito, al almacén gene ral de depósito si acordó con el deudor prendario, un procedimiento de remate de mercancías distinto al previsto en este artículo.",
+    "status": "structured",
+    "attempts": 1,
+    "tokens": 1485,
+    "seconds": 1.5,
+    "structured": {
+     "subject": "El acreedor prendario",
+     "action": "deberá notificar a través del sistema criptográfico en que conste el certificado de depósito, al almacén general de depósito si acordó con el deudor prendario, un procedimiento de remate de mercancías distinto al previsto en este artículo.",
+     "condition": "null",
+     "deadline": "null",
+     "span": "El acreedor prendario deberá notificar a través del sistema criptográfico en que conste el certificado de depósito, al almacén gene ral de depósito si acordó con el deudor prendario, un procedimiento de remate de mercancías distinto al previsto en este artículo."
+    },
+    "not_obligation": null,
+    "discarded": []
+   }
+  ]
+ }
+]

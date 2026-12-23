@@ -1,0 +1,21 @@
+{
+ "id": "mx-lritf-homologacion-2025",
+ "origin": "real",
+ "split": "dev",
+ "source": {
+  "title": "LRITF — DOF 14nov25",
+  "url": "https://web.archive.org/web/20251209221539id_/https://www.diputados.gob.mx/LeyesBiblio/pdf/LRITF.pdf",
+  "published": "",
+  "collected_on": "",
+  "sha256": "3c8f9d83728a25277ffae6d180957f3c2dd20bc88cf6ae2489de13cbcad006b0",
+  "sha256_of": "frozen case file evals/data/mx/mx-lritf-homologacion-2025.json.gz"
+ },
+ "text": "En los procedimientos administrativos previstos en esta Ley se admitirán las pruebas\nconducentes con los actos sujetos al procedimiento, siempre y cuando estas sean ofrecidas en el plazo\ndel desahogo de la garantía de audiencia. En caso de la confesional a cargo de autoridades, esta deberá\nser desahogada por escrito.\nUna vez desahogado el derecho de audiencia a que se refiere el artículo 98 de esta Ley o bien,\npresentado el escrito mediante el cual se interponga recurso de revisión previsto en esta Ley, únicamente\nse admitirán pruebas supervenientes, siempre y cuando no se haya emitido la resolución\ncorrespondiente.\nLas Comisiones Supervisoras y el Banco de México podrán allegarse de los medios de prueba que\nconsideren necesarios, así como acordar sobre la admisibilidad de las pruebas ofrecidas.  Solo podrán\nrechazarse las pruebas aportadas por los interesados cuando no fuesen ofrecidas conforme a derecho,\nno tengan relación con el fondo del asunto, sean improcedentes, innecesarias o contrarias a la moral o al\nderecho. La valoración de las pruebas  se hará conforme a lo establecido en el Código Nacional de\nProcedimientos Civiles y Familiares.",
+ "direct": [],
+ "rationale": "Amendment from the change-detection eval (DOF 14-11-2025, same decree: Ley Fintech art. 102, third paragraph.). No portfolio balance, stage, provision or perimeter of a catalogued metric is changed. Not direct.",
+ "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
+ "proposed_on": "2026-12-23",
+ "labelled_by": "",
+ "labelled_on": "",
+ "text_sha256": "7aed5b43c3633dfe255e965211435180c62466e017e27c7a2eddafcb502eaef7"
+}

@@ -23,7 +23,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from src.radar.numbers import unsupported
-from src.services import grounding
+from src.services import grounding, verbatim
 
 MAX_SUMMARY_WORDS = 80
 
@@ -92,11 +92,7 @@ class GateResult:
         return [{"check": k, "details": v} for k, v in self.failures.items()]
 
 
-def _spaces(text: str) -> str:
-    """Normalise whitespace and typographic quotes / dashes for the verbatim comparison."""
-    t = (text or "").replace("\u00a0", " ")
-    t = t.translate(str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "–": "-", "—": "-"}))
-    return re.sub(r"\s+", " ", t).strip().lower()
+_spaces = verbatim.normalise   # shared with the obligation extractor (ADR-003)
 
 
 # A track B summary may not state what something was before. "Modifica las Disposiciones…" is the

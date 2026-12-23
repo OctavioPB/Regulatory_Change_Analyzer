@@ -188,3 +188,8 @@ def _first_match(text: str, patterns: list[str]) -> str | None:
         if _COMPILED[pat].search(text):
             return pat
     return None
+
+
+def rule_catalog() -> list[dict]:
+    """Every rule's id and description, for pickers (applicability profile)."""
+    return [{"id": r["id"], "description": r["description"]} for r in _RULES]
