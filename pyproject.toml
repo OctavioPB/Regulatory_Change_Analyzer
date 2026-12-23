@@ -53,6 +53,12 @@ ml = [
     "sentence-transformers>=3.0.0",
     "torch>=2.2.0",
 ]
+# Metric impact (ADR-011): versioned metric definitions in dbt, built into DuckDB files.
+# Pinned to the minor version whose manifest.json (schema v12) and lineage were tested.
+metrics = [
+    "dbt-core>=1.12,<1.13",
+    "dbt-duckdb>=1.12,<1.13",
+]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",

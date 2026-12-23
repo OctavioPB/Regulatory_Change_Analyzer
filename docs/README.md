@@ -10,6 +10,7 @@
 | [RESEARCH.md](RESEARCH.md) | Product owner, compliance leads | What a compliance analyst needs: practice and supervisory sources, capability gaps, three proposed features |
 | [adr/](adr/README.md) | Product owner, engineers | Proposed product decisions: ADR-001 applicability triage, ADR-002 implementation tracking, ADR-003 obligations register, ADR-004 to ADR-010 public regulatory radar |
 | [radar/](radar/README.md) | Owner and operators of the public radar | Runbook (setup, secrets, daily operation, drills), incident log, relevance definitions |
+| [metric-impact/](metric-impact/CONTEXT.md) | Contributors | Module in progress (ADR-011, phase 1 built): impact of regulatory changes on dbt metrics. Verified context and [plan](metric-impact/PLAN.md) |
 | [thesis/](thesis/README.md) | Reviewers, sponsors, academic readers | The academic review of the project (PDF and HTML, English and Spanish) |
 
 Also: [evals/README.md](../evals/README.md) (model evaluation), [planning/Business.md](../planning/Business.md)

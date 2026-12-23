@@ -1,0 +1,59 @@
+name: bank_metrics
+version: "0.1.0"
+config-version: 2
+profile: bank_metrics
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+vars:
+  # The long table written by `python -m src.metric_impact.bulletins`. The default is the frozen system-only
+  # fixture, so `dbt build` runs offline. Pass the full Parquet file with
+  # --vars '{bulletins_path: ../../data/cache/cnbv/bulletins_long.parquet}'
+  bulletins_path: "fixtures/bulletins_long.csv"
+  # The citation of each file (URL, SHA-256, collection date), written beside the data by the loader
+  sources_path: "fixtures/bulletins_sources.csv"
+
+seeds:
+  bank_metrics:
+    +column_types:
+      metric_id: varchar
+    metric_definitions:
+      +column_types:
+        metric_id: varchar
+        version: integer
+        valid_from: date
+        valid_to: date
+        published_from: date
+        published_to: date
+        status: varchar
+        source_ref: varchar
+    metric_components:
+      +column_types:
+        metric_id: varchar
+        version: integer
+        role: varchar
+        component: varchar
+    metric_catalog:
+      +column_types:
+        metric_id: varchar
+        name: varchar
+        measure: varchar
+        balance_portfolio: varchar
+        published_sheet: varchar
+        recomputable: boolean
+
+models:
+  bank_metrics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    metrics:
+      +materialized: table
+    marts:
+      +materialized: table

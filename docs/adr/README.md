@@ -31,6 +31,13 @@ holds the scope and the implementation order. Implemented in `src/radar/`; the o
 | [ADR-009](ADR-009-radar-public-site.md) | Public site and feed on GitHub Pages | Accepted, implemented | ADR-005, ADR-006, ADR-008 |
 | [ADR-010](ADR-010-radar-operations.md) | Operations: measures, alerts and what counts as production | Accepted, implemented | ADR-004 to ADR-009 |
 
+**Impact on data metrics.** Uses dbt and local models. Phase 1 (the dbt project) is built; the plan is
+[../metric-impact/PLAN.md](../metric-impact/PLAN.md).
+
+| ADR | Title | Status | Depends on |
+|---|---|---|---|
+| [ADR-011](ADR-011-metric-impact.md) | Regulatory impact on data metrics, with dbt and local models | Accepted, phase 1 built | — |
+
 ## Status values
 
 | Status | Meaning |

@@ -1,0 +1,8 @@
+component,description
+stage1,Loans with credit risk in stage 1 (IFRS 9)
+stage2,Loans with credit risk in stage 2 (IFRS 9)
+stage3,Loans with credit risk in stage 3 (IFRS 9)
+fair_value,Loans valued at fair value
+performing,"Performing loans (cartera vigente), before 2022"
+past_due,"Past-due loans (cartera vencida), before 2022"
+provisions,"Loan loss provisions (EPRC), as a positive amount"

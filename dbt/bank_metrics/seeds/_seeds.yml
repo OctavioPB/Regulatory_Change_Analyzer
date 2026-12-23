@@ -1,0 +1,58 @@
+version: 2
+
+seeds:
+  - name: components
+    description: The closed list of balances a formula may use. A new component needs a person.
+    columns:
+      - name: component
+        data_tests: [unique, not_null]
+
+  - name: metric_catalog
+    description: >
+      Every metric: what it measures, which portfolio its components come from (empty when the CNBV
+      publishes the figure but not its components) and the sheet where the CNBV prints it.
+    columns:
+      - name: metric_id
+        data_tests: [unique, not_null]
+      - name: measure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [imor, icor, expected_loss, stage2_share]
+
+  - name: metric_definitions
+    description: >
+      Versioned formulas. valid_from/valid_to are the first and last reference period a version covers;
+      published_from/published_to the first and last bulletin that printed it. An old version is closed,
+      never edited. Only a person writes status approved.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [metric_id, version]
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [proposed, approved]
+      - name: source_ref
+        data_tests: [not_null]
+
+  - name: metric_components
+    description: The components of each version, as numerator or denominator.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [metric_id, version, role, component]
+    columns:
+      - name: role
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [numerator, denominator]
+      - name: component
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('components')
+                field: component
