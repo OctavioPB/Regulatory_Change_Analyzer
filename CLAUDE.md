@@ -24,6 +24,10 @@ Integration tests TRUNCATE every table — never point them at a dev or prod dat
 - `src/services/llm.py` shared `AsyncAnthropic` client; model from `settings.llm_model`
 - `src/agents/` tool-use agents: `loop.run_agent` (generic loop), `tools.py` (read-only DB tools behind
   `AgentContext`, whose lock serialises the shared session for parallel subagents), `research_agent`, `addendum_team`
+- `src/radar/` public regulatory radar (ADR-004–010): a daily batch job, `python -m src.radar.run`, with its own
+  database, a bounded agent behind the code gate `radar/gate.py`, and a static site (`radar/site.py`, Jinja2,
+  autoescaped). It reuses ingestion, NLP, the agent loop and grounding; it never imports the API, contracts or users.
+  `LLM_PROVIDER=gemini` (`services/gemini_client.py`) is refused unless `RADAR_MODE=true`. Runbook: `docs/radar/README.md`
 - Embeddings: `src/mapping/embedder.py` is the only entry point (default bge-m3 via Ollama, 1024 dims; sentence-transformers is the optional `[ml]` alternative and only imported there). Check `embedder.available()`; every caller must keep working without it (rules-only mapping, keyword retrieval). Tests force `EMBEDDING_PROVIDER=none` (conftest) — never let a developer's Ollama change results
 - Retrieval goes through `src/services/retrieval.py` (semantic + keyword, RRF k=60, ties by id). Similarity floors are measured, not guessed: re-calibrate on the eval corpus when the embedder changes. Changing model/dim = `alembic upgrade head` + `scripts/reembed.py`
 - Schema is created by `init_db()` (create_all); `alembic/versions/` adds indexes/tables idempotently on top

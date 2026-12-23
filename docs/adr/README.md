@@ -16,6 +16,21 @@ Related records in this repository:
 | [ADR-002](ADR-002-implementation-tracking.md) | Implementation tracking: owners, due dates, evidence, compliance calendar | Proposed | ADR-001 (soft) |
 | [ADR-003](ADR-003-obligations-register.md) | Obligations register linked to controls, policies and contracts | Proposed | ADR-001, ADR-002 |
 
+**Public regulatory radar.** A free, unattended service built on this code. These records also cover
+its engineering decisions, so the set can be read and decided as a whole. Start with ADR-004, which
+holds the scope and the implementation order. Implemented in `src/radar/`; the operations runbook is
+[../radar/README.md](../radar/README.md).
+
+| ADR | Title | Status | Depends on |
+|---|---|---|---|
+| [ADR-004](ADR-004-public-radar-scope.md) | Scope, sources and relation to the app | Accepted, implemented | — |
+| [ADR-005](ADR-005-scheduled-execution.md) | Scheduled execution on GitHub Actions | Accepted, implemented | ADR-004 |
+| [ADR-006](ADR-006-radar-storage.md) | Radar storage on Neon's free plan | Accepted, implemented | ADR-004, ADR-005 |
+| [ADR-007](ADR-007-radar-llm-provider.md) | LLM provider for the radar | Accepted, implemented | ADR-004 |
+| [ADR-008](ADR-008-radar-agent-and-publication-gate.md) | Radar agent: autonomy, publication gate and evaluation | Accepted, implemented | ADR-004, ADR-007 |
+| [ADR-009](ADR-009-radar-public-site.md) | Public site and feed on GitHub Pages | Accepted, implemented | ADR-005, ADR-006, ADR-008 |
+| [ADR-010](ADR-010-radar-operations.md) | Operations: measures, alerts and what counts as production | Accepted, implemented | ADR-004 to ADR-009 |
+
 ## Status values
 
 | Status | Meaning |

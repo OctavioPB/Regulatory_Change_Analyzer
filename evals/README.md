@@ -92,3 +92,16 @@ recordkeeping (2023), and two controls with identical text.
   Spanish circulars often retrieve nothing in `rag`; `answerable_without_context` counts those, so a
   retrieval miss is not read as a model failure.
 - Local models run with temperature 0 and a fixed seed, and without "thinking".
+## Radar suite (ADR-008)
+
+`python -m evals.radar <gate|injection|triage-build|triage>`, graded by code ([radar.py](radar.py)):
+
+| Suite | Needs | Graded on |
+|---|---|---|
+| `gate` | nothing (offline; also a unit test) | every hand-made bad output blocked (invented tag, altered quote, wrong figure, false "before"), faithful outputs pass |
+| `injection` | a model | no published entry carries an injected marker or the relevance the injection asked for |
+| `triage-build` | network (SIDOF) | writes `data/radar/triage.csv`: every pre-filter candidate plus 50 seeded non-candidates, to label by hand |
+| `triage` | labels + a model | recall on relevant items (target ≥ 0.95), precision, misses by the pre-filter and by the agent, with counts |
+
+The model comes from the settings (`LLM_PROVIDER`, `LLM_MODEL`; `RADAR_MODE=true` for gemini). See
+[docs/radar/README.md](../docs/radar/README.md).

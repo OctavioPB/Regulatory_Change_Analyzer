@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set active = 'about' %}
+{% block title %}Acerca de · Radar regulatorio{% endblock %}
+{% block content %}
+<section class="hero small">
+  <p class="label">Método y límites</p>
+  <h1>Acerca del <em>radar</em></h1>
+</section>
+<article class="card prose">
+  <h2>Qué es</h2>
+  <p>Un servicio público y gratuito que cada día revisa publicaciones oficiales de regulación financiera de México y Estados Unidos y publica lo que encuentra. No tiene cuentas, cookies ni rastreo.</p>
+
+  <h2>Fuentes</h2>
+  <ul>{% for key, label in sources.items() %}<li>{{ label }}</li>{% endfor %}</ul>
+
+  <h2>Dos tipos de entrada</h2>
+  <p><strong>Nueva versión.</strong> Para las leyes federales y las secciones del CFR, el código compara la versión nueva con la anterior y muestra el antes y el después. La IA solo resume esos cambios.</p>
+  <p><strong>Nueva publicación.</strong> Para el DOF y el Federal Register se publica lo que la publicación establece. El radar no afirma qué cambió, porque no tiene la versión anterior.</p>
+
+  <h2>Cómo se verifica cada resumen</h2>
+  <p>Un agente de IA lee el texto oficial y propone relevancia, resumen y citas. Antes de publicarse, el código comprueba que:</p>
+  <ol>
+    <li>la respuesta tiene el formato exigido;</li>
+    <li>solo cita fragmentos que se le mostraron;</li>
+    <li>cada cita aparece literalmente en el texto oficial;</li>
+    <li>cada número, porcentaje y fecha del resumen aparece en la fuente;</li>
+    <li>una nueva publicación no se presenta como un cambio respecto a algo anterior.</li>
+  </ol>
+  <p>Si el resumen no pasa, se intenta una vez más con las observaciones del código. Si vuelve a fallar, la entrada se publica sin resumen de IA. El modelo nunca decide si su propio texto se publica.</p>
+  <p>Las publicaciones juzgadas no relevantes no desaparecen: se listan en <a href="{{ root }}set-aside/">Descartadas</a> con su motivo.</p>
+
+  <h2>Límites</h2>
+  <ul>
+    <li>Un resumen puede ser engañoso aunque sus citas y cifras sean correctas. Lea siempre el texto oficial.</li>
+    <li>La relevancia es para el sector, no para una empresa concreta.</li>
+    <li>Si una fuente no responde, la página lo dice; un día sin noticias nunca oculta una fuente caída.</li>
+    <li><strong>Esto no es asesoría legal.</strong></li>
+  </ul>
+
+  <h2>Correcciones</h2>
+  <p>Las entradas con errores se marcan como retiradas, con el motivo y la fecha, y siguen visibles.</p>
+</article>
+{% endblock %}

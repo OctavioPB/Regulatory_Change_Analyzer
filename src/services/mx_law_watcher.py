@@ -19,6 +19,7 @@ stops — and an index that parses to too few rows fails the run instead of mark
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import logging
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
@@ -99,8 +100,13 @@ async def run(
     client: httpx.AsyncClient | None = None,
     laws: tuple[LawSpec, ...] = FEDERAL_FINANCIAL_LAWS,
     pause_s: float = PAUSE_S,
+    keep_files: bool = True,
 ) -> WatchResult:
-    """Check the index and store new versions of the registered laws (caller commits)."""
+    """Check the index and store new versions of the registered laws (caller commits).
+
+    `keep_files=False` (the radar: its runner disk is deleted after each run) stores the URL, the
+    SHA-256 of the download and the extracted text, and no file.
+    """
     result = WatchResult()
     own_client = client is None
     client = client or httpx.AsyncClient(headers={"User-Agent": USER_AGENT}, timeout=180.0, follow_redirects=True)
@@ -118,7 +124,7 @@ async def run(
         for spec in laws:
             result.checked += 1
             try:
-                outcome = await _check_law(db, client, spec, index.get(spec.slug), pause_s)
+                outcome = await _check_law(db, client, spec, index.get(spec.slug), pause_s, keep_files)
             except SourceBlocked as exc:
                 result.blocked = str(exc)
                 result.errors.append(str(exc))
@@ -148,7 +154,8 @@ async def run(
     return result
 
 
-async def _check_law(db: AsyncSession, client: httpx.AsyncClient, spec: LawSpec, entry, pause_s: float) -> LawOutcome:
+async def _check_law(db: AsyncSession, client: httpx.AsyncClient, spec: LawSpec, entry, pause_s: float,
+                     keep_files: bool = True) -> LawOutcome:
     if entry is None:  # repealed, renamed or moved: report it, never delete anything
         return LawOutcome(spec.slug, "missing", detail="not in the federal-law index")
     latest = await latest_version(db, spec.slug)
@@ -187,10 +194,13 @@ async def _check_law(db: AsyncSession, client: httpx.AsyncClient, spec: LawSpec,
         publication_date=datetime(version.year, version.month, version.day, tzinfo=timezone.utc),
         raw_text=text,
     )
-    saved = save_raw_file(SOURCE, ext_id, data, "pdf")
-    save_processed_text(SOURCE, ext_id, text)
-    doc = await document_repo.create_from_raw(db, raw_doc, raw_text=text, file_path=str(saved))
+    saved = None
+    if keep_files:
+        saved = save_raw_file(SOURCE, ext_id, data, "pdf")
+        save_processed_text(SOURCE, ext_id, text)
+    doc = await document_repo.create_from_raw(db, raw_doc, raw_text=text, file_path=str(saved) if saved else None)
     doc.is_baseline = latest is None
+    doc.content_sha256 = hashlib.sha256(data).hexdigest()
     await db.flush()
     action = "baseline" if latest is None else "new_version"
     await audit_repo.log(db, action=f"mx_law_{action}", entity_type="RegulatoryDocument",

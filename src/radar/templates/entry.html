@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ e.title[:90] }} · Radar regulatorio{% endblock %}
+{% block content %}
+<article class="card entry-page">
+  <p class="label">{{ TRACK_LABELS[e.track] }}</p>
+  <h1 class="entry-title">{{ e.title }}</h1>
+  <p class="meta">
+    <span class="tag rel-{{ e.relevance or 'none' }}">{{ RELEVANCE_LABELS[e.relevance] }}</span>
+    <span class="tag">{{ e.country }}</span> <span class="tag">{{ e.issuer }}</span>
+    <time datetime="{{ e.published_on.isoformat() }}">Publicado el {{ e.published_on | fecha }}</time>
+  </p>
+  <p class="official big"><a href="{{ e.official_url }}" rel="noopener noreferrer">Leer el texto oficial ↗</a></p>
+  {% if e.summarised %}
+  <p class="disclosure">Resumen escrito por IA ({{ e.model }}, {{ e.prompt_version }}) y verificado por código: citas textuales, cifras y fechas presentes en la fuente. Puede contener errores. No es asesoría legal.</p>
+  {% else %}
+  <p class="disclosure">Sin resumen de IA. {% if e.track == 'A' %}Los cambios de abajo los calculó el código comparando versiones.{% else %}Se publica el título, el emisor, la fecha y el enlace oficial.{% endif %}</p>
+  {% endif %}
+
+  {% if e.status == 'retracted' %}
+  <div class="banner warn" role="note"><strong>Entrada retirada</strong>{% if e.retracted_at %} el {{ e.retracted_at | fecha }}{% endif %}. Motivo: {{ e.retract_reason }}</div>
+  {% endif %}
+
+  {% if e.summary_es %}
+  <h2>Resumen</h2>
+  <p>{{ e.summary_es | untag }}</p>
+  {% if e.summary_en %}<details><summary>English summary</summary><p lang="en">{{ e.summary_en | untag }}</p></details>{% endif %}
+  {% endif %}
+
+  {% if e.reason %}<p><strong>Relevancia {{ RELEVANCE_LABELS[e.relevance] | lower }}:</strong> {{ e.reason | untag }}</p>{% endif %}
+  {% if e.affected %}<p><strong>A quién afecta:</strong> {% for a in e.affected %}{{ AFFECTED.get(a, a) }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+
+  {% if e.quotes %}
+  <h2>Citas del texto oficial</h2>
+  {% for q in e.quotes %}<blockquote><p>{{ q.text }}</p></blockquote>{% endfor %}
+  {% endif %}
+
+  {% if e.changes %}
+  <h2>Cambios detectados por código</h2>
+  {% for c in e.changes %}
+  <section class="change">
+    <h3>{{ c.ref }} <span class="tag">{{ CHANGE_LABELS.get(c.type, c.type) }}</span></h3>
+    <div class="diff">
+      <div><p class="label">Antes</p><p>{{ c.old or '—' }}</p></div>
+      <div><p class="label">Después</p><p>{{ c.new or '—' }}</p></div>
+    </div>
+  </section>
+  {% endfor %}
+  {% endif %}
+
+  <p class="muted small">Identificador: {{ e.external_id }} · Visto por primera vez: {{ e.created_at | fecha }}</p>
+</article>
+{% endblock %}

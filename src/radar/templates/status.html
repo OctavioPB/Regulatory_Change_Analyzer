@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set active = 'status' %}
+{% block title %}Estado · Radar regulatorio{% endblock %}
+{% block content %}
+<section class="hero small">
+  <p class="label">Operación</p>
+  <h1>Estado del <em>radar</em></h1>
+</section>
+
+<section class="kpis">
+  <div class="card kpi"><p class="label">Revisiones (últimas {{ measures.runs }})</p><p class="num">{{ measures.ok }} / {{ measures.degraded }} / {{ measures.failed }}</p><p class="muted small">correctas / degradadas / fallidas</p></div>
+  <div class="card kpi"><p class="label">Entradas</p><p class="num">{{ measures.entries }}</p><p class="muted small">{{ measures.summarised }} resumidas · {{ measures.fallback }} sin resumir · {{ measures.retracted }} retiradas</p></div>
+  <div class="card kpi"><p class="label">Publicadas en ≤ 36 h</p><p class="num">{{ measures.delay_ok }}</p><p class="muted small">entradas relevantes, desde la publicación oficial</p></div>
+  <div class="card kpi"><p class="label">Duración mediana</p><p class="num">{{ measures.median_minutes if measures.median_minutes is not none else '—' }}</p><p class="muted small">minutos</p></div>
+  <div class="card kpi"><p class="label">Peticiones al modelo</p><p class="num">{{ measures.requests }}</p><p class="muted small">en las revisiones mostradas</p></div>
+</section>
+
+<div class="card table-wrap">
+<table>
+  <caption>Historial de revisiones (más reciente primero)</caption>
+  <thead><tr><th scope="col">Inicio (UTC)</th><th scope="col">Resultado</th><th scope="col">Fuentes</th><th scope="col">Nuevas</th><th scope="col">Sin resumir</th><th scope="col">Modelo</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+  <tr>
+    <td><time datetime="{{ r.started_at.isoformat() }}">{{ r.started_at.strftime('%Y-%m-%d %H:%M') }}</time></td>
+    <td><span class="tag run-{{ r.status }}">{{ RUN_LABELS.get(r.status, r.status) }}</span></td>
+    <td>{% for name, s in (r.sources or {}).items() %}<span class="src src-{{ s.status }}" title="{{ s.detail }}">{{ name }}: {{ STATUS_LABELS.get(s.status, s.status) }}</span>{{ ' · ' if not loop.last }}{% endfor %}</td>
+    <td>{{ (r.counts or {}).get('new', 0) }}</td>
+    <td>{{ (r.counts or {}).get('fallbacks', 0) }}</td>
+    <td>{{ r.model or '—' }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Aún no hay revisiones.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
