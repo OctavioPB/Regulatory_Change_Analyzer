@@ -1,0 +1,8 @@
+bank_metrics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # A local file, ignored by git. Point BANK_METRICS_DB elsewhere for a throwaway build.
+      path: "{{ env_var('BANK_METRICS_DB', 'target/bank_metrics.duckdb') }}"
+      threads: 4

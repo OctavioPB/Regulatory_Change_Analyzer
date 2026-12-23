@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: mart_credit_quality_system
+    description: Total-portfolio IMOR, ICOR and expected loss, published and recomputed, by bulletin and period.
+  - name: mart_consumer_credit
+    description: Consumer portfolios (cards, payroll, personal, auto...). Mostly published only.
+  - name: mart_commercial_credit
+    description: Companies, financial entities and government portfolios.
+  - name: mart_housing_credit
+    description: Housing portfolio.
+  - name: mart_ifrs9_staging
+    description: Share of the portfolio in stage 2. An internal definition, not a CNBV figure.
+
+exposures:
+  - name: board_risk_dashboard
+    label: Board risk dashboard
+    type: dashboard
+    maturity: medium
+    description: Monthly credit quality for the board. Breaks in definition are marked, never joined.
+    depends_on:
+      - ref('mart_credit_quality_system')
+    owner:
+      name: Risk reporting
+
+  - name: consumer_credit_dashboard
+    label: Consumer credit dashboard
+    type: dashboard
+    maturity: medium
+    depends_on:
+      - ref('mart_consumer_credit')
+    owner:
+      name: Retail risk
+
+  - name: commercial_credit_dashboard
+    label: Commercial credit dashboard
+    type: dashboard
+    maturity: medium
+    depends_on:
+      - ref('mart_commercial_credit')
+    owner:
+      name: Wholesale risk
+
+  - name: ifrs9_staging_monitor
+    label: IFRS 9 staging monitor
+    type: dashboard
+    maturity: low
+    depends_on:
+      - ref('mart_ifrs9_staging')
+    owner:
+      name: Finance
+
+  - name: monthly_regulatory_pack
+    label: Monthly regulatory pack
+    type: analysis
+    maturity: medium
+    description: The figures sent to management each month.
+    depends_on:
+      - ref('mart_credit_quality_system')
+      - ref('mart_consumer_credit')
+      - ref('mart_housing_credit')
+    owner:
+      name: Regulatory reporting

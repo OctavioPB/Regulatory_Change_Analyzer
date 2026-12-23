@@ -1,0 +1,37 @@
+metric_id,name,measure,balance_portfolio,published_sheet,recomputable
+imor_total,"Delinquency ratio, total portfolio",imor,total,CCT,true
+icor_total,"Coverage ratio, total portfolio",icor,total,CCT,true
+expected_loss_total,"Provisions over portfolio, total",expected_loss,total,CCT,true
+imor_commercial,"Delinquency ratio, commercial loans",imor,commercial,,true
+imor_consumer,"Delinquency ratio, consumer loans",imor,consumer,CCCT,true
+imor_housing,"Delinquency ratio, housing loans",imor,housing,CCV,true
+stage2_share_total,"Stage 2 share, total portfolio",stage2_share,total,,true
+stage2_share_commercial,"Stage 2 share, commercial loans",stage2_share,commercial,,true
+stage2_share_consumer,"Stage 2 share, consumer loans",stage2_share,consumer,,true
+stage2_share_housing,"Stage 2 share, housing loans",stage2_share,housing,,true
+icor_consumer,"Coverage ratio, consumer loans",icor,,CCCT,false
+icor_housing,"Coverage ratio, housing loans",icor,,CCV,false
+imor_companies,"Delinquency ratio, loans to companies",imor,,CCE,false
+icor_companies,"Coverage ratio, loans to companies",icor,,CCE,false
+imor_financial_entities,"Delinquency ratio, loans to financial entities",imor,,CCEF,false
+icor_financial_entities,"Coverage ratio, loans to financial entities",icor,,CCEF,false
+imor_government,"Delinquency ratio, loans to government entities",imor,,CCGT,false
+icor_government,"Coverage ratio, loans to government entities",icor,,CCGT,false
+imor_cards,"Delinquency ratio, credit cards",imor,,CCCTC,false
+icor_cards,"Coverage ratio, credit cards",icor,,CCCTC,false
+imor_payroll,"Delinquency ratio, payroll loans",imor,,CCCN,false
+icor_payroll,"Coverage ratio, payroll loans",icor,,CCCN,false
+imor_personal,"Delinquency ratio, personal loans",imor,,CCCnrP,false
+icor_personal,"Coverage ratio, personal loans",icor,,CCCnrP,false
+imor_auto,"Delinquency ratio, auto loans",imor,,CCCAut,false
+icor_auto,"Coverage ratio, auto loans",icor,,CCCAut,false
+imor_durable_goods,"Delinquency ratio, durable goods loans",imor,,CCCAdq BiMu,false
+icor_durable_goods,"Coverage ratio, durable goods loans",icor,,CCCAdq BiMu,false
+imor_leasing,"Delinquency ratio, consumer financial leasing",imor,,CCOAC,false
+icor_leasing,"Coverage ratio, consumer financial leasing",icor,,CCOAC,false
+imor_microcredit,"Delinquency ratio, microcredit",imor,,CCCMicro,false
+icor_microcredit,"Coverage ratio, microcredit",icor,,CCCMicro,false
+imor_other_consumer,"Delinquency ratio, other consumer loans",imor,,CCCnrO,false
+icor_other_consumer,"Coverage ratio, other consumer loans",icor,,CCCnrO,false
+imor_states_municipalities,"Delinquency ratio, loans to states and municipalities",imor,,CCG EyM,false
+imor_other_government,"Delinquency ratio, loans to other government entities",imor,,CCG OG,false

@@ -1,0 +1,604 @@
+version: 2
+
+models:
+  - name: metric_imor_total
+    description: "Delinquency ratio, total portfolio, in percent. recomputed from EF Resumen (total portfolio); published in sheet CCT. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: imor_total
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+      - matches_published:
+          arguments:
+            tolerance: 1.0e-6
+          config:
+            where: "entity = 'Sistema'"
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_total
+    description: "Coverage ratio, total portfolio, in percent. recomputed from EF Resumen (total portfolio); published in sheet CCT. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: icor_total
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+      - matches_published:
+          arguments:
+            tolerance: 1.0e-6
+          config:
+            where: "entity = 'Sistema'"
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_expected_loss_total
+    description: "Provisions over portfolio, total, in percent. recomputed from EF Resumen (total portfolio); published in sheet CCT. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: expected_loss_total
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+      - matches_published:
+          arguments:
+            tolerance: 1.0e-6
+          config:
+            where: "entity = 'Sistema'"
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_commercial
+    description: "Delinquency ratio, commercial loans, in percent. recomputed from EF Resumen (commercial portfolio). Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: imor_commercial
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_consumer
+    description: "Delinquency ratio, consumer loans, in percent. recomputed from EF Resumen (consumer portfolio); published in sheet CCCT. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: imor_consumer
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+      - matches_published:
+          arguments:
+            tolerance: 1.0e-6
+          config:
+            where: "entity = 'Sistema'"
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_housing
+    description: "Delinquency ratio, housing loans, in percent. recomputed from EF Resumen (housing portfolio); published in sheet CCV. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: imor_housing
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+      - matches_published:
+          arguments:
+            tolerance: 1.0e-6
+          config:
+            where: "entity = 'Sistema'"
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_stage2_share_total
+    description: "Stage 2 share, total portfolio, in percent. recomputed from EF Resumen (total portfolio). Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: stage2_share_total
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_stage2_share_commercial
+    description: "Stage 2 share, commercial loans, in percent. recomputed from EF Resumen (commercial portfolio). Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: stage2_share_commercial
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_stage2_share_consumer
+    description: "Stage 2 share, consumer loans, in percent. recomputed from EF Resumen (consumer portfolio). Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: stage2_share_consumer
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_stage2_share_housing
+    description: "Stage 2 share, housing loans, in percent. recomputed from EF Resumen (housing portfolio). Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: true
+        metric_id: stage2_share_housing
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_consumer
+    description: "Coverage ratio, consumer loans, in percent. published only; published in sheet CCCT. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_consumer
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_housing
+    description: "Coverage ratio, housing loans, in percent. published only; published in sheet CCV. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_housing
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_companies
+    description: "Delinquency ratio, loans to companies, in percent. published only; published in sheet CCE. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_companies
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_companies
+    description: "Coverage ratio, loans to companies, in percent. published only; published in sheet CCE. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_companies
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_financial_entities
+    description: "Delinquency ratio, loans to financial entities, in percent. published only; published in sheet CCEF. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_financial_entities
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_financial_entities
+    description: "Coverage ratio, loans to financial entities, in percent. published only; published in sheet CCEF. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_financial_entities
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_government
+    description: "Delinquency ratio, loans to government entities, in percent. published only; published in sheet CCGT. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_government
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_government
+    description: "Coverage ratio, loans to government entities, in percent. published only; published in sheet CCGT. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_government
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_cards
+    description: "Delinquency ratio, credit cards, in percent. published only; published in sheet CCCTC. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_cards
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_cards
+    description: "Coverage ratio, credit cards, in percent. published only; published in sheet CCCTC. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_cards
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_payroll
+    description: "Delinquency ratio, payroll loans, in percent. published only; published in sheet CCCN. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_payroll
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_payroll
+    description: "Coverage ratio, payroll loans, in percent. published only; published in sheet CCCN. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_payroll
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_personal
+    description: "Delinquency ratio, personal loans, in percent. published only; published in sheet CCCnrP. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_personal
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_personal
+    description: "Coverage ratio, personal loans, in percent. published only; published in sheet CCCnrP. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_personal
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_auto
+    description: "Delinquency ratio, auto loans, in percent. published only; published in sheet CCCAut. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_auto
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_auto
+    description: "Coverage ratio, auto loans, in percent. published only; published in sheet CCCAut. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_auto
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_durable_goods
+    description: "Delinquency ratio, durable goods loans, in percent. published only; published in sheet CCCAdq BiMu. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_durable_goods
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_durable_goods
+    description: "Coverage ratio, durable goods loans, in percent. published only; published in sheet CCCAdq BiMu. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_durable_goods
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_leasing
+    description: "Delinquency ratio, consumer financial leasing, in percent. published only; published in sheet CCOAC. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_leasing
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_leasing
+    description: "Coverage ratio, consumer financial leasing, in percent. published only; published in sheet CCOAC. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_leasing
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_microcredit
+    description: "Delinquency ratio, microcredit, in percent. published only; published in sheet CCCMicro. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_microcredit
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_microcredit
+    description: "Coverage ratio, microcredit, in percent. published only; published in sheet CCCMicro. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_microcredit
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_other_consumer
+    description: "Delinquency ratio, other consumer loans, in percent. published only; published in sheet CCCnrO. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_other_consumer
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_icor_other_consumer
+    description: "Coverage ratio, other consumer loans, in percent. published only; published in sheet CCCnrO. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: icor_other_consumer
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_states_municipalities
+    description: "Delinquency ratio, loans to states and municipalities, in percent. published only; published in sheet CCG EyM. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_states_municipalities
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]
+  - name: metric_imor_other_government
+    description: "Delinquency ratio, loans to other government entities, in percent. published only; published in sheet CCG OG. Formula versions in seed metric_definitions."
+    config:
+      meta:
+        recomputable: false
+        metric_id: imor_other_government
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity]
+    columns:
+      - name: definition_version
+        data_tests: [not_null]
+      - name: source_collected_on
+        description: Date the bulletin was collected. Cite it with source_url wherever the figure is used.
+        data_tests: [not_null]

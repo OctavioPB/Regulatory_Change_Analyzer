@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_cnbv__values
+    description: Every printed number of the CNBV bulletins, with the bulletin that printed it and the file's SHA-256.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [bulletin, period, entity, sheet, portfolio, item]
+    columns:
+      - name: value_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [reported, not_applicable, not_available]
+      - name: value
+        description: Null when the bulletin prints n.a. or n.d. A missing value is never zero.
+      - name: file_sha256
+        description: Every figure comes from a cited file (stg_cnbv__sources).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_cnbv__sources')
+                field: file_sha256
+
+  - name: stg_cnbv__sources
+    description: >
+      The citation of every bulletin file. The data are open on the condition that every use cites the
+      source with the date it was collected: carry url and collected_on, or citation, wherever a figure goes.
+    columns:
+      - name: bulletin
+        data_tests: [unique, not_null]
+      - name: file_sha256
+        data_tests: [unique, not_null]
+      - name: url
+        data_tests: [not_null]
+      - name: collected_on
+        data_tests: [not_null]
+      - name: citation
+        data_tests: [not_null]
+
+  - name: stg_cnbv__published_metrics
+    description: Balance, IMOR, ICOR and expected loss from the portfolio sheets (CCT, CCCTC...), three periods per bulletin.
+
+  - name: stg_cnbv__balances
+    description: EF Resumen balances by product for the bulletin's own month. Provisions as a positive amount.
