@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.middleware.rate_limit import IngestRateLimitMiddleware
-from src.api.routers import addendum, agents, alerts, audit, chat, contracts, cross_mapping, dashboard, documents, export, health, heatmap, ingestion, tasks, trends, users
+from src.api.routers import addendum, agents, alerts, applicability, audit, chat, contracts, cross_mapping, dashboard, documents, export, health, heatmap, ingestion, obligations, remediation, tasks, trends, users
 from src.config import settings
 from src.database import engine, init_db
 
@@ -45,6 +45,9 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(alerts.router, prefix="/api/v1")
+app.include_router(applicability.router, prefix="/api/v1")
+app.include_router(remediation.router, prefix="/api/v1")
+app.include_router(obligations.router, prefix="/api/v1")
 app.include_router(contracts.router, prefix="/api/v1")
 app.include_router(documents.router, prefix="/api/v1")
 app.include_router(ingestion.router, prefix="/api/v1")

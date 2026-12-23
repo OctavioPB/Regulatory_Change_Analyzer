@@ -63,6 +63,7 @@ class Settings(BaseSettings):
     processed_dir: Path = Path("./data/processed")
     contracts_dir: Path = Path("./data/contracts")
     cache_dir: Path = Path("./data/cache")
+    evidence_dir: Path = Path("./data/evidence")     # ADR-002 remediation evidence, stored by SHA-256
 
     # Task queue
     redis_url: str = "redis://localhost:6379/0"
@@ -107,7 +108,8 @@ class Settings(BaseSettings):
     # Rate limiting (requests per minute per IP on ingest endpoints)
     ingest_rate_limit: int = 10
 
-    @field_validator("data_dir", "raw_dir", "processed_dir", "contracts_dir", "cache_dir", mode="after")
+    @field_validator("data_dir", "raw_dir", "processed_dir", "contracts_dir", "cache_dir", "evidence_dir",
+                     mode="after")
     @classmethod
     def ensure_dir_exists(cls, v: Path) -> Path:
         v.mkdir(parents=True, exist_ok=True)

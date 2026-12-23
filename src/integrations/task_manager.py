@@ -20,6 +20,10 @@ class BaseTaskManager(ABC):
     def task_url(self, task_id: str) -> str:
         """Return the human-readable URL for a task ID."""
 
+    @abstractmethod
+    async def get_status(self, task_id: str) -> str:
+        """The task's current status name in the tool (ADR-002 sync: displayed, never authoritative)."""
+
 
 def get_task_manager() -> BaseTaskManager | None:
     """Return the configured task manager, or None if task_manager == 'none'."""

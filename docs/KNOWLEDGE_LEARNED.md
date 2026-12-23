@@ -52,6 +52,13 @@ The ground truth came from the official paragraph labels, independent of the app
 Register's amendatory instruction lists paragraphs, it agrees with them (Schedule 13D).
 *Rule:* every pipeline change is measured on real amendments as well as on the synthetic demo corpus.
 
+**1.7 Find the failing character before changing a check.** The first obligation run (ADR-003, 2026-12-23)
+discarded two spans whose sentences contained PDF split words ("legít imos"). I made the check blind to
+spaces and re-ran: the same two were discarded. Comparing the span with the article character by character
+showed the model had changed one letter in each ("emitan" → "emiten"). The check was right; my guess was not.
+*Rule:* locate the first differing character before changing a grounding check, and record a change with no
+effect as such.
+
 ## 2. Retrieval and embeddings
 
 **2.1 Monolingual embeddings fail silently across languages.** The circulars are Spanish, many questions
@@ -218,7 +225,7 @@ see §7.
 | Only review decisions and user management are attributed to a person | Named users (2026-12-21) sign reviews; ingestion, analysis, mapping, Jira/Asana pushes and exports still log `system` or nothing | Pass `Principal.actor` to those services, and log exports (who took which evidence out) |
 | No SSO | Personal keys are issued by an admin and pasted at sign-in | OIDC sign-in mapping the identity provider's subject to `users.email`, if a deployment needs it |
 | State laws are not watched | No common official source: Orden Jurídico Nacional did not respond; the SCJN legislation site answers 403 to automated clients | One adapter per state (CDMX, Nuevo León, Jalisco, Estado de México first), after checking each site's robots.txt and terms |
-| Decree transitory articles (entry-into-force dates) are not in the analysed text | `clean()` drops the publisher's additions, transitorios included | Extract the new decree's transitorios as deadlines |
+| Decree transitory articles (entry-into-force dates) are not in the analysed text | `clean()` drops the publisher's additions, transitorios included | **Resolved (ADR-002, 2026-12-23):** the watcher stores the new decree's transitorios in `regulatory_documents.transitory_text`; `src/nlp/deadlines.py` proposes due dates from them |
 | The 2025 AML-law (LFPIORPI) reform cannot be evaluated | No archived consolidated text exists between the 2021 and 2025 reforms | Keep watching the archive, or reconstruct from the 2021 decree |
 | Lettered-paragraph split needs one paragraph per line | The eCFR loader renders it that way; SEC press releases and PDFs may not | Feed eCFR text for SEC rules, or normalise line breaks at ingestion |
 | Renumbered paragraphs count as modified | T+1: old (b)(2) became (b)(3) | Accept it (the instruction says "revise"), or match moved paragraphs by text |

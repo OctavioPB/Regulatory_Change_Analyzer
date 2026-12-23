@@ -33,6 +33,16 @@ celery_app.conf.update(
             "task": "src.worker.watch_mx_federal_laws",
             "schedule": crontab(day_of_week="mon", hour=12, minute=0),
         },
+        # Daily 13:00 UTC (07:00 in Mexico City): remediation actions due within 15 days or overdue (ADR-002)
+        "flag-due-actions": {
+            "task": "src.worker.flag_due_actions",
+            "schedule": crontab(hour=13, minute=0),
+        },
+        # Daily 13:30 UTC: pull the status of Jira/Asana issues mirroring actions (display only)
+        "sync-external-actions": {
+            "task": "src.worker.sync_external_actions",
+            "schedule": crontab(hour=13, minute=30),
+        },
     },
 )
 
@@ -71,7 +81,7 @@ def scrape_all_sources() -> dict:
 def watch_mx_federal_laws() -> dict:
     """Celery task (weekly): new versions of the federal financial laws → analysis → impact alerts."""
     from src.database import AsyncSessionLocal, init_db
-    from src.services import impact_service, mx_law_watcher, nlp_service
+    from src.services import impact_service, mx_law_watcher, nlp_service, obligation_service
 
     async def _run() -> dict:
         await init_db()
@@ -85,8 +95,43 @@ def watch_mx_federal_laws() -> dict:
             async with AsyncSessionLocal() as db:
                 summary["analysis"] = await nlp_service.analyze_all_pending(db)
                 summary["mapped_documents"] = await impact_service.map_all_pending(db)
+                # ADR-003: supersede obligations of the changed articles, flag their controls
+                summary["obligation_lineage"] = await obligation_service.apply_recent_versions(db)
                 await db.commit()
         logger.info("Federal-law watch: %s", summary)
         return summary
 
     return asyncio.run(_run())
+
+
+def _with_session(fn) -> dict:
+    from src.database import AsyncSessionLocal, init_db
+
+    async def _run() -> dict:
+        await init_db()
+        async with AsyncSessionLocal() as db:
+            out = await fn(db)
+            await db.commit()
+        return out
+
+    return asyncio.run(_run())
+
+
+@celery_app.task(name="src.worker.flag_due_actions")
+def flag_due_actions() -> dict:
+    """Celery task (daily): flag actions due within 15 days and overdue ones, on the dashboard and audit log."""
+    from src.services import remediation_service
+
+    summary = _with_session(remediation_service.flag_due)
+    logger.info("Due-action flags: %s", summary)
+    return summary
+
+
+@celery_app.task(name="src.worker.sync_external_actions")
+def sync_external_actions() -> dict:
+    """Celery task (daily): pull mirrored Jira/Asana issue status; the app's own status never changes."""
+    from src.services import remediation_service
+
+    summary = _with_session(remediation_service.sync_external)
+    logger.info("External action sync: %s", summary)
+    return summary

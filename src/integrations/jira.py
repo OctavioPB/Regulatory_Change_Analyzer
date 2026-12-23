@@ -42,3 +42,13 @@ class JiraTaskManager(BaseTaskManager):
 
     def task_url(self, task_id: str) -> str:
         return f"{settings.jira_base_url.rstrip('/')}/browse/{task_id}"
+
+    async def get_status(self, task_id: str) -> str:
+        from urllib.parse import quote
+
+        auth = (settings.jira_email, settings.jira_api_token)
+        url = f"{settings.jira_base_url.rstrip('/')}/rest/api/3/issue/{quote(task_id, safe='')}"
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            resp = await client.get(url, params={"fields": "status"}, auth=auth)
+            resp.raise_for_status()
+        return str(resp.json()["fields"]["status"]["name"])

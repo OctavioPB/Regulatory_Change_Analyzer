@@ -4,7 +4,10 @@ const BASE = "/api/v1";
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers);
-  if (options.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  // FormData sets its own multipart boundary: never override it with JSON
+  if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
   const res = await authFetch(`${BASE}${path}`, { ...options, headers });
   if (!res.ok) {
     const body = await res.text();
@@ -199,6 +202,8 @@ export interface UserWithKey extends User {
 }
 
 export interface DashboardStats {
+  triage?: { pending: number };
+  actions?: { open: number; due_soon: number; overdue: number; awaiting_verification: number };
   documents: { total: number; by_source: Record<string, number> };
   changes: { total: number; by_type: Record<string, number> };
   alerts: { total: number; unread: number };
@@ -207,6 +212,207 @@ export interface DashboardStats {
     by_severity: Record<string, number>;
     pending_review: number;
   };
+}
+
+// ── Applicability triage (ADR-001) ──────────────────────────────────────────
+
+export type Applicability = "applies" | "partially_applies" | "not_applicable";
+export type TriageDecision = "pending" | Applicability;
+
+export interface InstitutionProfile {
+  id?: string;
+  name: string;
+  entity_types: string[];
+  jurisdictions: string[];
+  licences: string[];
+  products: string[];
+  rule_ids: string[];
+  version?: number;
+  updated_by?: string | null;
+  updated_at?: string;
+}
+
+export interface ProfileOptions {
+  entity_types: string[];
+  jurisdictions: string[];
+  rules: { id: string; description: string }[];
+}
+
+export interface Assessment {
+  id: string;
+  document_id: string;
+  document_title: string;
+  document_source: string;
+  document_url: string | null;
+  publication_date: string | null;
+  suggestion: Applicability;
+  reasons: { kind: string; detail: string }[];
+  profile_version: number | null;
+  decision: TriageDecision;
+  rationale: string | null;
+  scope_note: string | null;
+  decided_by: string | null;
+  decided_at: string | null;
+  created_at: string;
+}
+
+export interface TriageStats {
+  pending: number;
+  by_decision: Record<TriageDecision, number>;
+  decided_by_people: number;
+  median_hours_to_decision: number | null;
+  override_share: number | null;
+}
+
+// ── Remediation actions (ADR-002) ───────────────────────────────────────────
+
+export type ActionStatus = "open" | "in_progress" | "implemented" | "verified" | "cancelled";
+
+export interface Evidence {
+  id: string;
+  filename: string;
+  content_type: string | null;
+  size: number;
+  sha256: string;
+  note: string | null;
+  uploaded_by: string | null;
+  uploaded_at: string;
+}
+
+export interface RemediationAction {
+  id: string;
+  impact_item_id: string | null;
+  control_id: string | null;
+  obligation_id: string | null;
+  alert_id: string | null;
+  alert_title: string | null;
+  severity: Severity | null;
+  title: string;
+  description: string | null;
+  owner_id: string | null;
+  owner: string | null;
+  department: string | null;
+  due_date: string | null;
+  due_date_source: "entry_into_force" | "transitory" | "regulator_deadline" | "manual";
+  due_date_quote: string | null;
+  due_date_confirmed: boolean;
+  due_date_confirmed_by: string | null;
+  status: ActionStatus;
+  status_note: string | null;
+  flag: "due_soon" | "overdue" | null;
+  implemented_by: string | null;
+  implemented_at: string | null;
+  verified_by: string | null;
+  verified_at: string | null;
+  split_from_id: string | null;
+  external_ref: string | null;
+  external_url: string | null;
+  external_status: string | null;
+  created_by: string | null;
+  created_at: string;
+  evidence: Evidence[];
+}
+
+export interface ActionStats {
+  by_status: Record<ActionStatus, number>;
+  overdue_by_department: Record<string, number>;
+  due_soon: number;
+  median_days_approval_to_verified: number | null;
+  verified_with_evidence_share: number | null;
+  unconfirmed_due_dates: number;
+}
+
+export interface ActionPatch {
+  title?: string;
+  description?: string;
+  owner_id?: string;
+  clear_owner?: boolean;
+  department?: string;
+  due_date?: string;
+  confirm_due_date?: boolean;
+  rationale?: string;
+}
+
+// ── Obligations register (ADR-003) ──────────────────────────────────────────
+
+export type ObligationStatus = "proposed" | "active" | "rejected" | "superseded";
+
+export interface ObligationLink {
+  id: string;
+  kind: "control" | "policy" | "clause";
+  control_id: string | null;
+  control_name: string | null;
+  clause_id: string | null;
+  reference: string | null;
+  carried: boolean;
+  created_by: string | null;
+}
+
+export interface Obligation {
+  id: string;
+  document_id: string;
+  document_title: string | null;
+  document_url: string | null;
+  regulation_key: string | null;
+  article_key: string;
+  sentence: string;
+  span: string;
+  kind: "obligation" | "prohibition";
+  subject: string;
+  action: string;
+  condition: string | null;
+  deadline: string | null;
+  status: ObligationStatus;
+  previous_id: string | null;
+  model: string | null;
+  edited: boolean;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  review_note: string | null;
+  superseded_at: string | null;
+  created_at: string;
+  links: ObligationLink[];
+}
+
+export interface Control {
+  id: string;
+  external_id: string | null;
+  name: string;
+  description: string | null;
+  owner: string | null;
+  department: string | null;
+  frequency: string | null;
+  review_required: boolean;
+  review_reason: string | null;
+  obligations: number;
+}
+
+export interface Coverage {
+  active: number;
+  with_control: number;
+  without_control: number;
+  coverage: number | null;
+  proposed: number;
+  controls_to_review: number;
+  by_regulation: { regulation: string; active: number; with_control: number }[];
+}
+
+export interface ExtractionRun {
+  id: string;
+  document_id: string;
+  status: "running" | "done" | "failed";
+  articles: number;
+  candidates: number;
+  structured: number;
+  not_obligation: number;
+  discarded: number;
+  regenerations: number;
+  tokens: number;
+  model: string | null;
+  requested_by: string | null;
+  error: string | null;
+  started_at: string;
+  finished_at: string | null;
 }
 
 // ── API calls ─────────────────────────────────────────────────────────────────
@@ -226,6 +432,93 @@ export const api = {
           body: JSON.stringify({ status, reviewer_notes: notes ?? null }),
         }
       ),
+  },
+
+  applicability: {
+    options: () => request<ProfileOptions>("/applicability/options"),
+    profile: () => request<InstitutionProfile | null>("/applicability/profile"),
+    saveProfile: (p: InstitutionProfile) =>
+      request<InstitutionProfile>("/applicability/profile", { method: "PUT", body: JSON.stringify(p) }),
+    list: (decision: TriageDecision = "pending", page = 1) =>
+      request<Page<Assessment>>(`/applicability/?decision=${decision}&page=${page}&page_size=50`),
+    stats: () => request<TriageStats>("/applicability/stats"),
+    decide: (id: string, decision: Applicability, rationale?: string, scopeNote?: string) =>
+      request<Assessment>(`/applicability/${id}/decide`, {
+        method: "POST",
+        body: JSON.stringify({ decision, rationale: rationale || null, scope_note: scopeNote || null }),
+      }),
+    batch: (ids: string[], decision: Applicability, rationale?: string, scopeNote?: string) =>
+      request<{ decided: number; to_map: number }>("/applicability/batch", {
+        method: "POST",
+        body: JSON.stringify({ ids, decision, rationale: rationale || null, scope_note: scopeNote || null }),
+      }),
+    reopen: (id: string, rationale: string) =>
+      request<Assessment>(`/applicability/${id}/reopen`, { method: "POST", body: JSON.stringify({ rationale }) }),
+  },
+
+  actions: {
+    list: (status: ActionStatus | "active" = "active") =>
+      request<Page<RemediationAction>>(`/actions/?status=${status}&page_size=200`).then((p) => p.items),
+    calendar: (start?: string, end?: string) => {
+      const qs = new URLSearchParams();
+      if (start) qs.set("start", start);
+      if (end) qs.set("end", end);
+      return request<RemediationAction[]>(`/actions/calendar?${qs}`);
+    },
+    stats: () => request<ActionStats>("/actions/stats"),
+    owners: () => request<{ id: string; name: string }[]>("/actions/owners"),
+    update: (id: string, body: ActionPatch) =>
+      request<RemediationAction>(`/actions/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+    split: (id: string, titles: string[]) =>
+      request<RemediationAction[]>(`/actions/${id}/split`, { method: "POST", body: JSON.stringify({ titles }) }),
+    setStatus: (id: string, status: ActionStatus, note?: string) =>
+      request<RemediationAction>(`/actions/${id}/status`, {
+        method: "POST",
+        body: JSON.stringify({ status, note: note || null }),
+      }),
+    uploadEvidence: (id: string, file: File, note?: string) => {
+      const form = new FormData();
+      form.append("file", file);
+      if (note) form.append("note", note);
+      return request<RemediationAction>(`/actions/${id}/evidence`, { method: "POST", body: form });
+    },
+    downloadEvidence: (id: string, ev: Evidence) => download(`/actions/${id}/evidence/${ev.id}`, ev.filename),
+    push: (id: string) => request<RemediationAction>(`/actions/${id}/push`, { method: "POST" }),
+    backfill: () => request<{ created: number }>("/actions/backfill", { method: "POST" }),
+    exportBoard: (format: "xlsx" | "pdf") => download(`/actions/export?format=${format}`, `remediation-board.${format}`),
+  },
+
+  obligations: {
+    list: (status: ObligationStatus = "active", opts: { q?: string; withoutControl?: boolean } = {}) => {
+      const qs = new URLSearchParams({ status, page_size: "200" });
+      if (opts.q) qs.set("q", opts.q);
+      if (opts.withoutControl) qs.set("without_control", "true");
+      return request<Page<Obligation>>(`/obligations/?${qs}`);
+    },
+    coverage: () => request<Coverage>("/obligations/coverage"),
+    exposure: () => request<Record<string, string | boolean | null>[]>("/obligations/exposure"),
+    runs: () => request<ExtractionRun[]>("/obligations/runs"),
+    extract: (documentId: string, articles?: string[]) =>
+      request<ExtractionRun>(`/obligations/extract/${documentId}`, {
+        method: "POST",
+        body: JSON.stringify(articles && articles.length ? { articles } : {}),
+      }),
+    confirm: (id: string, edits: Partial<Pick<Obligation, "subject" | "action" | "condition" | "deadline">>, note?: string) =>
+      request<Obligation>(`/obligations/${id}/confirm`, { method: "POST", body: JSON.stringify({ ...edits, note: note || null }) }),
+    reject: (id: string, reason: string) =>
+      request<Obligation>(`/obligations/${id}/reject`, { method: "POST", body: JSON.stringify({ reason }) }),
+    link: (id: string, body: { kind: "control" | "policy"; control_id?: string; reference?: string }) =>
+      request<Obligation>(`/obligations/${id}/links`, { method: "POST", body: JSON.stringify(body) }),
+    unlink: (id: string, linkId: string) => request<Obligation>(`/obligations/${id}/links/${linkId}`, { method: "DELETE" }),
+    controls: (reviewOnly = false) => request<Control[]>(`/obligations/controls?review_only=${reviewOnly}`),
+    importControls: (file: File) => {
+      const form = new FormData();
+      form.append("file", file);
+      return request<{ rows: number; created: number; updated: number }>("/obligations/controls/import", { method: "POST", body: form });
+    },
+    controlReviewed: (id: string, note: string) =>
+      request<Control>(`/obligations/controls/${id}/reviewed`, { method: "POST", body: JSON.stringify({ note }) }),
+    exportRegister: () => download("/obligations/export", "obligations-register.xlsx"),
   },
 
   documents: {

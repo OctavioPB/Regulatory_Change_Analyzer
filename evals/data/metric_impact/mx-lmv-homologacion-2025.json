@@ -1,0 +1,21 @@
+{
+ "id": "mx-lmv-homologacion-2025",
+ "origin": "real",
+ "split": "dev",
+ "source": {
+  "title": "LMV — DOF 14nov25",
+  "url": "https://web.archive.org/web/20251212195736id_/https://www.diputados.gob.mx/LeyesBiblio/pdf/LMV.pdf",
+  "published": "",
+  "collected_on": "",
+  "sha256": "edc8cbee4c8e7115c1137c938eed2b35498e805b85c08b62415aa3f5a8f10285",
+  "sha256_of": "frozen case file evals/data/mx/mx-lmv-homologacion-2025.json.gz"
+ },
+ "text": "En los procedimientos administrativos previstos en esta Ley se admitirán las pruebas\nconducentes con los actos sujetos al procedimiento siempre y cuando las mismas sean ofrecidas en el\nplazo del des ahogo de la garantía de audiencia. En el caso de la confesional a cargo de autoridades, la\nmisma deberá ser desahogada por escrito.\nUna vez desahogado el derecho de audiencia a que hacen referencia los artículos 153, 268, 269, 298,\n299, 319, 320, 332, 340 y 391 de esta Ley, o bien, presentado el escrito mediante el cual se interponga\nrecurso de revisión, únicamente se admitirán pruebas supervenientes, siempre y cuando no se haya\nemitido la resolución correspondiente.\nLa Comisión podrá allegarse de los medios de prueba que considere necesarios, pudiendo al efecto\nacordar sobre la admisibilidad de las pruebas ofrecidas. Sólo podrán rechazarse las pruebas propuestas\npor los interesados cuando no fuese n ofrecidas conforme a derecho, no tengan relación con el fondo del\nasunto, sean improcedentes, innecesarias o contrarias a la moral y al derecho. La valoración de las\npruebas se hará conforme a lo establecido en el Código Nacional de Procedimientos Civile s y Familiares.",
+ "direct": [],
+ "rationale": "Amendment from the change-detection eval (DOF 14-11-2025: one reference updated (art. 389, third paragraph) in a 234-page law.). No portfolio balance, stage, provision or perimeter of a catalogued metric is changed. Not direct.",
+ "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
+ "proposed_on": "2026-12-23",
+ "labelled_by": "",
+ "labelled_on": "",
+ "text_sha256": "f6f8b9b0c8ab536a7a9b32d025cd19677c82299015375c0cc7b73ae3c288024e"
+}

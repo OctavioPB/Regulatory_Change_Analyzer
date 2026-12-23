@@ -42,6 +42,9 @@ class RegulatoryDocument(Base):
     # SHA-256 of the downloaded file, when the file itself is not kept (the radar's runner disk is
     # deleted after each run: ADR-006 keeps the URL, this digest and the extracted text)
     content_sha256: Mapped[str] = mapped_column(String(64), nullable=True)
+    # The transitory articles of the decree that produced this version (ADR-002): entry into force and
+    # deadlines. ``mx_law_text.clean`` removes them from ``raw_text``, so they are kept here, verbatim.
+    transitory_text: Mapped[str] = mapped_column(Text, nullable=True)
     fetched_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

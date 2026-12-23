@@ -181,7 +181,7 @@ export function AlertDrawer({ alert, onClose, onReviewed }: Props) {
                         color: "var(--dark)",
                       }}
                       rows={2}
-                      placeholder="Reviewer notes (optional)"
+                      placeholder="Reviewer notes (required to reject: say why no action is needed)"
                       value={reviewing.notes}
                       onChange={(e) => setReviewing({ itemId: item.id, notes: e.target.value })}
                     />

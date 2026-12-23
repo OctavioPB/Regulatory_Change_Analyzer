@@ -8,7 +8,7 @@
 | [BUSINESS_VALUE.md](BUSINESS_VALUE.md) | Compliance, risk, legal, sponsors | Problem, before/after, value drivers, safeguards, cost profile, limits |
 | [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md) | Everyone maintaining the system | Lessons from building and evaluating it, lessons imported from Legal_AI_Assistant, open findings |
 | [RESEARCH.md](RESEARCH.md) | Product owner, compliance leads | What a compliance analyst needs: practice and supervisory sources, capability gaps, three proposed features |
-| [adr/](adr/README.md) | Product owner, engineers | Proposed product decisions: ADR-001 applicability triage, ADR-002 implementation tracking, ADR-003 obligations register, ADR-004 to ADR-010 public regulatory radar |
+| [adr/](adr/README.md) | Product owner, engineers | Product decisions: ADR-001 applicability triage, ADR-002 implementation tracking and ADR-003 obligations register (accepted and built), ADR-004 to ADR-010 public regulatory radar, ADR-011 metric impact |
 | [radar/](radar/README.md) | Owner and operators of the public radar | Runbook (setup, secrets, daily operation, drills), incident log, relevance definitions |
 | [metric-impact/](metric-impact/CONTEXT.md) | Contributors | Module in progress (ADR-011, phase 1 built): impact of regulatory changes on dbt metrics. Verified context and [plan](metric-impact/PLAN.md) |
 | [thesis/](thesis/README.md) | Reviewers, sponsors, academic readers | The academic review of the project (PDF and HTML, English and Spanish) |

@@ -292,3 +292,85 @@ def export_alert_pdf(alert: ImpactAlert) -> bytes:
     doc.build(story)
     logger.info("PDF report generated for alert %s (%d items)", alert.id, len(alert.items))
     return buf.getvalue()
+
+
+# ── Board report: remediation actions (ADR-002) ──────────────────────────────
+
+_BOARD_SECTIONS = [("overdue", "Overdue"), ("open", "Open"), ("awaiting_verification", "Implemented, awaiting verification"),
+                   ("closed", "Verified in the period")]
+_BOARD_COLUMNS = ["Action", "Regulatory change", "Owner", "Department", "Due date", "Due date source",
+                  "Confirmed", "Status", "Evidence files", "Implemented by", "Verified by", "Verified at"]
+
+
+def _board_row(a) -> list:
+    return [a.title, a.item.alert.title if a.item and a.item.alert else "", a.owner or "", a.department or "",
+            a.due_date.isoformat() if a.due_date else "", a.due_date_source.value,
+            "yes" if a.due_date_confirmed else "no", a.status.value, len(a.evidence), a.implemented_by or "",
+            a.verified_by or "", a.verified_at.strftime("%Y-%m-%d") if a.verified_at else ""]
+
+
+def export_board_xlsx(sections: dict, start, end) -> bytes:
+    """One sheet per section (overdue, open, awaiting verification, verified in the period) plus a summary."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font
+
+    wb = Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.title = "Summary"
+    ws.append(["Regulatory Change Analyzer — Remediation board report"])
+    ws["A1"].font = Font(bold=True, size=14)
+    ws.append(["Period", f"{start.isoformat()} to {end.isoformat()}"])
+    ws.append(["Generated at", datetime.now(timezone.utc).isoformat(timespec="seconds")])
+    ws.append([])
+    for key, label in _BOARD_SECTIONS:
+        ws.append([label, len(sections[key])])
+    closed = sections["closed"]
+    ws.append(["Verified with evidence", f"{sum(1 for a in closed if a.evidence)}/{len(closed)}"])
+    for key, label in _BOARD_SECTIONS:
+        sh = wb.create_sheet(label[:31])
+        sh.append(_BOARD_COLUMNS)
+        for cell in sh[1]:
+            cell.font = Font(bold=True)
+        for a in sections[key]:
+            sh.append(_board_row(a))
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def export_board_pdf(sections: dict, start, end) -> bytes:
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4, landscape
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.units import cm
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=landscape(A4), leftMargin=1.5 * cm, rightMargin=1.5 * cm,
+                            topMargin=1.5 * cm, bottomMargin=1.5 * cm)
+    styles = getSampleStyleSheet()
+    cell = ParagraphStyle("cell", parent=styles["Normal"], fontSize=7, leading=8.5)
+    story = [Paragraph("Remediation board report", styles["Title"]),
+             Paragraph(_esc(f"Period {start.isoformat()} to {end.isoformat()} · generated "
+                            f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC"), styles["Normal"]),
+             Spacer(1, 0.4 * cm)]
+    cols = ["Action", "Regulatory change", "Owner", "Dept.", "Due", "Source", "Status", "Evidence", "Verified by"]
+    for key, label in _BOARD_SECTIONS:
+        rows = sections[key]
+        story.append(Paragraph(_esc(f"{label} ({len(rows)})"), styles["Heading2"]))
+        if not rows:
+            story.append(Paragraph("None.", styles["Normal"]))
+            continue
+        data = [cols] + [[Paragraph(_esc(str(v)), cell) for v in (
+            r[0][:180], r[1][:120], r[2], r[3], r[4], r[5], r[7], r[8], r[10])] for r in map(_board_row, rows)]
+        t = Table(data, colWidths=[7 * cm, 5 * cm, 2.6 * cm, 2 * cm, 1.9 * cm, 2.6 * cm, 2 * cm, 1.4 * cm, 2.4 * cm],
+                  repeatRows=1)
+        t.setStyle(TableStyle([("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"), ("FONTSIZE", (0, 0), (-1, 0), 7),
+                               ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1E3A5F")),
+                               ("TEXTCOLOR", (0, 0), (-1, 0), colors.white), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                               ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#cccccc"))]))
+        story.append(t)
+        story.append(Spacer(1, 0.3 * cm))
+    doc.build(story)
+    return buf.getvalue()

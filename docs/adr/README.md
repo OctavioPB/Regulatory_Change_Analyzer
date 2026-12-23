@@ -12,9 +12,9 @@ Related records in this repository:
 
 | ADR | Title | Status | Depends on |
 |---|---|---|---|
-| [ADR-001](ADR-001-applicability-triage.md) | Applicability triage against an institution profile | Proposed | — |
-| [ADR-002](ADR-002-implementation-tracking.md) | Implementation tracking: owners, due dates, evidence, compliance calendar | Proposed | ADR-001 (soft) |
-| [ADR-003](ADR-003-obligations-register.md) | Obligations register linked to controls, policies and contracts | Proposed | ADR-001, ADR-002 |
+| [ADR-001](ADR-001-applicability-triage.md) | Applicability triage against an institution profile | Accepted, implemented | — |
+| [ADR-002](ADR-002-implementation-tracking.md) | Implementation tracking: owners, due dates, evidence, compliance calendar | Accepted, implemented | ADR-001 (soft) |
+| [ADR-003](ADR-003-obligations-register.md) | Obligations register linked to controls, policies and contracts | Accepted, implemented (gold-set eval pending) | ADR-001, ADR-002 |
 
 **Public regulatory radar.** A free, unattended service built on this code. These records also cover
 its engineering decisions, so the set can be read and decided as a whole. Start with ADR-004, which

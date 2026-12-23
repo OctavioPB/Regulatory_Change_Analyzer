@@ -35,6 +35,7 @@ from src.ingestion.mx_federal_laws import (
 )
 from src.ingestion.mx_law_text import clean, law_name, parse_reform_links, pdf_text, version_date
 from src.models.document import RegulatoryDocument
+from src.nlp.deadlines import decree_block, transitorios
 from src.repositories import audit_repo, document_repo
 from src.storage.local_storage import save_processed_text, save_raw_file
 
@@ -201,6 +202,8 @@ async def _check_law(db: AsyncSession, client: httpx.AsyncClient, spec: LawSpec,
     doc = await document_repo.create_from_raw(db, raw_doc, raw_text=text, file_path=str(saved) if saved else None)
     doc.is_baseline = latest is None
     doc.content_sha256 = hashlib.sha256(data).hexdigest()
+    block = decree_block(raw, version)   # the decree's transitorios: entry into force, deadlines (ADR-002)
+    doc.transitory_text = transitorios(block) if block else None
     await db.flush()
     action = "baseline" if latest is None else "new_version"
     await audit_repo.log(db, action=f"mx_law_{action}", entity_type="RegulatoryDocument",
