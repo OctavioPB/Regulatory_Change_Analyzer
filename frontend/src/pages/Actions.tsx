@@ -293,7 +293,7 @@ function ActionCard({ a, expanded, onToggle, owners, canEdit, isOfficer, meName,
                     <button className="underline" onClick={() => api.actions.downloadEvidence(a.id, ev).catch((e) => onError(String(e)))}>
                       {ev.filename}
                     </button>{" "}
-                    <span style={{ color: "var(--mid)" }}>{Math.round(ev.size / 1024)} KB · {ev.uploaded_by} · sha256 {ev.sha256.slice(0, 12)}…{ev.note ? ` · ${ev.note}` : ""}</span>
+                    <span style={{ color: "var(--mid)" }}>{ev.size < 1024 ? `${ev.size} B` : ev.size < 1048576 ? `${Math.round(ev.size / 1024)} KB` : `${(ev.size / 1048576).toFixed(1)} MB`} · {ev.uploaded_by} · sha256 {ev.sha256.slice(0, 12)}…{ev.note ? ` · ${ev.note}` : ""}</span>
                   </li>
                 ))}
               </ul>
@@ -344,7 +344,7 @@ function ActionCard({ a, expanded, onToggle, owners, canEdit, isOfficer, meName,
               </div>
               <div className="flex flex-wrap gap-2 items-center">
                 <input className="flex-1 rounded-lg px-3 py-1.5" style={{ border: "1px solid var(--primary-30)", minWidth: "240px" }}
-                       placeholder="Split: one title per line, separated by ;" value={splitText} onChange={(e) => setSplitText(e.target.value)} />
+                       placeholder="Split into several actions: titles separated by ;" value={splitText} onChange={(e) => setSplitText(e.target.value)} />
                 <button className="btn" disabled={busy || splitText.split(";").filter((t) => t.trim()).length < 2}
                         onClick={() => run(async () => { await api.actions.split(a.id, splitText.split(";")); setSplitText(""); }, true)}>
                   <Scissors size={12} /> Split

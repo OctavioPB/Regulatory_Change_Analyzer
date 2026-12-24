@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2014-09-24",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5361350",
   "sha256": "dfa38b32a3593e04c7a5b64bc93fa6e48a89d96763dfceaaf46e1dfa5de339a5",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -26,7 +26,7 @@
  ],
  "rationale": "Substitutes B-6 so that a commercial loan is recorded as past due when the borrower is declared in 'concurso mercantil' ('Traspaso a cartera vencida 52 … será registrado como cartera vencida cuando: 1. Se tenga conocimiento de que el acreditado es declarado en concurso mercantil'). Moves balances from performing to past due in commercial portfolios (catalogue v1). DOUBT: the catalogue starts in 2019-07, five years later; DOUBT: which commercial sub-portfolios it reaches.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "dfa38b32a3593e04c7a5b64bc93fa6e48a89d96763dfceaaf46e1dfa5de339a5"

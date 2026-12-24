@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2025-03-31",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5753349",
   "sha256": "a7e3ce91835f29cd5f7b18a88d79a51a9cfd4cfab4fdf5aa032909771f632059",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Extends the deadlines of the 14 June 2024 resolution. A deadline: not direct. Same rule as cub-reports-r27-2024, so same split.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "a7e3ce91835f29cd5f7b18a88d79a51a9cfd4cfab4fdf5aa032909771f632059"

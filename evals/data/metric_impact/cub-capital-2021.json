@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2021-12-30",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5639748",
   "sha256": "31a41ca408e895ea194591bc1734388bd4b7915d238ee0f480367dc6736373f6",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Capital requirements (arts. 2 Bis 69 to 2 Bis 98, Anexos 15 and 15 Bis). No portfolio, stage or provisions definition. Not direct.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "31a41ca408e895ea194591bc1734388bd4b7915d238ee0f480367dc6736373f6"

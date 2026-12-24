@@ -40,6 +40,7 @@ Financial companies working on both sides of the border must follow two regulato
 |---|---|
 | ![Impact alerts](docs/img/alerts.png)<br>**Impact alerts** | ![Review queue](docs/img/reviews.png)<br>**Review queue** |
 | ![Policy chat](docs/img/chat-rag.png)<br>**Policy chat** with sources | ![Risk heatmap](docs/img/heatmap.png)<br>**Risk** by department |
+| ![Triage](docs/img/triage.png)<br>**Triage**: does it apply to us? | ![Obligations register](docs/img/obligations.png)<br>**Obligations** and their controls |
 
 More screens are in the [gallery](docs/README.md#screenshots).
 

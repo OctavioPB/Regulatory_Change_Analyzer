@@ -5,7 +5,7 @@ person. The examiner export needs a compliance officer, like every export.
 """
 import math
 import uuid
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile
@@ -28,6 +28,11 @@ from src.database import get_db
 from src.models.document import RegulatoryDocument
 from src.models.obligation import Control, ExtractionRun, LinkKind, Obligation, ObligationLink, ObligationStatus
 from src.services import obligation_service as svc
+
+
+def _today() -> date:
+    """Today in UTC: timestamps are UTC, so a local date drops late-evening rows from the period."""
+    return datetime.now(timezone.utc).date()
 
 router = APIRouter(prefix="/obligations", tags=["obligations"])
 
@@ -177,7 +182,7 @@ async def coverage(db: AsyncSession = Depends(get_db)) -> dict:
 
 @router.get("/exposure", response_model=list[dict], dependencies=[RequireViewer])
 async def exposure(start: date | None = None, end: date | None = None, db: AsyncSession = Depends(get_db)) -> list[dict]:
-    end = end or date.today()
+    end = end or _today()
     start = start or end - timedelta(days=90)
     return await svc.exposure(db, start, end)
 
@@ -188,7 +193,7 @@ async def export_register(db: AsyncSession = Depends(get_db)) -> Response:
                              .order_by(Obligation.regulation_key, Obligation.article_key, Obligation.id))).scalars().all()
     return Response(svc.export_register_xlsx(list(rows)),
                     media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    headers={"Content-Disposition": f'attachment; filename="obligations_register_{date.today():%Y%m%d}.xlsx"'})
+                    headers={"Content-Disposition": f'attachment; filename="obligations_register_{_today():%Y%m%d}.xlsx"'})
 
 
 @router.get("/runs", response_model=list[RunOut], dependencies=[RequireViewer])

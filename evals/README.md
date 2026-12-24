@@ -147,5 +147,5 @@ python -m evals.metric_impact            # validate the cases and show how many 
 ```
 
 Which catalogued metrics a regulatory text changes the definition of (`evals/data/metric_impact/`, rules in
-`RULES.md`). 27 real cases: 4 positives, 23 negatives, split dev/held-out by rule. Every label is still a
+`RULES.md`). 29 real cases: 5 positives, 24 negatives, split dev/held-out by rule. Every label is still a
 proposal: nothing is graded until a person confirms it, and no model has run on these cases.

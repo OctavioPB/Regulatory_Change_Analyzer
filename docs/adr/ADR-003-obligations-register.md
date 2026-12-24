@@ -141,6 +141,13 @@ Report: `evals/runs/20261223T231204Z-obligations/report.json`. What reading ever
   refused in others, by both models. Whether the register holds the supervisor's duties is a scope decision for
   the owner; the prompt was not tuned on this sample, because it is not held out.
 
+- **The span check does not cover the structured fields.** In the demo run of 2026-12-24 (qwen3 4B, the
+  LIC reform of January 2024), one obligation quoted "a dicho formato deberá anexarse fotocopia de alguna
+  identificación oficial del cliente" while its `action` came from the previous sentence of the article. The
+  review screen now marks an action that does not occur in the quote (case- and space-blind,
+  `frontend/src/pages/quote.ts`) and notes an inferred subject without alarm, since Spanish often leaves the
+  subject implicit. It is a hint for the reviewer, not a gate: paraphrase is allowed and the person decides.
+
 Still open: the gold set below, with a held-out split, before any precision or recall is quoted.
 
 ## Implementation

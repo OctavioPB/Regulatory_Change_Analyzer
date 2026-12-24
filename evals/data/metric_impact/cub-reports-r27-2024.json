@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2024-06-14",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5730493",
   "sha256": "6826e961253e88ed8eb8613e3dfb8de18f0cdb83895637a02133ff34403492ab",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Reporting series R27 and other articles on claims and reports. Changes forms and reports: not direct.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "6826e961253e88ed8eb8613e3dfb8de18f0cdb83895637a02133ff34403492ab"

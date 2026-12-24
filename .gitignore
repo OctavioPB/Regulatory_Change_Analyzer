@@ -35,6 +35,8 @@ data/raw/*
 data/processed/*
 data/contracts/*
 data/cache/*
+# ADR-002 remediation evidence uploaded by users: never commit it
+data/evidence/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/contracts/.gitkeep
