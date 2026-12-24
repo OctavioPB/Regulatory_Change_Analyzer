@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle, Download, FileUp, Link2, ShieldAlert, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle, Download, FileUp, Link2, ShieldAlert, XCircle } from "lucide-react";
 import {
   api,
   type Control,
@@ -11,6 +11,7 @@ import {
 } from "../api/client";
 import { Eyebrow } from "../components/Eyebrow";
 import { useMe } from "../components/AuthGate";
+import { inQuote } from "./quote";
 
 const RANK: Record<string, number> = { viewer: 0, analyst: 1, compliance_officer: 2, admin: 3 };
 type Tab = "proposed" | "register" | "gaps" | "controls" | "extract";
@@ -86,8 +87,8 @@ export function Obligations() {
             <button key={t} className={tab === t ? "btn btn-primary" : "btn"} onClick={() => setTab(t)}>{label}</button>
           ))}
           {(tab === "register" || tab === "proposed" || tab === "gaps") && (
-            <input className="rounded-lg px-3 py-1 font-body" style={{ border: "1px solid var(--primary-30)", fontSize: "13px" }}
-                   placeholder="Search subject, action, article…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="rounded-lg px-3 py-1 font-body" style={{ border: "1px solid var(--primary-30)", fontSize: "13px", minWidth: "260px" }}
+                   placeholder="Search subject, action, article…" aria-label="Search obligations" value={q} onChange={(e) => setQ(e.target.value)} />
           )}
           <span className="flex-1" />
           {isOfficer && (
@@ -147,13 +148,32 @@ function ObligationCard({ o, controls, canEdit, onChange, onError }: {
     return out;
   };
 
-  const field = (k: keyof typeof edit, label: string) => (
-    <label className="flex flex-col gap-0.5">
-      <span style={{ color: "var(--mid)", fontSize: "11px" }}>{label}</span>
-      <input className="rounded-lg px-2 py-1" style={{ border: "1px solid var(--primary-30)" }} disabled={!canEdit || o.status !== "proposed"}
-             value={edit[k]} onChange={(e) => setEdit({ ...edit, [k]: e.target.value })} />
-    </label>
-  );
+  const editable = canEdit && o.status === "proposed";
+  // "warn": the field should be read in the quote (action). "note": Spanish often leaves the subject implicit,
+  // so an inferred subject is normal; say so without alarm.
+  const field = (k: keyof typeof edit, label: string, check: "warn" | "note" | null = null) => {
+    const offQuote = o.status === "proposed" && check !== null && !inQuote(edit[k], o.span);
+    return (
+      <label className="flex flex-col gap-0.5">
+        <span style={{ color: "var(--mid)", fontSize: "11px" }}>{label}</span>
+        {editable ? (
+          <input className="rounded-lg px-2 py-1"
+                 style={{ border: `1px solid ${offQuote && check === "warn" ? "#d97706" : "var(--primary-30)"}` }}
+                 value={edit[k]} onChange={(e) => setEdit({ ...edit, [k]: e.target.value })} />
+        ) : (
+          <span className="px-0.5 py-0.5" style={{ color: "var(--dark)" }}>{edit[k] || "—"}</span>
+        )}
+        {offQuote && check === "warn" && (
+          <span style={{ color: "#92400e", fontSize: "11px" }}>
+            <AlertTriangle size={11} className="inline mr-1" />Not in the quote: check it against the source before confirming.
+          </span>
+        )}
+        {offQuote && check === "note" && (
+          <span style={{ color: "var(--mid)", fontSize: "11px" }}>Inferred: not written in the quote.</span>
+        )}
+      </label>
+    );
+  };
 
   return (
     <div className="rounded-xl bg-white shadow-sm overflow-hidden font-body" style={{ border: "1px solid var(--primary-10)", fontSize: "13px" }}>
@@ -171,8 +191,8 @@ function ObligationCard({ o, controls, canEdit, onChange, onError }: {
           {o.document_url && <> — <a className="underline" href={o.document_url} target="_blank" rel="noreferrer">source</a></>}
         </blockquote>
         <div className="grid gap-2 md:grid-cols-2">
-          {field("subject", "Subject")}
-          {field("action", "Action")}
+          {field("subject", "Subject", "note")}
+          {field("action", "Action", "warn")}
           {field("condition", "Condition")}
           {field("deadline", "Deadline")}
         </div>

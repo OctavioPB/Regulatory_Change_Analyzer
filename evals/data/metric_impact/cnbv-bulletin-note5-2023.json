@@ -33,7 +33,7 @@
  ],
  "rationale": "Note 5/ drops 'cartera de crédito valuada a valor razonable' from the IMOR denominator ('cartera de crédito con riesgo de crédito en etapa 3 / (Cartera de crédito con riesgo de crédito en etapa 1 + 2 + 3)'): every IMOR changes its denominator (catalogue v2 → v3). Notes 6/ and 7/ change wording only. A publisher's change, with no announcement found.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "7bc99b8db890912c97e1f24aeb2fb172f43c019008a44799c340edab200d4b99"

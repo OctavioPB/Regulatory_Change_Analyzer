@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Amendment from the change-detection eval (T+3 → T+2. A one-word change in a long paragraph.). No portfolio balance, stage, provision or perimeter of a catalogued metric is changed. Not direct.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "30a8bf92e158ca63ee067d6e9c733bbe01da15a2c65ecfa94047e0e1946e6abf"

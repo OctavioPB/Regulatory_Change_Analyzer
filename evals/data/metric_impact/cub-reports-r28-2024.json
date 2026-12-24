@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2024-12-27",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5746251",
   "sha256": "70e8cbfcaa6956cac599fefa0ca8b24d3565d3568dd05389a9d3a17ba35f90e3",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Operational risk report series R28. A form: not direct.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "70e8cbfcaa6956cac599fefa0ca8b24d3565d3568dd05389a9d3a17ba35f90e3"

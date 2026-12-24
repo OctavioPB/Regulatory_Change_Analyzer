@@ -6,7 +6,7 @@ compliance officer, like every export.
 """
 import math
 import uuid
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -31,6 +31,11 @@ from src.models.remediation import ActionStatus, RemediationAction
 from src.models.user import User
 from src.services import export_service
 from src.services import remediation_service as svc
+
+
+def _today() -> date:
+    """Today in UTC: timestamps are UTC, so a local date drops late-evening rows from the period."""
+    return datetime.now(timezone.utc).date()
 
 router = APIRouter(prefix="/actions", tags=["actions"])
 
@@ -90,7 +95,7 @@ class ActionOut(BaseModel):
             title=a.title, description=a.description, owner_id=a.owner_id, owner=a.owner, department=a.department,
             due_date=a.due_date, due_date_source=a.due_date_source.value, due_date_quote=a.due_date_quote,
             due_date_confirmed=a.due_date_confirmed, due_date_confirmed_by=a.due_date_confirmed_by,
-            status=a.status.value, status_note=a.status_note, flag=svc.flag_for(a, date.today()),
+            status=a.status.value, status_note=a.status_note, flag=svc.flag_for(a, _today()),
             implemented_by=a.implemented_by, implemented_at=a.implemented_at, verified_by=a.verified_by,
             verified_at=a.verified_at, split_from_id=a.split_from_id, external_ref=a.external_ref,
             external_url=a.external_url, external_status=a.external_status, created_by=a.created_by,
@@ -153,7 +158,7 @@ async def stats(db: AsyncSession = Depends(get_db)) -> dict:
 async def calendar(start: date | None = None, end: date | None = None, department: str | None = None,
                    db: AsyncSession = Depends(get_db)) -> list[ActionOut]:
     """Open actions due from ``start`` to ``end`` (default: the next 90 days), plus every overdue one."""
-    start = start or date.today()
+    start = start or _today()
     end = end or start + timedelta(days=90)
     if end < start:
         raise HTTPException(422, "end is before start")
@@ -165,7 +170,7 @@ async def export_board(start: date | None = None, end: date | None = None,
                        fmt: Literal["xlsx", "pdf"] = Query("xlsx", alias="format"),
                        db: AsyncSession = Depends(get_db)) -> Response:
     """Board report: open, overdue and awaiting verification now; verified within the period."""
-    end = end or date.today()
+    end = end or _today()
     start = start or end - timedelta(days=90)
     sections = await svc.board_rows(db, start, end)
     name = f"remediation_{start:%Y%m%d}_{end:%Y%m%d}.{fmt}"

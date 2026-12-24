@@ -31,3 +31,12 @@ refusal example), with bge-m3 embeddings.
 | **System refusal** — written by code when the answer cannot be grounded ![](img/chat-system-refusal.png) | **Drafting team** — per-contract drafter + reviewer verdicts ![](img/addendum-team-progress.png) |
 | **Drafted addendum** — cites the circular and the real clause ![](img/addendum-team.png) | **Pipeline** — run each stage from the browser ![](img/pipeline.png) |
 | **Audit trail** — append-only record of every step ![](img/audit-log.png) | |
+
+Triage, actions and obligations were taken on 2026-12-24 from a separate demo database: the 3 synthetic CNBV
+circulars, two real SEC rules from the eval set, the real text of the Ley de Instituciones de Crédito after the
+24 January 2024 reform, and fictional users and controls. Obligations were extracted by qwen3 4B through Ollama.
+
+| | |
+|---|---|
+| **Triage** — suggestion with reasons, the decision and who made it; overriding needs an officer ![](img/triage.png) | **Remediation action** — confirmed due date, evidence with SHA-256, verification by a second person ![](img/actions.png) |
+| **Obligations to review** — the verbatim quote, the model's structure, and a note when a field is inferred ![](img/obligations-review.png) | **Obligations register** — confirmed obligations and the controls that cover them ![](img/obligations.png) |

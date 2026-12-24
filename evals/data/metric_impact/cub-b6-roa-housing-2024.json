@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2024-12-30",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5746329",
   "sha256": "9d0426dc726cd7fbc5ff19294a1449786e9d43b0e209e01f31c2deb894507a77",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -19,9 +19,9 @@
   "stage2_share_housing",
   "stage2_share_total"
  ],
- "rationale": "Párrafo 93 of B-6: housing loans bought from INFONAVIT/FOVISSSTE under ROA 'no podrán exceder de 180 días naturales vencidos para el traspaso a cartera de crédito con riesgo de crédito etapa 3'. A threshold that moves balances between stages: housing and total IMOR, ICOR and stage 2 share. expected_loss_total is not labelled: its denominator is the sum of the stages, which does not change. DOUBT: whether the threshold is new or a precision of the previous text.",
+ "rationale": "Párrafo 93 of B-6: housing loans bought from INFONAVIT/FOVISSSTE under ROA 'no podrán exceder de 180 días naturales vencidos para el traspaso a cartera de crédito con riesgo de crédito etapa 3'. A threshold that moves balances between stages: housing and total IMOR, ICOR and stage 2 share. expected_loss_total is not labelled: its denominator is the sum of the stages, which does not change. The 2021 B-6 already gave REA and ROA loans an exceptional 180 days counted from the start of non-payment; this text keeps 180 days for ROA only and changes the events the days are counted from (new origination, a new employer, a partial payment of at least 5 %). REA loans fall back to the general 90 days. Doubt resolved on 2026-12-24 by comparing the 2021 and 2025 B-6 (see CHANGES.md).",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "9d0426dc726cd7fbc5ff19294a1449786e9d43b0e209e01f31c2deb894507a77"

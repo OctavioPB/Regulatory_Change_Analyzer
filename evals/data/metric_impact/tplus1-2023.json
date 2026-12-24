@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Amendment from the change-detection eval (T+2 → T+1 (Release 34-96930, compliance date 2024-05-28); firm-commitment T+4 → T+2.). No portfolio balance, stage, provision or perimeter of a catalogued metric is changed. Not direct.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "aab2397d28c3083fe16769ea5e52998e50b5426dd39d16ae34c881f4289983b0"

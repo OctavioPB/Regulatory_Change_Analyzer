@@ -37,6 +37,8 @@ icor_personal icor_total imor_auto imor_cards imor_commercial imor_companies imo
 imor_financial_entities imor_government imor_housing imor_leasing imor_microcredit imor_other_consumer
 imor_other_government imor_payroll imor_personal imor_states_municipalities imor_total""".split())
 IMOR_ALL = sorted(m for m in V2 if m.startswith("imor_"))
+STAGE_BASED = sorted([m for m in V2 if m.startswith(("imor_", "icor_"))]
+                     + ["stage2_share_commercial", "stage2_share_consumer", "stage2_share_housing", "stage2_share_total"])
 COMMERCIAL_V1 = ["icor_companies", "icor_financial_entities", "icor_government", "icor_total", "imor_commercial",
                  "imor_companies", "imor_financial_entities", "imor_government", "imor_other_government",
                  "imor_states_municipalities", "imor_total"]
@@ -62,14 +64,19 @@ CASES: list[dict] = [
                   "enero de 2022'). Postpones a change without changing its content: not direct (RULES.md). Same "
                   "rule as cub-ifrs9-2020, so same split."},
     {"id": "cub-ifrs9-precisions-2021", "split": "dev", "kind": "pdf", "published": "2021-12-30",
-     "url": "https://dof.gob.mx/2021/SHCP/SHCP_301221_02.pdf", "sidof": 5639750, "direct": [],
+     "url": "https://dof.gob.mx/2021/SHCP/SHCP_301221_02.pdf", "sidof": 5639750, "direct": STAGE_BASED,
      "title": "Resolución modificatoria de la resolución publicada el 13 de marzo de 2020 (sustituye A-2, A-3, "
               "B-1, B-6, B-7 y la serie D del Anexo 33)",
-     "rationale": "Substitutes B-6 before it enters into force. A space-blind comparison of the 2020 and 2021 "
-                  "B-6 found no change to the stage definitions, the days-past-due thresholds or fair value; the "
-                  "substantive change is how a renegotiation gain or loss is recognised (párrafos 79-82). Not "
-                  "direct. DOUBT: the comparison was by code over PDF text; a person should confirm. Same rule as "
-                  "cub-ifrs9-2020."},
+     "rationale": "Substitutes B-6 before it enters into force. Compared with the 2020 B-6, it adds an exception to "
+                  "the minimum three months a restructured loan must stay in the higher-risk stage: 'excepto cuando "
+                  "se trate de créditos reestructurados o renovados que se hubieren otorgado por un plazo menor o "
+                  "igual a 6 meses y que no sean reestructurados o renovados consecutivamente por el mismo plazo'. "
+                  "A criterion that moves balances between stages: every IMOR (stage 3 numerator), every ICOR "
+                  "(stage 3 denominator) and the stage 2 shares. expected_loss_total is not labelled: its "
+                  "denominator is the sum of the stages. It also changes how a renegotiation gain or loss is "
+                  "recognised (párrafos 79-82), which is not a component. DOUBT: both texts precede the first "
+                  "period of the stage metrics (2022-01), so the published v2 already includes this change. "
+                  "Corrected on 2026-12-24, before any model run: see CHANGES.md. Same rule as cub-ifrs9-2020."},
     {"id": "cnbv-bulletin-note5-2023", "split": "dev", "kind": "bulletin", "before": "202302",
      "after": "202303", "note": "5/", "published": "2023-03-01", "direct": IMOR_ALL,
      "title": "CNBV, Boletín estadístico de Banca Múltiple: nota 5/ de Portadilla II, 2023-02 frente a 2023-03",
@@ -86,7 +93,11 @@ CASES: list[dict] = [
                   "de 180 días naturales vencidos para el traspaso a cartera de crédito con riesgo de crédito "
                   "etapa 3'. A threshold that moves balances between stages: housing and total IMOR, ICOR and stage "
                   "2 share. expected_loss_total is not labelled: its denominator is the sum of the stages, which "
-                  "does not change. DOUBT: whether the threshold is new or a precision of the previous text."},
+                  "does not change. The 2021 B-6 already gave REA and ROA loans an exceptional 180 days counted from "
+                  "the start of non-payment; this text keeps 180 days for ROA only and changes the events the days "
+                  "are counted from (new origination, a new employer, a partial payment of at least 5 %). REA loans "
+                  "fall back to the general 90 days. Doubt resolved on 2026-12-24 by comparing the 2021 and 2025 "
+                  "B-6 (see CHANGES.md)."},
     {"id": "cub-b6-concurso-2014", "split": "held_out", "kind": "sidof", "sidof": 5361350,
      "published": "2014-09-24", "direct": COMMERCIAL_V1,
      "rationale": "Substitutes B-6 so that a commercial loan is recorded as past due when the borrower is "
@@ -112,6 +123,22 @@ CASES: list[dict] = [
      "published": "2025-03-31", "direct": [],
      "rationale": "Extends the deadlines of the 14 June 2024 resolution. A deadline: not direct. Same rule as "
                   "cub-reports-r27-2024, so same split."},
+    {"id": "cub-b6-reserves-recoveries-2017", "split": "held_out", "kind": "sidof", "sidof": 5509116,
+     "published": "2017-12-27", "direct": [],
+     "rationale": "Reforms B-6 so that excess reserves are cancelled in the period they occur and recoveries of "
+                  "written-off loans are recognised against 'estimaciones preventivas para riesgos crediticios' "
+                  "(considerandos), plus capital instruments. It changes how reserve amounts are booked, not which "
+                  "balances count as past due or as provisions. Not direct. DOUBT: the provisions balance is the "
+                  "ICOR and expected-loss numerator; a reviewer may read the recovery treatment as changing it."},
+    {"id": "cub-annex33-substitution-2025", "split": "held_out", "kind": "pdf", "published": "2025-09-11",
+     "url": "https://dof.gob.mx/2025/SHCP/SHCP_110925.pdf", "sidof": 5767724, "direct": [],
+     "title": "Resolución que modifica las Disposiciones de carácter general aplicables a las instituciones de "
+              "crédito (sustituye el Anexo 33 y series R01, R10, R12 y R13 del Anexo 36)",
+     "rationale": "Substitutes the whole Anexo 33. A space-blind comparison of its B-6 with the 2021 B-6 found "
+                  "wording changes only ('para cobrar o vender' → 'para cobrar y vender', punctuation, "
+                  "cross-references) and the párrafo 93 of 30 December 2024 already in force. Purpose: valuation of "
+                  "equity investments and report formats. Not direct. Same split as cub-b6-roa-housing-2024, whose "
+                  "text it contains."},
     {"id": "cub-reports-r28-2024", "split": "held_out", "kind": "sidof", "sidof": 5746251,
      "published": "2024-12-27", "direct": [],
      "rationale": "Operational risk report series R28. A form: not direct."},

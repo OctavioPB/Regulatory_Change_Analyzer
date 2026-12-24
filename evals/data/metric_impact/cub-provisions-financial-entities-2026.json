@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2026-06-05",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5789644",
   "sha256": "37be449b00e6cfe820faa55c41c30d3f904c265920f62a1c22a67bca352bce52",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Changes the reserve methodology; it names 'Índice de Morosidad (IMOR)' only as a risk factor of the borrower in the rating table. Names the metric without changing how it is computed: not direct. DOUBT: a methodology change moves the provisions in the ICOR numerator, but through behaviour (amounts), not through the definition.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "37be449b00e6cfe820faa55c41c30d3f904c265920f62a1c22a67bca352bce52"

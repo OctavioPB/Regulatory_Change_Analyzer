@@ -65,14 +65,18 @@ Skill: `metric-impact-eval`.
 - [x] Write the labelling rules before labelling. **Label only direct impact.** → `evals/data/metric_impact/RULES.md` (2026-12-23)
 - [~] Positives: the 2020 resolution (v1 → v2) and the 2023 footnote (v2 → v3) are the two confirmed. Search
       the DOF for more CNBV resolutions that change a definition in the catalogue. Target: 10.
-      **2026-12-23: 4 real positives proposed** (`cub-ifrs9-2020`, `cnbv-bulletin-note5-2023` in dev;
-      `cub-b6-roa-housing-2024`, `cub-b6-concurso-2014` in held-out). The search was one web search plus nine DOF
-      days of CUB resolutions; a wider SIDOF sweep (Anexo 33, B-6, criterios contables) can find more.
+      **2026-12-24: 5 real positives proposed** (`cub-ifrs9-2020`, `cub-ifrs9-precisions-2021`,
+      `cnbv-bulletin-note5-2023` in dev; `cub-b6-roa-housing-2024`, `cub-b6-concurso-2014` in held-out). Search:
+      a SIDOF sweep of every CUB amending resolution in the header of the CNBV's consolidated CUB (178 dates,
+      2006–2026, 236 notes). Only five resolutions with text name B-6 in their amending clause (2007, 2011, 2014,
+      2017, 2024), plus the Anexo 33 substitutions of 2020, 2021 and 2025 published as PDF. The real set is
+      unlikely to reach 10 positives from the CUB alone; other sources (CNBV bulletin footnotes over more months,
+      the SOFOM and popular-sector rules) are the next place to look. See `evals/data/metric_impact/CHANGES.md`.
 - [~] Negatives: the 16 frozen amendments, after a person confirms each. Target: at least as many as
       positives, including texts that mention credit portfolios without changing a formula.
-      **2026-12-23: 23 proposed**: the 16 frozen cases plus 7 CUB resolutions of the same instrument. The CUB ones
-      are the hard ones: an IFRS 9 postponement, the IFRS 9 precisions of 2021 (B-6 substituted, staging
-      unchanged), a provisions methodology that names IMOR, capital, two reporting changes and a postponement.
+      **2026-12-24: 24 proposed**: the 16 frozen cases plus 8 CUB resolutions of the same instrument. The CUB ones
+      are the hard ones: an IFRS 9 postponement, a provisions methodology that names IMOR, capital, two reporting changes and a postponement, the 2017 reserves and recoveries reform of B-6, and the 2025
+      substitution of Anexo 33 with B-6 unchanged.
 - [ ] If fewer than 10 real positives exist, add constructed ones. Report them **separately, always**.
       Pending: write them after a person confirms the real ones, so they cover what the real set lacks.
 - [x] Freeze the texts with URL, date and SHA-256. Split into development and held-out before any prompt.
@@ -80,7 +84,7 @@ Skill: `metric-impact-eval`.
       and collection dates, SHA-256 of the bytes used, text SHA-256). Splits by rule; no text is in both splits
       (checked by `evals/metric_impact.load`). Grader: `evals/metric_impact.py`, tested with a perfect and an
       empty prediction (`tests/test_metric_impact_eval.py`).
-- [ ] **A person confirms every label** (`labelled_by`, `labelled_on`; not the proposer). All 27 are proposals by
+- [ ] **A person confirms every label** (`labelled_by`, `labelled_on`; not the proposer). All 29 are proposals by
       the assistant, written from the text and the catalogue before any model run; doubts are in each `rationale`.
       The grader ignores unconfirmed cases.
 

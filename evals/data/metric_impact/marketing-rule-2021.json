@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Amendment from the change-detection eval (Advertising rule replaced by the Marketing Rule (compliance date 2022-11-04): 7 → 115 paragraphs.). No portfolio balance, stage, provision or perimeter of a catalogued metric is changed. Not direct.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "a8f9f56495665ecb78b52f6d23c5a7f2a44752e495c3a08b23d074b5732f0220"

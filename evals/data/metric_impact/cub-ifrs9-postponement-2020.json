@@ -5,7 +5,7 @@
  "source": {
   "title": "RESOLUCIÓN",
   "published": "2020-12-04",
-  "collected_on": "2026-12-23",
+  "collected_on": "2026-12-24",
   "url": "https://sidof.segob.gob.mx/dof/sidof/notas/nota/5606777",
   "sha256": "7f8031f70f07c8dac4022f822f0f27c7c60a6f7025d3b0bc2d3dd2cedc953bb2",
   "sha256_of": "text as returned by SIDOF, HTML stripped"
@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Moves the entry into force of the 13 March 2020 resolution to 1 January 2022 and sets transition options for reserves ('PRIMERO.- La presente Resolución entrará en vigor el 1 de enero de 2022'). Postpones a change without changing its content: not direct (RULES.md). Same rule as cub-ifrs9-2020, so same split.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "7f8031f70f07c8dac4022f822f0f27c7c60a6f7025d3b0bc2d3dd2cedc953bb2"

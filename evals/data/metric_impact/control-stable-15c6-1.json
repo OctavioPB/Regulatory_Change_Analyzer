@@ -14,7 +14,7 @@
  "direct": [],
  "rationale": "Amendment from the change-detection eval (No version between these dates: identical text, the app must report nothing.). No portfolio balance, stage, provision or perimeter of a catalogued metric is changed. Not direct.",
  "proposed_by": "assistant (Claude), from the text and the catalogue, before any model run",
- "proposed_on": "2026-12-23",
+ "proposed_on": "2026-12-24",
  "labelled_by": "",
  "labelled_on": "",
  "text_sha256": "7d0529e1658f802b2b8c2f091a37454f61692ef7b3ab65985578ad699cfcde10"
