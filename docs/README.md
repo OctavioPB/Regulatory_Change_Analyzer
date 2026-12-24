@@ -3,6 +3,7 @@
 | Document | For | What it covers |
 |---|---|---|
 | [DEMO.md](DEMO.md) | Anyone presenting the project | `scripts/demo.py` builds a demo database in one command; ten-minute walkthrough; measured results with their N and model |
+| [ux/NAVIGATION.md](ux/NAVIGATION.md) | Product owner, designers | Navigation audit, research and three prototypes you can switch between in the app (`?nav=a`, `b` or `c`), with a recommendation |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Engineers, architects | Components, pipeline, data model, retrieval, grounding boundary, agents, providers, security, deployment |
 | [ENGINEERING.md](ENGINEERING.md) | Contributors | Stack, layout, running and testing, conventions, CI, engineering decision log (ED-01 – ED-12) |
 | [APPLIED_AI.md](APPLIED_AI.md) | AI/ML engineers, reviewers | Where AI is used and where it is not, calibrated hybrid retrieval, citation validation, agents, eval results |
