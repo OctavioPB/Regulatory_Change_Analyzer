@@ -86,6 +86,7 @@ Python · FastAPI · React · TypeScript · PostgreSQL with pgvector · Celery �
 
 | Document | What you will find |
 |---|---|
+| [Demo](docs/DEMO.md) | One command builds a demo database; a ten-minute walkthrough and the measured results |
 | [Business value](docs/BUSINESS_VALUE.md) | Before and after, value and safeguards |
 | [Features](docs/FEATURES.md) | Full capabilities, agents and roadmap |
 | [Setup](docs/SETUP.md) | Installation and troubleshooting |

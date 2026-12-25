@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ExternalLink, Play } from "lucide-react";
 import { api, type RegulatoryDocument, type RegulatoryChange } from "../api/client";
 import { Eyebrow } from "../components/Eyebrow";
@@ -30,6 +31,15 @@ export function Documents() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  // Deep link: /documents?doc=<id> opens that document (from search, an inbox row or a shared URL)
+  const [params] = useSearchParams();
+  const wanted = params.get("doc");
+  useEffect(() => {
+    const d = wanted ? docs.find((x) => x.id === wanted) : undefined;
+    if (d && d.id !== selectedDoc?.id) selectDoc(d);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wanted, docs]);
 
   async function selectDoc(doc: RegulatoryDocument) {
     setSelectedDoc(doc);
