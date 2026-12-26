@@ -109,16 +109,16 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   <h1>What changed, what it touches,<br><em>and who decided</em></h1>
   <div class="sub">An engineering review of a regulatory change analyzer for CNBV and SEC publications: deterministic change detection,
     impact mapping to an institution's own contracts, language models held to a citation contract, and decisions signed by a person.</div>
-  <div class="ed">Edition 1 · repository state of 22 December 2026</div>
+  <div class="ed">Edition 2 · repository state of 26 December 2026</div>
   <div class="disc">This document is a technical and critical review, not a commercial proposal. Every figure comes from the project's own
     run records (<span class="mono" style="background:transparent;color:#E8C46A">evals/runs/</span>), its tests and CI, or published sources
     cited in the references. The question-answering and drafting cases were written by the developer over a synthetic corpus and none has
-    been reviewed by a lawyer or a compliance officer; the change-detection cases use real SEC and DOF amendments with official ground truth.
+    been reviewed by a lawyer or a compliance officer; the change-detection cases use real SEC and DOF amendments with official ground truth. Labels for triage, deadlines and metric impact are the developer's, not a lawyer's.
     Most of the work after November 2026 was carried out by an AI coding agent under the product owner's instructions.</div>
   <div class="meta">
     <div><div class="k">Author</div><div class="vv">Octavio Pérez Bravo<span>Data &amp; AI Strategy Architect</span></div></div>
-    <div><div class="k">Subject system</div><div class="vv">Regulatory Change Analyzer<span>38 commits · PRs #7, #8, #12, #13</span></div></div>
-    <div><div class="k">Date</div><div class="vv">December 2026<span>Edition 1</span></div></div>
+    <div><div class="k">Subject system</div><div class="vv">Regulatory Change Analyzer<span>48 commits · PRs #7–#18 and one in review</span></div></div>
+    <div><div class="k">Date</div><div class="vv">December 2026<span>Edition 2</span></div></div>
   </div>
 </section>
 
@@ -139,12 +139,14 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <div><span>9</span><span>Grounding: the model is verified, not trusted</span><span class="tp" data-ref="s9"></span></div>
     <div><span>10</span><span>Agents: a research agent and a drafting team orchestrated by code</span><span class="tp" data-ref="s10"></span></div>
     <div><span>11</span><span>Watching Mexican federal law, and signing decisions</span><span class="tp" data-ref="s11"></span></div>
-    <div><span>12</span><span>The product surface</span><span class="tp" data-ref="s12"></span></div>
-    <div><span>13</span><span>Decision register: 30 design decisions, 12 engineering decisions, 3 proposals</span><span class="tp" data-ref="s13"></span></div>
-    <div><span>14</span><span>Evaluation I: change detection on real amendments</span><span class="tp" data-ref="s14"></span></div>
-    <div><span>15</span><span>Evaluation II: the language-model features</span><span class="tp" data-ref="s15"></span></div>
-    <div><span>16</span><span>Critical review: threats to validity and limits</span><span class="tp" data-ref="s16"></span></div>
-    <div><span>17</span><span>Conclusion: answers to the research questions and actual value</span><span class="tp" data-ref="s17"></span></div>
+    <div><span>12</span><span>From decision to evidence: triage, remediation and obligations</span><span class="tp" data-ref="s12"></span></div>
+    <div><span>13</span><span>Extensions: a public radar and bank-metric impact</span><span class="tp" data-ref="s13"></span></div>
+    <div><span>14</span><span>The product surface and a navigation audit</span><span class="tp" data-ref="s14"></span></div>
+    <div><span>15</span><span>Decision register: 30 design decisions, 12 engineering decisions, 11 ADRs</span><span class="tp" data-ref="s15"></span></div>
+    <div><span>16</span><span>Evaluation I: change detection on real amendments</span><span class="tp" data-ref="s16"></span></div>
+    <div><span>17</span><span>Evaluation II: the language-model features</span><span class="tp" data-ref="s17"></span></div>
+    <div><span>18</span><span>Critical review: threats to validity and limits</span><span class="tp" data-ref="s18"></span></div>
+    <div><span>19</span><span>Conclusion: answers to the research questions and actual value</span><span class="tp" data-ref="s19"></span></div>
     <div><span>—</span><span>References</span><span class="tp" data-ref="sref"></span></div>
   </div>
   <div class="eyebrow" style="margin-top:12px">Abstract</div>
@@ -154,13 +156,17 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     Regulatory Change Analyzer, a system that ingests publications, detects changes at the level of the article or lettered paragraph,
     maps them to the institution's own contracts, and offers three language-model features (a cited policy chat, a research agent and a
     drafting team for contract addenda) under one rule: deterministic code owns every decision that can be checked, and model output is
-    verified before a person sees it.</p>
+    verified before a person sees it. Edition 2 adds what follows the decision: applicability triage, remediation actions with evidence and
+    four-eyes verification, an obligations register, a public regulatory radar, and versioned bank-metric definitions in dbt.</p>
   <p>On 16 real amendments (9 SEC rules from the eCFR, 7 Mexican federal-law cases from the DOF, with ground truth taken from official
     paragraph labels and decree article lists) the change detector went from 11/16 to 16/16 after fixes that the real data forced, with
     article-level precision on Mexican reforms rising from 0.22 to 1.0. On a small synthetic question set, multilingual hybrid retrieval
     raised cited answers from 5/7 to 7/7 for two local models, a code-loaded brief raised drafts citing a real clause from 1–2/9 to 9/9, and
-    no invalid citation reached a user after the validator was added. The central finding: detection and provenance can be made reliable
-    by construction; whether an impact is right still needs a compliance officer, and the system now records which one decided.</p>
+    no invalid citation reached a user after the validator was added. Deadlines were read from decrees with 19 of 19 dates right; triage
+    suggested all 6 applicable documents as applying (developer labels, 24 pairs); a 4B local model structured 24 of 30 obligations with
+    every quote verified verbatim; the dbt project reproduced 24 of 24 months of published CNBV ratios. The central finding: detection and
+    provenance can be made reliable by construction; whether an impact is right still needs a compliance officer, and the system records which
+    one decided, at every stage.</p>
   <div class="kw"><span>regulatory change management</span><span>RegTech</span><span>change detection</span><span>retrieval-augmented generation</span>
     <span>citation grounding</span><span>tool-use agents</span><span>local language models</span><span>human in the loop</span><span>CNBV</span><span>SEC</span></div>
   <div class="foot"><b>O<i>PB</i></b><span>Regulatory Change Analyzer · An academic review · O. Pérez Bravo</span><span class="pn"></span></div>
@@ -187,27 +193,28 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   <h2>1.3 Research questions</h2>
   <table>
     <tr><th>RQ</th><th>Question</th><th>Answered in</th></tr>
-    <tr><td>RQ1</td><td>Can changes between two versions of the same regulation be detected and typed at the level of its own legal unit, reliably enough on real amendments to replace reading in full?</td><td>§7, §14</td></tr>
-    <tr><td>RQ2</td><td>Can those changes be mapped to the specific contracts and clauses they affect, across Spanish and English, with thresholds that are measured rather than guessed?</td><td>§8, §15</td></tr>
-    <tr><td>RQ3</td><td>Can language-model features (chat, agent, drafting) be bound to a citation contract enforced by code, and what does it cost on small local models?</td><td>§9, §10, §15</td></tr>
-    <tr><td>RQ4</td><td>Does the system produce evidence an examiner can use: who decided, on what, and when?</td><td>§11, §16</td></tr>
-    <tr><td>RQ5</td><td>What is the system's actual value today, and what remains unverified?</td><td>§16, §17</td></tr>
+    <tr><td>RQ1</td><td>Can changes between two versions of the same regulation be detected and typed at the level of its own legal unit, reliably enough on real amendments to replace reading in full?</td><td>§7, §16</td></tr>
+    <tr><td>RQ2</td><td>Can those changes be mapped to the specific contracts and clauses they affect, across Spanish and English, with thresholds that are measured rather than guessed?</td><td>§8, §17</td></tr>
+    <tr><td>RQ3</td><td>Can language-model features (chat, agent, drafting) be bound to a citation contract enforced by code, and what does it cost on small local models?</td><td>§9, §10, §17</td></tr>
+    <tr><td>RQ4</td><td>Does the system produce evidence an examiner can use: who decided, on what, and when?</td><td>§11, §12, §18</td></tr>
+    <tr><td>RQ5</td><td>What is the system's actual value today, and what remains unverified?</td><td>§18, §19</td></tr>
   </table>
   <h2>1.4 Contributions</h2>
   <ul>
     <li>An architecture in which every checkable decision (which document is the previous version, what changed, which rule fires) is code, and models only write language (§6).</li>
-    <li>A change-detection evaluation on 16 real SEC and DOF amendments whose ground truth is official, not inferred, and the eight defects it exposed (§7, §14).</li>
-    <li>A citation contract shared by a RAG chat and a tool-use agent, with the refusal written by code (§9), and a measured account of what small local models did under it (§15).</li>
+    <li>A change-detection evaluation on 16 real SEC and DOF amendments whose ground truth is official, not inferred, and the eight defects it exposed (§7, §16).</li>
+    <li>A citation contract shared by a RAG chat and a tool-use agent, with the refusal written by code (§9), and a measured account of what small local models did under it (§17).</li>
     <li>A weekly watcher of 21 Mexican federal financial laws that respects the publisher's site (§11), and named reviewers whose decisions are signed (§11).</li>
+    <li>Triage, remediation and an obligations register: code suggests, a named person decides, each with a code-graded eval (§12).</li>
   </ul>
   <h2>1.5 Scope and conventions</h2>
-  <p>The review covers the repository as of 22 December 2026, after pull request #13. It does not give legal advice and does not judge
+  <p>The review covers the repository as of 26 December 2026: pull requests up to #18 and the demo and navigation work in review. It does not give legal advice and does not judge
     whether any impact is legally right. Spanish terms of art (<i>artículo</i>, <i>transitorio</i>, <i>contralor normativo</i>) are kept in Spanish.</p>
   <div class="box">
     <h4>Conflict of interest</h4>
     <p>The author is the product owner. From November 2026 most code, tests, evaluation cases and documents were written by an AI coding agent
       on the owner's instructions; the same agent ran the evaluations it is reported on. The review therefore cites only recorded runs and
-      reports failures and rejected ideas with the same weight as successes (§16).</p>
+      reports failures and rejected ideas with the same weight as successes (§18).</p>
   </div>
   <div class="foot"><b>O<i>PB</i></b><span>1 · Introduction</span><span class="pn"></span></div>
 </section>
@@ -236,8 +243,8 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <div class="st"><b>Implement</b>Owners, due dates, evidence</div><div class="ar">›</div>
     <div class="st"><b>Report</b>Management, board, examiner</div>
   </div>
-  <p class="cap">Figure 1. The six stages that practitioner and supervisory sources describe (RESEARCH.md §2). The system covers scan, impact
-    assessment, decision and part of reporting; triage and implementation tracking are proposed (ADR-001, ADR-002).</p>
+  <p class="cap">Figure 1. The six stages that practitioner and supervisory sources describe (RESEARCH.md §2). Since Edition 2 the system covers all six;
+    triage (ADR-001) and implementation tracking (ADR-002) were built in December 2026 (§12).</p>
   <h2>2.3 Supervisory expectations</h2>
   <p>US examiners treat change management as part of board and management oversight: the FFIEC consumer compliance rating system (2016)
     includes it, the OCC's Compliance Management Systems booklet lists it, and the FDIC expects corrective actions to be implemented in a
@@ -252,7 +259,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   <div class="box gold">
     <h4>What the system does not attempt</h4>
     <p>It does not decide whether a change applies to the institution, whether an impact is legally right, or what the addendum should say.
-      It finds, maps and drafts; a compliance officer decides, and the decision is recorded under that person's name.</p>
+      It finds, maps, suggests and drafts; a person decides, and the decision is recorded under that person's name.</p>
   </div>
   <div class="foot"><b>O<i>PB</i></b><span>2 · Context</span><span class="pn"></span></div>
 </section>
@@ -267,11 +274,13 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   <table>
     <tr><th>Stage</th><th>Before</th><th>With the analyzer</th><th>Evidence status</th></tr>
     <tr><td>Monitoring</td><td>Periodic manual checks of regulator sites</td><td>Daily ingestion of CNBV and SEC; weekly check of 21 federal laws</td><td><span class="badge b-acc">built</span></td></tr>
-    <tr><td>Triage</td><td>Read whole publications</td><td>Only changed articles or paragraphs, typed, against the same regulation's previous version</td><td><span class="badge b-acc">measured, 16/16</span></td></tr>
+    <tr><td>Change detection</td><td>Read whole publications</td><td>Only changed articles or paragraphs, typed, against the same regulation's previous version</td><td><span class="badge b-acc">measured, 16/16</span></td></tr>
+    <tr><td>Applicability</td><td>Undocumented "doesn't apply"</td><td>Suggestion from the institution profile; a person decides with a rationale</td><td><span class="badge b-pro">6/6, developer labels</span></td></tr>
     <tr><td>Impact</td><td>Weeks of manual cross-referencing</td><td>Rules and clause similarity flag contracts and clauses with severity</td><td><span class="badge b-pro">synthetic only</span></td></tr>
     <tr><td>Decision</td><td>Email threads, unclear attribution</td><td>Approve, modify or reject; signed by a named reviewer</td><td><span class="badge b-acc">built</span></td></tr>
     <tr><td>Drafting</td><td>Blank page</td><td>Draft addendum citing the circular and real clause numbers, reviewed by a second model</td><td><span class="badge b-pro">synthetic only</span></td></tr>
-    <tr><td>Evidence</td><td>Rebuilt for the examiner</td><td>Append-only audit trail and exports as a by-product</td><td><span class="badge b-acc">built</span></td></tr>
+    <tr><td>Implementation</td><td>Spreadsheets of follow-ups</td><td>Actions with owners, deadlines read from the decree, evidence and a second-person check</td><td><span class="badge b-acc">built; dates 19/19</span></td></tr>
+    <tr><td>Evidence</td><td>Rebuilt for the examiner</td><td>Audit trail, obligations register with control coverage, board and examiner exports</td><td><span class="badge b-acc">built</span></td></tr>
   </table>
   <h2>3.2 Value drivers</h2>
   <ol>
@@ -286,12 +295,12 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><th>Item</th><th>Order of magnitude</th><th>Note</th></tr>
     <tr><td>Infrastructure</td><td class="n">USD 100–450 / month</td><td>Managed Postgres, Redis, one app instance</td></tr>
     <tr><td>Local AI</td><td class="n">hardware already owned</td><td>An 8 GB workstation GPU runs bge-m3 and a 4B–26B model; no per-query cost</td></tr>
-    <tr><td>Claude (optional)</td><td class="n">cents per query</td><td>Only if a deployment enables it; never evaluated (§15)</td></tr>
+    <tr><td>Claude (optional)</td><td class="n">cents per query</td><td>Only if a deployment enables it; never evaluated (§17)</td></tr>
     <tr><td>Maintenance</td><td class="n">20–40 developer-hours / year</td><td>Rules, scrapers, threshold re-calibration when the embedder changes</td></tr>
   </table>
   <h2>3.4 Position</h2>
   <p>Commercial platforms (MetricStream, Diligent, SmartSuite, Riskonnect) offer intake, obligations registers and control mapping at
-    enterprise prices, usually as SaaS. This system is narrower: two regulators, contracts rather than controls, no obligations register.
+    enterprise prices, usually as SaaS. This system is narrower: two regulators, contracts first, and an obligations register that is young and has no gold set.
     Its distinguishing traits are article-level diffs on Mexican sources, local models that keep contract text on site, and verification of
     every model citation. Those traits matter to a mid-sized Mexican institution; they do not make it a substitute for a GRC platform.</p>
   <div class="foot"><b>O<i>PB</i></b><span>3 · Business value</span><span class="pn"></span></div>
@@ -351,15 +360,17 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   <p>The second phase started from evaluation. Local models were run through the real endpoints; the lessons of Legal AI Assistant were
     imported one change at a time; real amendments were brought in to test the detector; the publisher of Mexican federal laws was watched;
     and a desk study of what a compliance analyst needs produced three proposed decisions and one prerequisite, named users, which was then
-    built. Twelve engineering decisions (ED-01 to ED-12) record this phase.</p>
+    built. Twelve engineering decisions (ED-01 to ED-12) record this phase. Between 22 and 26 December the three proposals, a public radar
+    (ADR-004–010) and phase 1 of metric impact (ADR-011) were built, then a demo database and a navigation audit.</p>
   <div class="flow">
     <div class="st"><b>23–25 Apr</b>Seven sprints: pipeline, UI, chat, addenda, trends</div><div class="ar">›</div>
     <div class="st"><b>24–25 Nov</b>CI; agents; local-model evals; grounding, bge-m3</div><div class="ar">›</div>
     <div class="st g"><b>27 Nov</b>Real SEC and DOF amendments: 8 defects found and fixed</div><div class="ar">›</div>
     <div class="st"><b>9–11 Dec</b>Mexican-law watcher; analyst research, ADR-001–003</div><div class="ar">›</div>
-    <div class="st gr"><b>21–22 Dec</b>Named users, signed reviews; PR #13 merged</div>
+    <div class="st"><b>21–22 Dec</b>Named users, signed reviews; radar (PR #15)</div><div class="ar">›</div>
+    <div class="st gr"><b>23–26 Dec</b>dbt metrics; ADR-001–003 built; demo; navigation</div>
   </div>
-  <p class="cap">Figure 2. Timeline from the git history. Phase 2 was delivered in four pull requests (#7, #8, #12, #13).</p>
+  <p class="cap">Figure 2. Timeline from the git history. Phase 2 was delivered in pull requests #7 to #18, plus one in review.</p>
   <h2>5.3 Evaluation protocol</h2>
   <ul>
     <li><b>Through the real system.</b> The language-model evals call the HTTP endpoints over an in-process transport; nothing is mocked except the network.</li>
@@ -371,12 +382,13 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   </ul>
   <h2>5.4 Size of the artefact</h2>
   <div class="stats">
-    <div class="stat"><div class="v">7.9k</div><div class="l">lines of application Python</div></div>
-    <div class="stat"><div class="v">3.6k</div><div class="l">lines of tests · 310 backend tests</div></div>
-    <div class="stat"><div class="v">1.6k</div><div class="l">lines of evaluation harness</div></div>
-    <div class="stat"><div class="v">5.1k</div><div class="l">lines of TypeScript · 12 pages</div></div>
+    <div class="stat"><div class="v">16.3k</div><div class="l">lines of application Python</div></div>
+    <div class="stat"><div class="v">7.1k</div><div class="l">lines of tests · 541 backend tests</div></div>
+    <div class="stat"><div class="v">2.3k</div><div class="l">lines of evaluation harness</div></div>
+    <div class="stat"><div class="v">8.3k</div><div class="l">lines of TypeScript · 16 pages</div></div>
   </div>
-  <p class="small muted">Counts at 22 December 2026: 286 unit and 24 integration tests, 13 frontend tests, 16 API routers. CI runs lint, unit,
+  <p class="small muted">Counts at 26 December 2026 (Edition 1, 22 December: 7.9k, 3.6k, 1.6k, 5.1k): 501 unit and 40 integration tests,
+    36 frontend tests, 19 API routers, 10 migrations, plus 1.2k lines of dbt SQL and YAML. CI runs lint, unit,
     integration on a pgvector service, frontend tests and build, CodeQL and a Docker build smoke test.</p>
   <div class="foot"><b>O<i>PB</i></b><span>5 · Methodology</span><span class="pn"></span></div>
 </section>
@@ -393,20 +405,22 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <div class="st"><b>Diff &amp; type</b>Per article or paragraph; six change types</div><div class="ar">›</div>
     <div class="st"><b>Map</b>8 rules + clause similarity (bge-m3)</div><div class="ar">›</div>
     <div class="st gr"><b>Review</b>Approve / modify / reject, signed</div><div class="ar">›</div>
-    <div class="st g"><b>Derive</b>Heatmap, trends, exports, tasks</div>
+    <div class="st g"><b>Act &amp; prove</b>Actions, evidence, obligations, exports</div>
   </div>
-  <p class="cap">Figure 3. The pipeline. Every step writes to an append-only audit log.</p>
+  <p class="cap">Figure 3. The pipeline. Triage sits between Diff and Map (§12). Every step writes to an append-only audit log.</p>
   <h2>6.1 Components</h2>
   <table>
     <tr><th>Layer</th><th>Path</th><th>Responsibility</th></tr>
-    <tr><td>HTTP API</td><td class="mono">src/api/routers/</td><td>16 routers; a role on every route except <span class="mono">/health</span>; SSE for streaming</td></tr>
+    <tr><td>HTTP API</td><td class="mono">src/api/routers/</td><td>19 routers; a role on every route except <span class="mono">/health</span>; SSE for streaming</td></tr>
     <tr><td>Ingestion</td><td class="mono">src/ingestion/</td><td>CNBV and SEC scrapers; PDF and DOCX parsed off the event loop</td></tr>
     <tr><td>NLP</td><td class="mono">src/nlp/</td><td>Section splitter, comparator, extractor, classifier, regulation identity, trend extractor</td></tr>
     <tr><td>Mapping</td><td class="mono">src/mapping/</td><td>Rules R001–R008, embedder (single entry point), clause and cross-jurisdiction mappers</td></tr>
     <tr><td>Retrieval, grounding</td><td class="mono">services/retrieval.py, grounding.py</td><td>Hybrid search shared by chat and agent; citation validator and system refusal</td></tr>
     <tr><td>LLM access</td><td class="mono">services/llm.py, ollama_client.py</td><td>One interface over Claude and Ollama</td></tr>
     <tr><td>Agents</td><td class="mono">src/agents/</td><td>Tool loop, 7 read-only tools, research agent, drafting team</td></tr>
-    <tr><td>Worker</td><td class="mono">src/worker.py</td><td>Celery beat: daily scrape, weekly Mexican-law check</td></tr>
+    <tr><td>Decision services</td><td class="mono">services/applicability, remediation; obligations/</td><td>Triage, actions and evidence, obligation candidates and span check (§12)</td></tr>
+    <tr><td>Worker</td><td class="mono">src/worker.py</td><td>Celery beat: daily scrape and due-date flags, weekly Mexican-law check</td></tr>
+    <tr><td>Radar, metrics</td><td class="mono">src/radar/, src/metric_impact/, dbt/</td><td>Public daily batch with its own database; dbt metric definitions (§13)</td></tr>
     <tr><td>Auth</td><td class="mono">src/auth/</td><td>Named users with personal keys; service keys; four roles</td></tr>
   </table>
   <h2>6.2 Data model</h2>
@@ -414,7 +428,8 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     affected clause. Changes and clauses carry a <span class="mono">vector(EMBEDDING_DIM)</span> column, 1024 for bge-m3, with an HNSW index on
     clauses. Cross-jurisdiction links pair a CNBV change with an SEC change. Users sign impact items (<span class="mono">reviewed_by_id</span>
     plus a copy of the name). Every timestamp is <span class="mono">timestamptz</span> in UTC. The schema comes from
-    <span class="mono">create_all</span>; six idempotent Alembic migrations add indexes, the dimension change, the baseline flag and users.</p>
+    <span class="mono">create_all</span>; ten idempotent Alembic migrations add indexes, the dimension change, the baseline flag, users, and
+    the triage, remediation and obligations tables.</p>
   <h2>6.3 Boundaries the design protects</h2>
   <table>
     <tr><th>Boundary</th><th>Mechanism</th><th>Enforced by</th></tr>
@@ -466,7 +481,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <ul>
       <li>Renumbered paragraphs count as modified (T+1: old (b)(2) became (b)(3)).</li>
       <li>The lettered-paragraph split assumes one paragraph per line, which the eCFR provides and press releases may not.</li>
-      <li>Decree <i>transitorios</i>, which carry entry-into-force dates, are removed with the publisher's additions and are not analysed.</li>
+      <li>Decree <i>transitorios</i> are removed from the diff with the publisher's additions; since Edition 2 they are kept apart and read for deadlines (§12.2).</li>
     </ul>
   </div>
   <div class="foot"><b>O<i>PB</i></b><span>7 · Change detection</span><span class="pn"></span></div>
@@ -608,7 +623,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   </table>
   <p>The consolidated text is a reference; the DOF decree is the official text, and the analysis links to it.</p>
   <h2>11.2 Named users and signed reviews (ED-12)</h2>
-  <p>A desk study of what a compliance analyst needs (§13.3) found a prerequisite before any new feature: an API key mapped to a role, not to
+  <p>A desk study of what a compliance analyst needs (§15.3, built in §12) found a prerequisite before any new feature: an API key mapped to a role, not to
     a person, so review decisions recorded notes and a time but not who decided. The business plan claimed that every decision was attributed
     by name; it was not. The fix:</p>
   <ul>
@@ -629,36 +644,192 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
 
 
 <section class="page" id="s12">
-  <div class="eyebrow">12 · Product surface</div>
-  <h1>Twelve pages built around <em>the review queue</em></h1>
-  <p class="lead">A React, Vite and Tailwind single-page application. Every call goes through one authenticated fetch helper; streaming features
-    use server-sent events whose shapes are a tested contract with the UI.</p>
+  <div class="eyebrow">12 · From decision to evidence</div>
+  <h1>Triage, remediation and obligations: <em>code suggests, a person decides</em></h1>
+  <p class="lead">Edition 1 ended with three proposals (ADR-001–003) for the stages a compliance analyst would need next. All three were
+    accepted on 23 December 2026 and built. They share one rule: code prepares a suggestion with its reason, and only a named person turns
+    it into a decision.</p>
+  <div class="flow">
+    <div class="st g"><b>Triage</b>Applies, partially, or not, with a reason (ADR-001)</div><div class="ar">›</div>
+    <div class="st"><b>Map &amp; review</b>Only applicable documents are mapped; review signed</div><div class="ar">›</div>
+    <div class="st"><b>Action</b>Owner, due date proposed from the source (ADR-002)</div><div class="ar">›</div>
+    <div class="st"><b>Evidence</b>Implemented needs a file; SHA-256 stored</div><div class="ar">›</div>
+    <div class="st gr"><b>Verify</b>A different person; then the register (ADR-003)</div>
+  </div>
+  <h2>12.1 Applicability triage (ADR-001)</h2>
+  <p>A pure function suggests <i>applies</i>, <i>partially applies</i> or <i>not applicable</i> from the institution profile (jurisdiction,
+    entity type, products) and the eight mapping rules; each suggestion lists its reasons. Mapping runs only on documents a person decided
+    apply. A decision against the suggestion, or any <i>not applicable</i>, needs a written rationale; <i>partially</i> needs a scope note; changing
+    an existing decision needs a compliance officer. With no profile configured every document is recorded as applying, by <i>system</i>, so
+    the earlier behaviour is kept and visible.</p>
+  <h2>12.2 Remediation actions (ADR-002)</h2>
+  <p>Approving an impact opens an action. <span class="mono">nlp/deadlines.py</span> reads the decree's <i>transitorios</i> (now kept, not
+    dropped) and the Federal Register's DATES section; a period that code cannot date (business days, an undated event) is returned undated with
+    its sentence, never guessed. Dates stay "proposed" until a person confirms them. An action moves open → in progress → implemented, which
+    needs evidence, → verified, which needs a person other than the owner and the implementer. A Jira or Asana status is shown, never trusted
+    to close an action. Overdue flags run daily; a board report exports to XLSX and PDF.</p>
+  <table>
+    <tr><th>Evaluation (23 Dec 2026, code-graded, no model)</th><th>N</th><th>Result</th></tr>
+    <tr><td>Triage: applicable documents suggested as applying (recall)</td><td class="n">6 positives</td><td>6 of 6</td></tr>
+    <tr><td>Triage: out-of-scope documents already suggested <i>not applicable</i></td><td class="n">18 negatives</td><td>14 of 18; the 4 misses lean to "applies"</td></tr>
+    <tr><td>Triage: exact match with the label</td><td class="n">24 pairs</td><td>19 of 24</td></tr>
+    <tr><td>Deadlines: dated deadlines right / wrong / missed</td><td class="n">19</td><td>19 / 0 / 0</td></tr>
+    <tr><td>Deadlines: undatable sentences kept undated</td><td class="n">12</td><td>11 of 12</td></tr>
+  </table>
+  <p class="cap">Table 2. 12 real amendments × 2 profiles (SOFOM ENR in Mexico; US broker-dealer). Labels are the developer's, not a lawyer's:
+    six positives cannot support the 0.95 recall target, only show that nothing was dropped on this corpus.</p>
   <div class="cols">
-    <div class="fig"><img class="shot" src="../img/alerts.png" alt="Impact alerts"><p class="cap">Figure 7. Impact alerts: each changed article, its type and severity, and the contracts and clauses it touches.</p></div>
-    <div class="fig"><img class="shot" src="../img/reviews.png" alt="Review queue"><p class="cap">Figure 8. The review queue: approve, modify or reject, with notes; the decision is recorded under the signed-in reviewer's name.</p></div>
+    <div class="fig"><img class="shot" src="../img/thesis/triage.png" alt="Applicability triage"><p class="cap">Figure 7. Triage: the SEC T+1 rule
+      waits with its suggestion and reason; the decision needs a rationale and is recorded under the signed-in person.</p></div>
+    <div class="fig"><img class="shot" src="../img/thesis/actions.png" alt="Remediation actions"><p class="cap">Figure 8. Actions: owners, proposed
+      and confirmed due dates, one overdue; 100 % of verified actions carry evidence.</p></div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · From decision to evidence</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s12b">
+  <div class="eyebrow">12 · From decision to evidence</div>
+  <h2>12.3 The obligations register (ADR-003)</h2>
+  <p>A register answers the examiner's standing question: what must we do, and which control covers it. Code selects the deontic sentences
+    ("deberán", "shall") of an applicable document; the model structures <b>one sentence at a time</b> into subject, action, condition and
+    deadline, and must quote its span; code checks that the span is verbatim in the source (<span class="mono">services/verbatim</span>). A
+    failure gets one regeneration with code-written feedback, then the candidate is discarded. Only a person makes an obligation active. When
+    a later reform changes the article, lineage supersedes its obligations and opens a control-review action (ADR-002). Coverage and exposure
+    reports and an examiner XLSX come from the same rows.</p>
+  <table>
+    <tr><th>Model (Ollama, local)</th><th class="n">Structured</th><th class="n">Not an obligation</th><th class="n">Discarded</th><th class="n">s / candidate</th></tr>
+    <tr><td><span class="mono">qwen3:4b-instruct-2507-q4_K_M</span></td><td class="n">24 of 30</td><td class="n">3</td><td class="n">3 (2 span, 1 schema)</td><td class="n">1.8</td></tr>
+    <tr><td><span class="mono">gemma4:26b-a4b-it-qat</span></td><td class="n">28 of 30</td><td class="n">2</td><td class="n">0</td><td class="n">7.1</td></tr>
+  </table>
+  <p class="cap">Table 3. 30 candidates from the five DOF decrees (21 LGOAAC, 7 LIC, 1 LRITF, 1 LMV), 23 Dec 2026
+    (<span class="mono">evals/runs/20261223T231204Z-obligations</span>). It measures grounding and schema, not correctness: there is no gold set.</p>
+  <div class="fig"><img class="shot" src="../img/thesis/obligations-register.png" alt="Obligations register" style="width:82%;margin:0 auto"><p class="cap" style="text-align:center">Figure 9. The register:
+    three obligations confirmed by a named officer, two covered by a control (coverage 67 %), each with the verbatim quote and its source.</p></div>
+  <div class="box gold">
+    <h4>What reading every row showed</h4>
+    <ul>
+      <li>The span check refused qwen's one-letter edits to the law ("se emitan" → "se emiten"), twice, and nothing reached the register.</li>
+      <li>A check that passes is not a right answer. In the demo, qwen filled <i>action</i> from the sentence before the quoted one: verbatim,
+        so it passed. The review screen now warns when the action is not inside the quote, and the person decides.</li>
+      <li>A first reading blamed PDF split words; the check was made blind to spaces, and a re-run showed identical counts. The change was kept
+        and recorded as having no effect on this sample.</li>
+    </ul>
+  </div>
+  <h2>12.4 What the three share</h2>
+  <p>Each stage writes who decided, when and why; each has a suggestion that a person may override with a reason; and each closes a gap that
+    Edition 1 named in its debt table: transitorios are read, documents are triaged, and the loop no longer ends at "approved".</p>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · From decision to evidence</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s13">
+  <div class="eyebrow">13 · Extensions</div>
+  <h1>A public radar, and <em>which bank metrics a rule changes</em></h1>
+  <p class="lead">Two extensions reuse the pipeline without touching the institution's data: a public daily radar (ADR-004–010) and a module
+    that asks whether a regulatory change alters the definition of a bank metric (ADR-011).</p>
+  <h2>13.1 The public regulatory radar (ADR-004–010)</h2>
+  <p>A daily batch job (<span class="mono">python -m src.radar.run</span>, GitHub Actions at 14:37 UTC) with its own database. It never imports the
+    API, contracts or users. Two tracks, because the sources give two kinds of evidence: <b>A</b>, version diffs of the 21 federal laws and eCFR
+    sections ("this article said X and now says Y"); and <b>B</b>, new publications in the DOF and the Federal Register, which may never claim
+    what changed because no earlier text is stored.</p>
+  <table>
+    <tr><th>Element</th><th>Design</th></tr>
+    <tr><td>Agent</td><td>The shared loop with at most 6 turns per item and read-only tools; source text is delimited as data</td></tr>
+    <tr><td>Publication gate</td><td>Pure function, five checks: schema; every tag shown; every quote verbatim; every number and date present in the source; no before-and-after claim on track B</td></tr>
+    <tr><td>Failure</td><td>One regeneration with code-written feedback, then a fallback entry with no model text. The model never decides whether its text is published</td></tr>
+    <tr><td>Nothing dropped in silence</td><td>Items judged not relevant are listed with their reason; retractions stay visible with date and reason</td></tr>
+    <tr><td>Site and operations</td><td>Static, Jinja2 with autoescape; heartbeat, failure issue and a stale banner after 36 h; public logs never print secrets or prompts</td></tr>
+    <tr><td>Provider</td><td>A free Gemini tier is accepted only when <span class="mono">RADAR_MODE=true</span>; the app refuses it otherwise</td></tr>
+  </table>
+  <p><b>Status:</b> built and tested; not yet launched. The launch needs the owner (hosted database, secrets, Pages) and a 28-day window of
+    calendar time before any rate can be reported.</p>
+  <h2>13.2 Metric impact: dbt definitions that carry dates (ADR-011)</h2>
+  <p>The question is whether a change alters the <i>definition</i> of a metric (a numerator, a denominator, a threshold, the perimeter), not whether
+    it names it. Phase 1 builds the reference: a dbt project in which each formula is data with validity and publication dates, and only a person
+    writes <i>approved</i>. It reproduces the CNBV's published system figures from 31 monthly bulletins.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">24<small> / 24</small></div><div class="l">months reproduced · ICOR, expected loss</div></div>
+    <div class="stat"><div class="v">14 + 10</div><div class="l">IMOR months · formula v2 + v3</div></div>
+    <div class="stat"><div class="v">5.3e-9</div><div class="l">largest difference, points</div></div>
+    <div class="stat"><div class="v">193</div><div class="l">dbt nodes · 138 tests</div></div>
+  </div>
+  <p>A mutation test (fair value added to v3) fails exactly the 10 v3 months. Where the old components do not exist in the new period, the series
+    is marked as a break, never spliced or estimated. Phase 2, the eval set, has 29 real cases (5 positive, 24 negative) proposed from a sweep of
+    CNBV resolutions in the DOF; one label (2021) was corrected with a written reason. <b>No label has been confirmed by a person yet</b>, so no
+    detection figure exists, and phase 3 (go / no-go) has not started.</p>
+  <div class="fig"><img src="../metric-impact/imor_definition_breaks.svg" alt="System IMOR with definition breaks" style="width:60%;display:block;margin:0 auto"><p class="cap" style="text-align:center">Figure 10.
+    The anchor case: system IMOR as first published, cut at the January 2022 change and the March 2023 bulletin footnote rather than joined.
+    CNBV bulletins are open data, cited with their collection date.</p></div>
+  <div class="foot"><b>O<i>PB</i></b><span>13 · Extensions</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s14">
+  <div class="eyebrow">14 · Product surface</div>
+  <h1>Sixteen pages, and a navigation <em>that has not yet been tested</em></h1>
+  <p class="lead">A React, Vite and Tailwind single-page application. Every call goes through one authenticated fetch helper; streaming features
+    use server-sent events whose shapes are a tested contract with the UI. Edition 1 had twelve pages; triage, actions, obligations and a
+    "My work" prototype were added.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/thesis/alerts.png" alt="Impact alerts"><p class="cap">Figure 11. Impact alerts: each changed article, its type and severity, and the contracts and clauses it touches.</p></div>
+    <div class="fig"><img class="shot" src="../img/thesis/reviews.png" alt="Review queue"><p class="cap">Figure 12. The review queue: approve, modify or reject, with notes; the decision is recorded under the signed-in reviewer's name.</p></div>
   </div>
   <div class="cols">
-    <div class="fig"><img class="shot" src="../img/heatmap.png" alt="Risk heatmap"><p class="cap">Figure 9. Risk heatmap by department, derived from the same impact data.</p></div>
-    <div class="fig"><img class="shot" src="../img/chat-rag.png" alt="Cited answer"><p class="cap">Figure 10. Policy chat: an answer whose every tag was validated against the sources shown to the model.</p></div>
+    <div class="fig"><img class="shot" src="../img/thesis/heatmap.png" alt="Risk heatmap"><p class="cap">Figure 13. Risk heatmap by department, derived from the same impact data.</p></div>
+    <div class="fig"><img class="shot" src="../img/thesis/chat-rag.png" alt="Cited answer"><p class="cap">Figure 14. Policy chat (qwen3 4B, local): "20 % → 15 %", citing artículo 5; every tag was validated against the sources shown to the model.</p></div>
   </div>
   <table>
     <tr><th>Page</th><th>Purpose</th><th>Minimum role</th></tr>
     <tr><td>Dashboard, Documents, Pipeline</td><td>What arrived, what was analysed, running the pipeline</td><td>viewer (run: analyst)</td></tr>
-    <tr><td>Alerts, Reviews</td><td>Impact items and the decision queue</td><td>viewer (decide: compliance officer)</td></tr>
-    <tr><td>Heatmap, Trends, Cross-mapping</td><td>Derived views</td><td>viewer</td></tr>
-    <tr><td>Chat, Addendum</td><td>Cited answers, research agent, drafting team</td><td>analyst (spends tokens)</td></tr>
-    <tr><td>Audit log, Users</td><td>Evidence; user management</td><td>viewer; admin</td></tr>
+    <tr><td>Triage, Alerts, Reviews</td><td>Applicability, impact items and the decision queue</td><td>viewer (triage: analyst; review: compliance officer)</td></tr>
+    <tr><td>Actions, Obligations</td><td>Remediation with evidence; the register and its controls</td><td>viewer (act: analyst; verify: a different person)</td></tr>
+    <tr><td>Heatmap, Trends, Chat, Addendum</td><td>Derived views; cited answers, research agent, drafting team</td><td>viewer; analyst for anything that spends tokens</td></tr>
+    <tr><td>Audit log, Users, About, My work</td><td>Evidence; user management; the work waiting for the signed-in person</td><td>viewer; admin</td></tr>
   </table>
-  <p class="small">Chat answers are rendered as Markdown without raw HTML. Exports (XLSX, PDF, DOCX) require compliance officer and now carry a
-    "Reviewed by" column. Screenshots were captured from the local demo with the synthetic corpus.</p>
-  <div class="foot"><b>O<i>PB</i></b><span>12 · Product surface</span><span class="pn"></span></div>
+  <p class="small">Exports (XLSX, PDF, DOCX) require compliance officer and carry a "Reviewed by" column. Figures 7–9 and 11–14 were captured on 26 December
+    2026 from the demo database built by <span class="mono">scripts/demo.py</span> (9 documents, 5 named users), signed in as the compliance officer.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Product surface</span><span class="pn"></span></div>
 </section>
 
 
-<section class="page tight" id="s13">
-  <div class="eyebrow">13 · Decision register</div>
-  <h1>30 design decisions, 12 engineering decisions, <em>3 proposals</em></h1>
-  <h2>13.1 Phase 1: design decisions (selected)</h2>
+<section class="page" id="s14b">
+  <div class="eyebrow">14 · Product surface</div>
+  <h2>14.1 A navigation audit (24 December 2026)</h2>
+  <p>With four new pages the top bar ran out of room. Reading the code and using the app as each demo role found seven problems; no user was
+    observed. The main ones: 15 flat destinations, 7 of them hidden behind "More" by space rather than meaning; the order of the work
+    (publication → triage → impact → review → action → evidence → register) invisible; counts of waiting work only on the Dashboard; a viewer
+    offered pages the API refuses; inactive labels at about 4.3:1 contrast, under the 4.5:1 WCAG AA minimum; and no way to find or link a record.</p>
+  <table>
+    <tr><th>Variant</th><th>Idea</th><th>Cost</th></tr>
+    <tr><td>A · Sidebar</td><td>Groups that follow the work, live counts, role-aware</td><td>Takes horizontal space</td></tr>
+    <tr><td>B · My work</td><td>An inbox of what waits for this person, with hubs and sub-tabs</td><td>A second level of tabs</td></tr>
+    <tr><td>C · Menus and search</td><td>Four verbs (Assess, Act, Prove, Explore) and a command palette (Ctrl K)</td><td>Pages hidden in menus</td></tr>
+    <tr><td><b>D · Combined</b></td><td>A's sidebar as the frame, C's search on top, B's My work first</td><td>Admin group below the fold at 1000 px</td></tr>
+  </table>
+  <div class="fig"><img class="shot" src="../img/nav/d-combined.png" alt="Navigation variant D" style="width:80%;margin:0 auto"><p class="cap" style="text-align:center">Figure 15.
+    Variant D, chosen by the product owner: grouped sidebar with counts (the overdue action in red), search at the top, My work first.</p></div>
+  <h2>14.2 The test comes before the change</h2>
+  <p>All five variants run in the app on the same data (<span class="mono">?nav=d</span>), and the current bar stays the default. The protocol: five
+    compliance analysts who have not seen the app, four tasks in each variant (find the overdue action; find an action waiting for
+    verification; find the obligation from article 48 Bis 1 LIC; go to where the SEC T+1 rule's applicability is decided), measuring time and
+    the first page reached. The variant order rotates so each comes first once, and position-1 tasks are compared first. A moderator panel
+    (<span class="mono">?study=1</span>) records each task locally and exports CSV.</p>
+  <div class="box red">
+    <h4>Status: no session has been run</h4>
+    <p>The decision rule is proposed: remove the current bar only if, in position 1, D gets at least as many right first clicks as the current
+      bar and no task fails in D for two or more people. Five people can show where navigation fails; they cannot prove one variant faster.</p>
+  </div>
+  <p class="small">Found on the way and fixed: records are now linkable (<span class="mono">/documents?doc=…</span>, <span class="mono">/obligations?tab=…&amp;q=…</span>),
+    and the documents API marks reference versions so search skips them. Found and not fixed: Alerts and Reviews still show the same items on two pages.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Product surface</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s15">
+  <div class="eyebrow">15 · Decision register</div>
+  <h1>30 design decisions, 12 engineering decisions, <em>11 ADRs</em></h1>
+  <h2>15.1 Phase 1: design decisions (selected)</h2>
   <table>
     <tr><th>#</th><th>Decision</th><th>Status today</th></tr>
     <tr><td>2</td><td>PostgreSQL 16 with pgvector: one store for rows and vectors</td><td><span class="badge b-acc">kept</span></td></tr>
@@ -672,7 +843,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>16</td><td>SSE over WebSocket for streaming</td><td><span class="badge b-acc">kept</span></td></tr>
     <tr><td>20</td><td>API-key RBAC rather than JWT/OAuth2</td><td><span class="badge b-sup">extended by ED-12</span></td></tr>
   </table>
-  <h2>13.2 Phase 2: engineering decisions</h2>
+  <h2>15.2 Phase 2: engineering decisions</h2>
   <table>
     <tr><th>ID</th><th>Decision</th><th>Evidence</th></tr>
     <tr><td>ED-01</td><td>Diff baseline = same regulation, by circular number</td><td>False repeals gone; eval alerts 10 → 8</td></tr>
@@ -688,25 +859,27 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>ED-11</td><td>Weekly watcher of 21 federal laws; first version is a baseline</td><td>Live run, 9 Dec 2026</td></tr>
     <tr><td>ED-12</td><td>Named users with personal keys; reviews signed</td><td>3 integration tests; live smoke test</td></tr>
   </table>
-  <h2>13.3 Proposed: what a compliance analyst would need next</h2>
+  <h2>15.3 Architecture decision records, all accepted</h2>
   <table>
-    <tr><th>ADR</th><th>Feature</th><th>Gap it closes</th><th>Effort</th></tr>
-    <tr><td>001</td><td>Applicability triage against an institution profile</td><td>Every law and SEC rule reaches a SOFOM; a "no" is never recorded with its reason</td><td>Low</td></tr>
-    <tr><td>002</td><td>Implementation tracking: owners, due dates, evidence, calendar</td><td>The loop ends at "approved"; entry-into-force dates are lost</td><td>Medium</td></tr>
-    <tr><td>003</td><td>Obligations register linked to controls, policies and contracts</td><td>No inventory of standing obligations; no control coverage</td><td>High</td></tr>
+    <tr><th>ADR</th><th>Decision</th><th>Accepted</th><th>Status</th></tr>
+    <tr><td>001</td><td>Applicability triage against an institution profile; only applicable documents are mapped</td><td>23 Dec</td><td><span class="badge b-acc">built, §12.1</span></td></tr>
+    <tr><td>002</td><td>Remediation actions: owners, deadlines from the source, evidence, four-eyes verification</td><td>23 Dec</td><td><span class="badge b-acc">built, §12.2</span></td></tr>
+    <tr><td>003</td><td>Obligations register: code selects, model structures one sentence, code checks the span, a person confirms</td><td>23 Dec</td><td><span class="badge b-acc">built, §12.3</span></td></tr>
+    <tr><td>004–010</td><td>Public radar: scope, schedule, storage, provider, agent and gate, site, operations</td><td>22 Dec</td><td><span class="badge b-pro">built, not launched</span></td></tr>
+    <tr><td>011</td><td>Metric impact: versioned definitions in dbt, then a measured detector with a go / no-go</td><td>23 Dec</td><td><span class="badge b-pro">phase 1 of 6</span></td></tr>
   </table>
-  <p class="small muted">From a desk study (RESEARCH.md, 10 December 2026) of practitioner and US supervisory sources. No analyst was interviewed;
-    the three ADRs are Proposed, and the identity prerequisite they share was built as ED-12.</p>
-  <div class="foot"><b>O<i>PB</i></b><span>13 · Decision register</span><span class="pn"></span></div>
+  <p class="small muted">ADR-001–003 came from a desk study (RESEARCH.md, 10 December 2026) of practitioner and US supervisory sources. No analyst was
+    interviewed before they were built; validating them with practitioners is still the first next step (§19.3).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>15 · Decision register</span><span class="pn"></span></div>
 </section>
 
 
-<section class="page" id="s14">
-  <div class="eyebrow">14 · Evaluation I</div>
+<section class="page" id="s16">
+  <div class="eyebrow">16 · Evaluation I</div>
   <h1>Change detection on <em>real amendments</em></h1>
   <p class="lead">The three synthetic demo circulars always passed. Real amendments, with ground truth independent of the app, found eight
     defects in their first two runs.</p>
-  <h2>14.1 Design</h2>
+  <h2>16.1 Design</h2>
   <table>
     <tr><th>Set</th><th>Cases</th><th>Before / after text</th><th>Ground truth</th></tr>
     <tr><td>SEC (eCFR)</td><td>T+1 (2023), T+2 (2017), Marketing Rule (2021), Rule 10b5-1 (2023), Schedule 13D/G (2024), Names Rule (2023), electronic records (2023), 2 controls</td><td>eCFR point-in-time API: the section the day before and the day the amendment took effect</td><td>Changed paragraphs aligned by official label; matches the Federal Register's amendatory instruction where it lists paragraphs</td></tr>
@@ -714,7 +887,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   </table>
   <p>Each case also carries verbatim facts ("second business day" → "first business day") that must appear on the correct side of a reported
     change. The Mexican pass is strict: at least half the flagged articles must be real.</p>
-  <h2>14.2 Results</h2>
+  <h2>16.2 Results</h2>
   <table>
     <tr><th>Metric</th><th class="n">US first run</th><th class="n">US after fixes</th><th class="n">MX first run</th><th class="n">MX after fixes</th></tr>
     <tr><td>Cases passed</td><td class="n">7/9</td><td class="n">9/9</td><td class="n">2/7</td><td class="n"><b>7/7</b></td></tr>
@@ -724,12 +897,12 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>Share flagged vs truly changed</td><td class="n">whole section</td><td class="n">0.76 vs 0.61</td><td class="n">0.37 vs 0.02</td><td class="n">0.02 vs 0.02</td></tr>
     <tr><td>Versions the app would pair</td><td class="n">0/9</td><td class="n">9/9</td><td class="n">0/7</td><td class="n">7/7</td></tr>
   </table>
-  <p class="cap">Table 2. Runs of 27 November 2026 (<span class="mono">evals/runs/*-change-detection-*</span>). The whole suite: 16/16, 95 % CI [79.4–100 %].</p>
+  <p class="cap">Table 4. Runs of 27 November 2026 (<span class="mono">evals/runs/*-change-detection-*</span>). The whole suite: 16/16, 95 % CI [79.4–100 %].</p>
   <div class="bar"><span class="lab">MX articles flagged, CFF (truth: 1)</span><span class="track"><span class="fill" style="width:100%;background:var(--red)">100 → 1</span></span></div>
   <div class="bar"><span class="lab">MX articles flagged, LIC (truth: 3)</span><span class="track"><span class="fill" style="width:100%;background:var(--red)">173 → 3</span></span></div>
   <div class="bar"><span class="lab">MX articles flagged, LGOAAC (truth: 12)</span><span class="track"><span class="fill" style="width:37%;background:var(--orange)">64 → 12</span></span></div>
   <div class="bar"><span class="lab">MX articles flagged, LMV (truth: 1)</span><span class="track"><span class="fill" style="width:18.5%;background:var(--orange)">32 → 1</span></span></div>
-  <h2>14.3 The eight defects</h2>
+  <h2>16.3 The eight defects</h2>
   <p><b>SEC:</b> T+3 → T+2 missed; every change flagged as the whole section; a deadline change typed as a new requirement; SEC documents never
     paired with their previous version. <b>Mexico:</b> PDF word splits read as changes; "Bis" suffixes lost; change types wrong on
     reference-only updates; no Mexican law key, so 0/7 pairs. Each fix is in §7.</p>
@@ -739,19 +912,19 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
       "acceptable" by the developer. No CUB resolution is in the suite, and the 2025 AML-law reform could not be included (no archived
       "before" text).</p>
   </div>
-  <div class="foot"><b>O<i>PB</i></b><span>14 · Evaluation I</span><span class="pn"></span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>16 · Evaluation I</span><span class="pn"></span></div>
 </section>
 
 
-<section class="page" id="s15">
-  <div class="eyebrow">15 · Evaluation II</div>
+<section class="page" id="s17">
+  <div class="eyebrow">17 · Evaluation II</div>
   <h1>The language-model features, <em>measured one change at a time</em></h1>
-  <h2>15.1 Design</h2>
+  <h2>17.1 Design</h2>
   <p>Corpus: 3 synthetic CNBV circulars and 6 demo contracts. Nine question cases (2 multi-hop, 2 unanswerable) for the chat and the agent;
     3 alerts for single-call drafting; 1 alert for the team. Two local models through Ollama, temperature 0, fixed seed, no thinking:
     <span class="mono">qwen3:4b-instruct</span> (4B, quantised) and <span class="mono">gemma4:26b-a4b</span> (26B mixture of experts, 4B active),
     on an 8 GB GPU. Graded by code. Claude was not evaluated because no API key was configured.</p>
-  <h2>15.2 Trajectory (qwen / gemma)</h2>
+  <h2>17.2 Trajectory (qwen / gemma)</h2>
   <table>
     <tr><th>Suite</th><th class="n">Baseline (keyword)</th><th class="n">+ grounding, code-loaded brief</th><th class="n">+ bge-m3 hybrid</th></tr>
     <tr><td>RAG chat, pass</td><td class="n">5/7 · 5/7</td><td class="n">5/7 · 5/7</td><td class="n"><b>7/7 · 7/7</b></td></tr>
@@ -762,8 +935,8 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>Invalid citations reaching the user</td><td class="n">not checked</td><td class="n">0</td><td class="n">0</td></tr>
     <tr><td>RAG latency p50 (s)</td><td class="n">0.4 · 3.2</td><td class="n">—</td><td class="n">9.4 · 33.3</td></tr>
   </table>
-  <p class="cap">Table 3. Runs of 25 November 2026. Intervals: 5/7 [29.0–96.3 %] vs 7/7 [59.0–100 %]; 1/9 [0.3–48.2 %] vs 9/9 [66.4–100 %].</p>
-  <h2>15.3 Reading the numbers</h2>
+  <p class="cap">Table 5. Runs of 25 November 2026. Intervals: 5/7 [29.0–96.3 %] vs 7/7 [59.0–100 %]; 1/9 [0.3–48.2 %] vs 9/9 [66.4–100 %].</p>
+  <h2>17.3 Reading the numbers</h2>
   <ul>
     <li><b>Real clauses, 1–2/9 → 9/9,</b> is the one change whose intervals do not overlap. Its cause is clear from the outputs: the drafter now sees the contract.</li>
     <li><b>RAG, 5/7 → 7/7,</b> overlaps in interval, but the two flipped cases are the English questions against Spanish circulars that keyword retrieval could not reach; the mechanism, not the rate, is the evidence.</li>
@@ -778,83 +951,88 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
       "references a real clause" was always false; and "12.0 %" was compared as text with "12 %" and flagged as invented. Stored outputs were
       re-graded without calling the models again.</p>
   </div>
-  <div class="foot"><b>O<i>PB</i></b><span>15 · Evaluation II</span><span class="pn"></span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>17 · Evaluation II</span><span class="pn"></span></div>
 </section>
 
 
-<section class="page" id="s16">
-  <div class="eyebrow">16 · Critical review</div>
+<section class="page" id="s18">
+  <div class="eyebrow">18 · Critical review</div>
   <h1>Threats to validity, <em>stated plainly</em></h1>
-  <h2>16.1 Construct validity</h2>
+  <h2>18.1 Construct validity</h2>
   <p>The language-model metrics measure what code can check: facts present, citations valid, structure complete, a real clause named, no
     unsupported percentage. They do not measure whether an answer is legally correct or a draft usable by counsel. The validator proves
     provenance, not faithfulness. Change types are judged "acceptable" by the developer, not by a compliance officer.</p>
-  <h2>16.2 Internal validity</h2>
+  <h2>18.2 Internal validity</h2>
   <p>The same agent built the system, wrote the cases and ran the evaluations. The change-detection fixes were developed on the cases that
     then scored 16/16, so that score has no held-out set. Local models varied by one case between runs even at temperature 0 with a fixed
     seed; GPU failures (a CUDA error loading gemma) required reruns. One-change-per-arm measurement and recorded commits mitigate, but do not
     remove, these threats.</p>
-  <h2>16.3 External validity</h2>
+  <h2>18.3 External validity</h2>
   <p>The question corpus is three synthetic circulars and six demo contracts; real institutions have hundreds of contracts and the CUB runs
     to about a thousand pages. Retrieval was already seen to degrade when three SEC documents were added (§8.4). Nine cases cannot rank
     models. The change-detection set is real but small (16), US-heavy in paragraphs and without CUB resolutions. Claude, the default provider
-    in configuration, has never been evaluated.</p>
-  <h2>16.4 Engineering limits and debt</h2>
+    in configuration, has never been evaluated. The triage, deadline and metric-impact labels are the developer's; the obligations eval has no
+    gold set; and the navigation choice rests on an audit, not on observed users.</p>
+  <h2>18.4 Engineering limits and debt</h2>
   <table>
     <tr><th>Limit</th><th>Consequence</th><th>Next step</th></tr>
-    <tr><td>Only reviews and user management are attributed</td><td>Ingestion, mapping, exports and task pushes log no person</td><td>Pass the principal to those services</td></tr>
+    <tr><td>Decisions are attributed; system steps are not</td><td>Ingestion, mapping, exports and task pushes log no person</td><td>Pass the principal to those services</td></tr>
     <tr><td>No SSO; keys pasted at sign-in, lost on reload</td><td>Friction for daily users</td><td>OIDC mapped to the user's email; httpOnly session</td></tr>
     <tr><td>Cross-jurisdiction floor not re-measured</td><td>CNBV↔SEC links rest on an old threshold</td><td>A CNBV + SEC probe set</td></tr>
     <tr><td>No state laws; no CUB watcher</td><td>Coverage gap for Mexican institutions</td><td>One adapter per state, after robots.txt and terms</td></tr>
-    <tr><td>Transitorios dropped</td><td>Entry-into-force dates not extracted</td><td>Deadlines from the decree (ADR-002)</td></tr>
-    <tr><td>No applicability triage</td><td>Every document is mapped; noise for a SOFOM</td><td>ADR-001</td></tr>
+    <tr><td>Obligations without a gold set</td><td>"Structured" means "passed the checks", not "right"</td><td>Lawyer-labelled sentences, held out</td></tr>
+    <tr><td>29 metric-impact labels unconfirmed</td><td>Phase 3 (go / no-go) cannot start</td><td>A person confirms or corrects each label</td></tr>
+    <tr><td>Navigation test not run</td><td>Variant D chosen on an audit</td><td>Five analysts, the protocol in §14.2</td></tr>
+    <tr><td>Radar not launched</td><td>No public rate of fallback entries yet</td><td>Hosted database, secrets, 28 days of runs</td></tr>
   </table>
-  <h2>16.5 What the project does unusually well</h2>
+  <h2>18.5 What the project does unusually well</h2>
   <ul>
     <li>It uses official ground truth for change detection, and its first real run was allowed to fail visibly.</li>
     <li>It measures each change separately and records the commit with the run.</li>
     <li>It keeps models out of every decision that can be checked, and keeps contract text on local hardware by default.</li>
     <li>It corrected a claim in its own business plan (attribution by name) by building the feature rather than editing the claim.</li>
+    <li>It closed two debts Edition 1 listed (transitorios dropped, no triage) and records a check change that had no effect as having none.</li>
     <li>Negative results (a reviewer that approves everything, a model that skips its tools, a failed first run) are documented next to the successes.</li>
   </ul>
-  <div class="foot"><b>O<i>PB</i></b><span>16 · Critical review</span><span class="pn"></span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>18 · Critical review</span><span class="pn"></span></div>
 </section>
 
 
-<section class="page" id="s17">
-  <div class="eyebrow">17 · Conclusion</div>
+<section class="page" id="s19">
+  <div class="eyebrow">19 · Conclusion</div>
   <h1>Detection and provenance by construction. <em>Correctness, still by people.</em></h1>
-  <h2>17.1 Answers to the research questions</h2>
+  <h2>19.1 Answers to the research questions</h2>
   <table>
     <tr><th>RQ</th><th>Answer</th><th>Strength of evidence</th></tr>
     <tr><td>RQ1</td><td><b>Yes, on the cases measured.</b> With the regulation identified, the jurisdiction's own unit, and layout normalised, the detector flagged exactly the decree's articles in all five Mexican reforms and passed 16/16 overall</td><td><span class="badge b-acc">official ground truth</span> <span class="badge b-pro">not held out</span></td></tr>
     <tr><td>RQ2</td><td><b>Partly.</b> Rules plus bge-m3 clause similarity map changes to clauses across languages with measured floors; the cross-jurisdiction floor is unmeasured, and mapping quality is shown only on synthetic data</td><td><span class="badge b-pro">synthetic</span></td></tr>
     <tr><td>RQ3</td><td><b>Yes for provenance.</b> No invalid citation reached a user; refusals are written by code. The cost is latency on local hardware and false refusals from weak agents; faithfulness is not verified</td><td><span class="badge b-acc">by construction</span> <span class="badge b-pro">n = 9</span></td></tr>
-    <tr><td>RQ4</td><td><b>Now yes, for decisions.</b> Every review is signed by a named person and audited; other actions are not yet attributed</td><td><span class="badge b-acc">built and tested</span></td></tr>
-    <tr><td>RQ5</td><td>See §17.2</td><td>—</td></tr>
+    <tr><td>RQ4</td><td><b>Yes, at each decision.</b> Triage, review, action verification by a second person, and obligation confirmation are signed and audited; ingestion and mapping are not attributed</td><td><span class="badge b-acc">built and tested</span></td></tr>
+    <tr><td>RQ5</td><td>See §19.2</td><td>—</td></tr>
   </table>
-  <h2>17.2 The actual value of the project today</h2>
+  <h2>19.2 The actual value of the project today</h2>
   <p>As an engineering artefact, the system shows that the expensive part of regulatory change management (finding the change and working out
     what it touches) can be automated with deterministic code that is checked against official sources, and that language models can be added
     on top without letting an unsupported citation reach the user. It runs on local hardware, so contract text can stay inside the institution.</p>
   <p>As a compliance tool, its value is not yet established. Its mapping and drafting quality has been measured only on synthetic data written
-    by its developer; no compliance officer has used it; Claude has not been evaluated; and three features that practitioners consider core
-    (applicability triage, implementation tracking, an obligations register) are proposed but not built. The defensible claim is "this changed,
-    here is the official text, and here is who decided", not "this is what the regulation requires of you".</p>
-  <h2>17.3 Recommended next steps, in order of evidential value</h2>
+    by its developer; no compliance officer has used it; Claude has not been evaluated. The three features practitioners consider core
+    (applicability triage, implementation tracking, an obligations register) are now built, but each is measured on developer labels or without
+    a gold set, and the navigation that ties them together has not been tested with users. The defensible claim is "this changed, here is the
+    official text, here is who decided, and here is the evidence", not "this is what the regulation requires of you".</p>
+  <h2>19.3 Recommended next steps, in order of evidential value</h2>
   <ol>
-    <li>Validate ADR-001–003 with two or three practising compliance analysts or <i>contralores normativos</i>; confirm the Mexican obligations in the current CUB.</li>
+    <li>Put the built triage, actions and register in front of two or three practising compliance analysts or <i>contralores normativos</i>, running the navigation test (§14.2) in the same sessions.</li>
     <li>Lawyer-reviewed cases on real, anonymised circulars and contracts, so mapping and drafting figures can be quoted.</li>
     <li>Evaluate Claude against the local models on the same cases, and choose a model per feature on evidence.</li>
-    <li>Applicability triage (ADR-001), then implementation tracking with deadlines from transitorios (ADR-002).</li>
+    <li>A person confirms the 29 metric-impact labels, so phase 3 can measure the detector and decide go or no-go; a gold set for obligations.</li>
     <li>A held-out set of real amendments, CUB resolutions included, to re-measure the detector without the cases it was fixed on.</li>
   </ol>
   <div class="box gold">
     <p style="font-family:var(--fd);font-size:10.5pt;color:var(--primary)">The system finds what changed, shows the official text, maps it to the
-      contracts it touches and records who decided. The first three are engineering problems and are largely solved. Whether the impact is
-      right is a professional judgement; the system now knows whose.</p>
+      contracts it touches, records who decided and keeps the evidence that it was done. The engineering parts are largely solved. Whether the
+      impact is right is a professional judgement; the system knows whose, at every step.</p>
   </div>
-  <div class="foot"><b>O<i>PB</i></b><span>17 · Conclusion</span><span class="pn"></span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>19 · Conclusion</span><span class="pn"></span></div>
 </section>
 
 
@@ -888,9 +1066,9 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
       <p>Anthropic. Claude API documentation. Ollama. Model library (qwen3, gemma4, bge-m3).</p>
       <h3 style="margin-top:8px">Project records</h3>
       <p>Design decisions: <span class="mono">planning/Decisions.md</span> (1–30). Engineering decisions: <span class="mono">docs/ENGINEERING.md</span> (ED-01–12).
-        Proposals: <span class="mono">docs/adr/</span> (ADR-001–003). Research: <span class="mono">docs/RESEARCH.md</span>. Lessons:
+        Architecture decisions: <span class="mono">docs/adr/</span> (ADR-001–011). Research: <span class="mono">docs/RESEARCH.md</span>. Lessons:
         <span class="mono">docs/KNOWLEDGE_LEARNED.md</span>. Evaluation harness and runs: <span class="mono">evals/</span>, <span class="mono">evals/runs/</span>.
-        Screenshots: <span class="mono">docs/img/</span>, captured from the local demo with the synthetic corpus. Sibling project: Legal AI Assistant
+        Screenshots: <span class="mono">docs/img/</span> (Figures 5–6, 25 November 2026), <span class="mono">docs/img/thesis/</span> and <span class="mono">docs/img/nav/</span> (26 and 24 December 2026), from the local demo. Demo: <span class="mono">docs/DEMO.md</span>; navigation: <span class="mono">docs/ux/NAVIGATION.md</span>; metric impact: <span class="mono">docs/metric-impact/</span>; radar: <span class="mono">docs/radar/</span>. Sibling project: Legal AI Assistant
         (lessons imported 25 November 2026).</p>
     </div>
   </div>
