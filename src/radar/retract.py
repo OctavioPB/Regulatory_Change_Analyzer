@@ -45,6 +45,9 @@ async def main(argv: list[str] | None = None) -> int:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
     from src.config import settings
+    if not settings.database_url.strip():
+        logger.error("DATABASE_URL is empty: set the RADAR_DATABASE_URL secret (docs/radar/README.md)")
+        return 2
     from src.database import AsyncSessionLocal, engine
     from src.radar.run import connect
     db = await connect(AsyncSessionLocal)
