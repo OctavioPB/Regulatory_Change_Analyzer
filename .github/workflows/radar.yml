@@ -150,6 +150,10 @@ jobs:
           BACKUP_URL: ${{ secrets.RADAR_BACKUP_URL }}
         run: |
           set -o pipefail
+          if [ -z "$BACKUP_URL" ]; then
+            echo "::error::RADAR_BACKUP_URL is not set: see docs/radar/README.md"
+            exit 1
+          fi
           docker run --rm -e BACKUP_URL postgres:17 sh -c 'pg_dump --format=custom --no-owner "$BACKUP_URL"' > radar.dump
           test -s radar.dump
           ls -l radar.dump

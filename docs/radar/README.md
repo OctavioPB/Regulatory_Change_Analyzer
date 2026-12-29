@@ -116,6 +116,7 @@ Run each once and record the result in [INCIDENTS.md](INCIDENTS.md) under *Drill
 | A source answers 403 | Temporarily point one source at a URL that answers 403 (or block the host on a fork) | run `degraded`, source `blocked`, workflow red, site updated; a second run opens an issue |
 | Invalid model key | Set `GEMINI_API_KEY` to a wrong value | run `degraded`, `model unavailable` once, every new entry a fallback; no retry storm |
 | Database unreachable | Set `RADAR_DATABASE_URL` to a wrong host | exit 2 after the wake-up retries, heartbeat `/fail`, issue `Radar: run failed`, site not redeployed and the stale banner appears after 36 h |
+| Database secret unset | Delete `RADAR_DATABASE_URL` (it then arrives empty) | exit 2 at once with "DATABASE_URL is empty", heartbeat `/fail`, issue `Radar: run failed`. Before 2026-12-28 this crashed at import with exit 1 and no alert, which is how the unlaunched radar failed daily from 2026-12-24 |
 | Workflow disabled 37 h | Disable *Radar* for 37 hours | silence e-mail from the dead-man's switch; the site shows the stale banner |
 
 ## Evaluation (ADR-008)

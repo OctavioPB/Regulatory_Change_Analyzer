@@ -96,3 +96,24 @@ async def test_issue_is_opened_once_then_commented(monkeypatch):
 async def test_issue_is_skipped_without_a_token(monkeypatch):
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     assert await alerts.open_or_update_issue("Radar: run failed", "x") is None
+
+
+async def test_an_empty_database_url_fails_cleanly_with_heartbeat_and_issue(monkeypatch):
+    # An unset RADAR_DATABASE_URL secret arrives as "": the run must not crash at import (exit 1, no alert)
+    calls = []
+
+    async def heartbeat(url, *, failed):
+        calls.append(("heartbeat", failed))
+        return True
+
+    async def issue(title, body):
+        calls.append(("issue", title, body))
+        return None
+
+    monkeypatch.setattr(run.settings, "database_url", "")
+    monkeypatch.setattr(run.settings, "llm_provider", "ollama")
+    monkeypatch.setattr(alerts, "heartbeat", heartbeat)
+    monkeypatch.setattr(alerts, "open_or_update_issue", issue)
+    assert await run.main(["--no-site"]) == 2
+    assert calls[0] == ("heartbeat", True)
+    assert calls[1][1] == "Radar: run failed" and "RADAR_DATABASE_URL" in calls[1][2]
