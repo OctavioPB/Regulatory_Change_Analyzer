@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AlertTriangle, CheckCircle, Download, FileUp, Link2, ShieldAlert, XCircle } from "lucide-react";
 import {
   api,
@@ -21,11 +22,20 @@ export function Obligations() {
   const canEdit = (RANK[me.role] ?? 0) >= RANK.analyst;
   const isOfficer = (RANK[me.role] ?? 0) >= RANK.compliance_officer;
 
-  const [tab, setTab] = useState<Tab>("proposed");
+  // Deep link: /obligations?tab=register&q=48 bis 1 (from search, an inbox row or a shared URL)
+  const [params] = useSearchParams();
+  const TABS: Tab[] = ["proposed", "register", "gaps", "controls", "extract"];
+  const [tab, setTab] = useState<Tab>(() => (TABS as string[]).includes(params.get("tab") ?? "") ? params.get("tab") as Tab : "proposed");
   const [rows, setRows] = useState<Obligation[]>([]);
   const [controls, setControls] = useState<Control[]>([]);
   const [coverage, setCoverage] = useState<Coverage | null>(null);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(() => params.get("q") ?? "");
+  useEffect(() => {
+    const t = params.get("tab");
+    if (t && (TABS as string[]).includes(t)) setTab(t as Tab);
+    setQ(params.get("q") ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params]);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);

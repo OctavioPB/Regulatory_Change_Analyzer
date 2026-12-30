@@ -22,6 +22,7 @@ class RegulatoryDocumentOut(BaseModel):
     url: str | None
     publication_date: datetime
     fetched_at: datetime
+    is_baseline: bool = False   # reference version a later one is compared with, not a publication to act on
 
 
 class RegulatoryChangeOut(BaseModel):

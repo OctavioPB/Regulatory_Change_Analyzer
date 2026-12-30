@@ -1,9 +1,14 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { AuthGate } from "./components/AuthGate";
 import { Dashboard } from "./pages/Dashboard";
+import { SidebarNav } from "./nav/SidebarNav";
+import { HubNav } from "./nav/HubNav";
+import { MenuNav } from "./nav/MenuNav";
+import { useVariant, VariantSwitcher } from "./nav/variant";
+import { StudyPanel, studyEnabled } from "./nav/StudyPanel";
 
 // Route-level code splitting: each page ships in its own chunk, loaded on first visit
 const page = <K extends string>(loader: () => Promise<Record<K, React.ComponentType>>, name: K) =>
@@ -23,12 +28,16 @@ const Chat = page(() => import("./pages/Chat"), "Chat");
 const Addendum = page(() => import("./pages/Addendum"), "Addendum");
 const Info = page(() => import("./pages/Info"), "Info");
 const Users = page(() => import("./pages/Users"), "Users");
+const Inbox = page(() => import("./pages/Inbox"), "Inbox");
 
 export default function App() {
+  const [variant, setVariant] = useVariant();
+  const [study] = useState(studyEnabled);
+  const top = variant === "current" ? <Navbar /> : variant === "b" ? <HubNav /> : variant === "c" ? <MenuNav /> : null;
   return (
     <AuthGate>
-    <div className="h-screen flex flex-col">
-      <Navbar />
+    <div className={`h-screen flex ${variant === "a" || variant === "d" ? "flex-row" : "flex-col"}`}>
+      {variant === "a" ? <SidebarNav /> : variant === "d" ? <SidebarNav combined /> : top}
       <main className="flex-1 overflow-y-auto bg-opb-light flex flex-col">
         <div className="flex-1">
           <Suspense fallback={<div className="p-6 font-body text-sm" style={{ color: "var(--mid)" }}>Loading…</div>}>
@@ -48,11 +57,13 @@ export default function App() {
               <Route path="/addendum" element={<Addendum />} />
               <Route path="/info" element={<Info />} />
               <Route path="/users" element={<Users />} />
+              <Route path="/inbox" element={<Inbox />} />
             </Routes>
           </Suspense>
         </div>
         <Footer />
       </main>
+      {study ? <StudyPanel setVariant={setVariant} /> : <VariantSwitcher value={variant} onChange={setVariant} />}
     </div>
     </AuthGate>
   );

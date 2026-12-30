@@ -152,6 +152,8 @@ export interface RegulatoryDocument {
   url: string | null;
   publication_date: string;
   fetched_at: string;
+  /** Reference version that a later one is compared with: not a publication to act on. */
+  is_baseline?: boolean;
 }
 
 export interface RegulatoryChange {
