@@ -67,8 +67,15 @@ def in_quote(field: str | None, span: str) -> bool:
     return not field or _norm(field) in _norm(span)
 
 
+def _load_json(path: Path) -> dict:
+    """Read a JSON file from the repo, gzipped when the name ends in .gz, and close it."""
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def _transitory(case_id: str) -> str | None:
-    cases = json.load(open(ROOT / "evals/data/deadlines.json", encoding="utf-8"))["cases"]
+    cases = _load_json(ROOT / "evals/data/deadlines.json")["cases"]
     return next((c["text"] for c in cases if c["id"] == case_id), None)
 
 
@@ -125,7 +132,7 @@ async def seed_documents() -> None:
             await audit_repo.log(db, action="demo_seed", entity_type="RegulatoryDocument", entity_id=str(doc.id),
                                  detail=f"{ext} baseline={baseline}")
 
-        lic = json.load(gzip.open(ROOT / "evals/data/mx/mx-lic-procedimiento-2024.json.gz", "rt", encoding="utf-8"))
+        lic = _load_json(ROOT / "evals/data/mx/mx-lic-procedimiento-2024.json.gz")
         name = "Ley de Instituciones de Crédito"
         await add("MXLAW-lic-before-2024", "DOF", f"{name} — texto vigente antes de la reforma DOF 24-01-2024",
                   lic["sources"]["before"], datetime(2023, 1, 1, tzinfo=timezone.utc), _paragraphs(lic["before"]),
@@ -135,7 +142,7 @@ async def seed_documents() -> None:
                   transitory=_transitory("mx-lic-procedimiento-2024"))
 
         for cid in ("tplus1-2023", "marketing-rule-2021"):
-            d = json.load(open(ROOT / f"evals/data/ecfr/{cid}.json", encoding="utf-8"))
+            d = _load_json(ROOT / f"evals/data/ecfr/{cid}.json")
             title = f"{d['citation']} — {d['federal_register']['title']}"
             await add(f"SEC-demo-{cid}-before", "SEC", f"{title} (previous text)", d["sources"]["before"],
                       at(d["before"]["on"]), _paragraphs(d["before"]), baseline=True)
