@@ -8,8 +8,15 @@ from src.config import settings
 
 logger = logging.getLogger(__name__)
 
+# An unset secret in CI arrives as "". create_async_engine would raise at import, and every model imports
+# this module, so no entry point could report it. Creating the engine does not connect: with this
+# placeholder (RFC 2606 reserves .invalid) callers check settings.database_url and fail with a clear message.
+_UNSET_URL = "postgresql+asyncpg://unset@database-url-unset.invalid/unset"
+if not settings.database_url.strip():
+    logger.warning("DATABASE_URL is empty: no database is reachable until it is set")
+
 engine = create_async_engine(
-    settings.database_url,
+    settings.database_url.strip() or _UNSET_URL,
     echo=settings.db_echo,
     pool_pre_ping=True,
 )

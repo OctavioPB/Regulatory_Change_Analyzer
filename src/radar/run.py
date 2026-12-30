@@ -278,6 +278,14 @@ def exit_code(run: RadarRun) -> int:
     return 1 if any(s.get("status") in (BLOCKED, FAILED) for s in (run.sources or {}).values()) else 0
 
 
+async def fail_run(reason: str) -> int:
+    """A run that cannot start: log it, ping the heartbeat's /fail, open or update the issue. Exit 2."""
+    logger.error("Radar run failed: %s", reason)
+    await alerts.heartbeat(settings.radar_heartbeat_url, failed=True)
+    await alerts.open_or_update_issue("Radar: run failed", reason)
+    return 2
+
+
 async def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m src.radar.run", description=__doc__.splitlines()[0])
     p.add_argument("--sources", default=",".join(SOURCE_NAMES),
@@ -300,6 +308,11 @@ async def main(argv: list[str] | None = None) -> int:
         logger.error("LLM_PROVIDER=gemini needs RADAR_MODE=true")
         return 2
 
+    # Checked before importing src.database: an empty URL makes the engine raise at import, which would
+    # end the run with a traceback, no heartbeat and no issue (an unset RADAR_DATABASE_URL secret)
+    if not settings.database_url.strip():
+        return await fail_run("DATABASE_URL is empty: set the RADAR_DATABASE_URL secret (docs/radar/README.md)")
+
     from src.database import AsyncSessionLocal, engine, init_db
     if args.init_db:
         await init_db()
@@ -309,10 +322,7 @@ async def main(argv: list[str] | None = None) -> int:
         db = await connect(AsyncSessionLocal)
     except Exception as exc:
         # The exception text could carry the host or user of the connection string: never log it
-        logger.error("Cannot connect to the radar database: %s", type(exc).__name__)
-        await alerts.heartbeat(settings.radar_heartbeat_url, failed=True)
-        await alerts.open_or_update_issue("Radar: run failed", f"Cannot connect to the database: {type(exc).__name__}")
-        return 2
+        return await fail_run(f"Cannot connect to the database: {type(exc).__name__}")
     try:
         if args.render_only:
             from src.radar import site
